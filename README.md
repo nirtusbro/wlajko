@@ -54,3 +54,7 @@ All links in the site are relative, so it works under the `/wlajko/` path
 without changes. The empty `.nojekyll` file tells Pages to serve the files
 as they are. File names are case-sensitive on Pages (unlike Windows), so an
 image must be referenced with the exact name it has in `assets/img/`.
+
+**Share previews:** the `og:image` tag in each `.html` file must be a full
+URL, so it points at `https://nirtusbro.github.io/wlajko/…`. If the site
+moves to a custom domain, update that URL in all five pages.
