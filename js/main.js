@@ -324,6 +324,31 @@
     if (!img.complete) img.addEventListener("load", () => { layout(); paint(); });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", () => { layout(); measure(); paint(); kick(); });
+    // The edge of the intro holds. A scroll that reaches the finished hero
+    // (going down) or comes back up to it (going up) stops there, however
+    // hard it was: the rest of that flick, momentum included, is swallowed.
+    // Only a fresh scroll, after a pause of EDGE.pause ms, goes past it.
+    const EDGE = { pause: 320 };
+    let holding = 0, lastWheel = 0, side = 0; // side: -1 above the edge, 1 below
+    const sideOf = () => { const e = endY(), y = window.scrollY; return y < e - 1 ? -1 : y > e + 1 ? 1 : side; };
+    side = sideOf();
+    window.addEventListener("wheel", (ev) => {
+      if (loading) return;
+      const now = performance.now(), e = endY(), y = window.scrollY, dir = Math.sign(ev.deltaY);
+      if (holding) {
+        if (now - lastWheel < EDGE.pause && dir === holding) { lastWheel = now; ev.preventDefault(); return; }
+        holding = 0; side = dir; // a fresh scroll: let it through
+        return;
+      }
+      const crossing = (dir > 0 && side < 0 && y + ev.deltaY > e) || (dir < 0 && side > 0 && y + ev.deltaY < e);
+      if (crossing) {
+        ev.preventDefault();
+        window.scrollTo(0, e);
+        holding = dir; lastWheel = now;
+      }
+    }, { passive: false });
+    window.addEventListener("scroll", () => { if (!holding) side = sideOf(); }, { passive: true });
+
     // Click: during the loader, skip to hello; after it, scroll on to the finished hero.
     intro.addEventListener("click", () => {
       if (loading) return finishLoading(true);

@@ -53,6 +53,9 @@ plays it in reverse. Clicking skips the loader, or after it, skips to the hero.
   speed left, so the edges meet without a knock.
   Tune it with `MAGNET` in `runIntro()` in `js/main.js`; how heavy the page
   feels overall is `SPRING.stiffness` (lower is heavier).
+- **The edge holds:** a scroll that reaches the finished hero, going down,
+  or comes back up to it, stops there however hard it was. Only a fresh
+  scroll after a short pause goes past (`EDGE.pause` in `runIntro()`).
 - **Loader timings:** `LOADER` in `runIntro()` (milliseconds).
 - **Where the photo starts:** `EYE` in `runIntro()`.
 - Once a visitor has scrolled through it, coming back to the home page by a
