@@ -168,14 +168,17 @@ button { font: inherit; }
 
 /* =========================================================== HERO */
 .hero { position: relative; min-height: 100svh; background: var(--ink); color: var(--paper); overflow: hidden; }
-.hero__img { position: absolute; inset: 0; overflow: hidden; }
+.hero__img { position: absolute; inset: 0; overflow: hidden; background: #010101; /* the photo's own black */ }
+/* main.js (placePortrait) sizes and places the photo: the whole head above VLAJKO */
 .hero__img img {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 4%; /* main.js layout() assumes 4% too */ transform-origin: 0 0; will-change: transform;
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 0;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
 .hero__img::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(10,10,10,.55) 0, transparent 18%, transparent 52%, rgba(10,10,10,.85) 88%);
+  background: linear-gradient(180deg, rgba(1,1,1,.35) 0, transparent 9%, transparent 55%, rgba(1,1,1,.85) 90%);
 }
 .hero__text {
   position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(24px, 4.5vh, 48px); z-index: 2;

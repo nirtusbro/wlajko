@@ -59,8 +59,9 @@ straight line onto the portrait:
    (`EDGE` in `runIntro()`), so a flick does not shoot past it.
 
 - **Where the photo starts:** `EYE` in `runIntro()` (the point and the zoom).
-  The gap opens on the eyes; the photo at rest shows the whole head
-  (`object-position: 50% 4%` in `css/style.css`, matched in `layout()`).
+  The gap opens on the eyes. At rest the photo is as large as it can be with
+  the whole head, hair included, above the VLAJKO lettering: `HEAD` and
+  `placePortrait()` in `js/main.js` (where the head is in the photo).
 - Clicking hello plays the reveal.
 - Every visit to the home page, a reload or the WL logo included, starts
   from HELLO.

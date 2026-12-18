@@ -166,6 +166,27 @@
   //
   // Where each step sits along the track (as a share of it, 0 to 1) is set
   // in STEPS.
+  // The portrait at rest: as large as it can be while the whole head, hair
+  // included, sits above the VLAJKO lettering. HEAD is where the head is in
+  // the photo (shares of its height, and the middle of the face across).
+  // The photo's own background is black, and its sides fade into the page.
+  const HEAD = { top: 0.04, bottom: 0.40, x: 0.55, margin: 24, gap: 14 };
+  function placePortrait() {
+    const img = $("#hero-img"), name = $(".hero__name"), text = $(".hero__text");
+    if (!img || !name) return null;
+    const w = window.innerWidth, h = window.innerHeight;
+    const iw = img.naturalWidth || 1611, ih = img.naturalHeight || 2000;
+    const fs = parseFloat(getComputedStyle(name).fontSize) || 0;
+    // the top of the capitals, a little below the top of the line box
+    const capTop = text.offsetTop + name.offsetTop - 0.04 * fs;
+    const room = Math.max(120, capTop - HEAD.gap - HEAD.margin);
+    const c = room / ((HEAD.bottom - HEAD.top) * ih);
+    const dw = iw * c, dh = ih * c;
+    const x0 = w / 2 - HEAD.x * dw, y0 = HEAD.margin - HEAD.top * dh;
+    Object.assign(img.style, { left: `${x0}px`, top: `${y0}px`, width: `${dw}px`, height: `${dh}px` });
+    return { w, h, iw, ih, c, dw, dh, x0, y0 };
+  }
+
   function runIntro() {
     const STEPS = {
       tear: [0.03, 0.70],  // the hello panel opens, showing the portrait
@@ -184,14 +205,21 @@
     // long the reveal takes from there. hold: ms the page stays put after it.
     // settle: ms of quiet that counts as a fresh scroll at the bottom edge.
     const AUTO = { at: 0.22, seconds: 2.2, hold: 2000, settle: 350 };
-    // Where the portrait starts: slightly zoomed into this point (the lit
-    // eye, as a share of the photo's width and height), this many times larger.
+    // Where the portrait starts: centred on this point (the lit eye, as a
+    // share of the photo's width and height), as large as the photo filling
+    // the screen, times zoom. It then settles to its place at rest.
     const EYE = { x: 0.512, y: 0.205, zoom: 1.25 };
 
     const track = $("#intro-track"), intro = $("#intro"), hero = $("#hero"), img = $("#hero-img");
     const hello = $("#intro-hello");
 
-    if (reduced) { track.classList.add("is-static"); return; }
+    if (reduced) {
+      track.classList.add("is-static");
+      const place = () => placePortrait();
+      place(); window.addEventListener("resize", place);
+      if (!img.complete) img.addEventListener("load", place);
+      return;
+    }
 
     // Every visit to the home page, a reload included, starts from HELLO.
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -214,21 +242,24 @@
       return { f: m * u + A * u ** 3 + B * u ** 4 + C * u ** 5, df: m + 3 * A * u ** 2 + 4 * B * u ** 3 + 5 * C * u ** 4 };
     };
 
-    // The portrait: where the eye sits on screen once the photo is at rest.
-    let box = { w: 1, h: 1, ex: 0, ey: 0 };
+    // The portrait: where the eye sits on screen once the photo is at rest,
+    // and how much larger it starts.
+    let box = { w: 1, h: 1, ex: 0, ey: 0, s0: 1 };
     const layout = () => {
-      const w = img.clientWidth || window.innerWidth, h = img.clientHeight || window.innerHeight;
-      const iw = img.naturalWidth || 1611, ih = img.naturalHeight || 2000;
-      const c = Math.max(w / iw, h / ih), dw = iw * c, dh = ih * c;
-      const ox = (w - dw) * 0.5, oy = (h - dh) * 0.04; // matches object-position: 50% 4%
-      box = { w, h, ex: ox + EYE.x * dw, ey: oy + EYE.y * dh };
+      const r = placePortrait();
+      if (!r) return;
+      const ex = EYE.x * r.dw, ey = EYE.y * r.dh; // the eye, within the photo
+      img.style.transformOrigin = `${ex}px ${ey}px`;
+      const fill = Math.max(r.w / r.iw, r.h / r.ih);
+      box = { w: r.w, h: r.h, ex: r.x0 + ex, ey: r.y0 + ey, s0: Math.max(1, (fill * EYE.zoom) / r.c) };
     };
     const paintImg = (z) => {
-      const s = Math.pow(EYE.zoom, 1 - z);
-      const f = EYE.zoom > 1 ? (EYE.zoom - s) / (EYE.zoom - 1) : 1;
+      // zoom out at an even pace (by ratio), while the eye travels from the
+      // middle of the screen, where the panels open, to its place at rest
+      const s = Math.pow(box.s0, 1 - z);
+      const f = box.s0 > 1 ? (box.s0 - s) / (box.s0 - 1) : 1;
       const x = box.w / 2 + (box.ex - box.w / 2) * f, y = box.h / 2 + (box.ey - box.h / 2) * f;
-      const tx = clamp(x - s * box.ex, box.w - s * box.w, 0), ty = clamp(y - s * box.ey, box.h - s * box.h, 0);
-      img.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+      img.style.transform = `translate3d(${(x - box.ex).toFixed(2)}px, ${(y - box.ey).toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
     };
 
     // pos: the page position on its spring. gap: how far the halves are open.
@@ -287,15 +318,20 @@
             pos = reveal.to; vel = 0;
             if (reveal.to === 1) { reveal.doneAt = now; window.scrollTo(0, endY()); }
             else {
+              // hello is gathered back: line the page up with it (rounded up
+              // the page's way, so it does not read as a scroll down), unless
+              // the scroll has already gone further up, and carry on from there
               reveal = null; armed = true; track.classList.remove("is-revealing");
-              window.scrollTo(0, Math.round(track.offsetTop + pos * distance()));
+              const y = Math.floor(track.offsetTop + pos * distance());
+              if (window.scrollY > y) window.scrollTo(0, y);
+              measure(); target = Math.min(target, pos);
             }
           }
         } else if (now - reveal.doneAt >= AUTO.hold) {
           reveal = null; // held long enough: let go
           track.classList.remove("is-revealing");
         }
-        target = pos;
+        if (reveal && reveal.to === 1) target = pos;
       } else {
         vel += (k * (target - pos) - 2 * Math.sqrt(k) * vel) * dt;
         vel = clamp(vel, -SPRING.maxSpeed, SPRING.maxSpeed);
@@ -323,7 +359,7 @@
       // broken free on the way down: the reveal takes over (once per opening;
       // it plays again only after hello has closed most of the way)
       if (gap < AUTO.at * 0.6) armed = true;
-      if (armed && !reveal && !glide && vel > 0 && gap >= AUTO.at && pos < 0.995) { armed = false; startReveal(now); }
+      if (armed && !reveal && !glide && vel > 0 && target > pos + 0.005 && gap >= AUTO.at && pos < 0.995) { armed = false; startReveal(now); }
       // leaving the finished hero on the way up: the mirror plays
       if (pos >= 0.999) armedClose = true;
       if (armedClose && !reveal && vel < 0 && pos < 0.985 && pos > closeAt + 0.01) { armedClose = false; startAuto(closeAt, now); }
@@ -338,7 +374,10 @@
     const kick = () => { if (!frame) { last = 0; frame = requestAnimationFrame(step); } };
 
     layout(); measure(); pos = target; gap = magnet(part(pos, STEPS.tear)); paint();
+    if (document.fonts) document.fonts.ready.then(() => { layout(); paint(); });
     if (!img.complete) img.addEventListener("load", () => { layout(); paint(); });
+    // (while hello gathers back the page may still be scrolled, but not
+    // followed: the scroll takes over once it is done)
     window.addEventListener("scroll", () => { if (!reveal) { measure(); kick(); } }, { passive: true });
     window.addEventListener("resize", () => { layout(); if (!reveal) measure(); paint(); kick(); });
 
@@ -346,7 +385,7 @@
     // seconds after (AUTO.hold) it does not scroll on down, but a scroll up
     // is free and ends the hold.
     const cancelHold = () => { if (reveal && reveal.doneAt) { reveal = null; track.classList.remove("is-revealing"); } };
-    const blocks = (down) => reveal && (!reveal.doneAt || down);
+    const blocks = (down) => reveal && reveal.to === 1 && (!reveal.doneAt || down);
     // The edge of the intro (the finished hero) holds too, both ways: a
     // scroll that reaches it stops there, for at most EDGE ms or until a
     // fresh scroll.
