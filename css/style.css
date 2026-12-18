@@ -139,13 +139,16 @@ button { font: inherit; }
 .intro__half--top { clip-path: inset(0 0 calc(50% - 1px) 0); z-index: 2; }
 .intro__half--bottom { clip-path: inset(50% 0 0 0); }
 .intro__panel--name .intro__half { background: var(--ink); color: var(--lime); }
-.intro__panel--hello .intro__half { background: var(--pink); color: var(--blue); }
+.intro__panel--hello .intro__half { background: var(--ink); color: var(--lime); }
 .intro__name {
   font-family: var(--f-cond); font-weight: 400; text-transform: uppercase; line-height: .86;
   font-size: min(21.5vw, 62vh); letter-spacing: -.01em; white-space: nowrap;
 }
-.intro__hello { font-size: clamp(110px, 21vw, 300px); }
-.intro__sub { margin-top: 12px; font-size: clamp(20px, 2vw, 30px); font-weight: 600; }
+.intro__hello {
+  font-family: var(--f-cond); font-weight: 400; text-transform: uppercase; line-height: .86;
+  font-size: min(34vw, 62vh); letter-spacing: -.01em; white-space: nowrap;
+}
+.intro__sub { margin-top: 18px; font-family: var(--f-cond); text-transform: uppercase; font-size: clamp(13px, 1.05vw, 16px); letter-spacing: .02em; color: var(--paper); }
 .intro__skip { position: absolute; left: 0; right: 0; bottom: 24px; z-index: 3; text-align: center; color: var(--lime); opacity: .7; transition: opacity .4s; }
 .intro-track.is-moving .intro__skip { opacity: 0; }
 
