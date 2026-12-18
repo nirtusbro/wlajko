@@ -1,0 +1,56 @@
+# Vlajko — portfolio website
+
+A static site: plain HTML, CSS and JavaScript, no build step.
+
+## Run it
+Double-click `index.html`, or upload the whole folder to any static host
+(Netlify, Vercel, GitHub Pages, cPanel…).
+
+## Edit content
+**All texts live in `js/data.js`**: home copy, timeline, contact details,
+the 15 work cards, project cases and the accolades list.
+
+- **Add a project case:** fill `text`, `contribution` and `media` for that
+  project (see `stay-clean` as the example). Its awards show up on its page
+  automatically from the accolades list.
+- **Card images:** set `cover` (front) and optionally `back` (shown on the
+  hover flip). Put images in `assets/img/`.
+- **Case video:** set `video.embed` to a YouTube/Vimeo embed URL.
+- **Card size:** `size` is `big` / `mid` / `small` (green / yellow / plain in the brief).
+- **Card shape:** `rect`, `arch`, `archDown`, `circle`, `pill`.
+
+## Still to fill in (marked TODO in data.js)
+- LinkedIn profile URL
+- Year for the Young Lions Competition win
+- Case texts, images and videos for the 14 projects other than Stay Clean
+
+## Fonts
+Headlines use **Bagor Expanded**. The `@font-face` rule is already at the top
+of `css/style.css`; it only needs the font files. Put them in the `fonts/`
+folder with these names:
+
+- `fonts/BagorExpanded-Bold.woff2` (preferred)
+- `fonts/BagorExpanded-Bold.ttf` (also works on its own)
+
+Until the files are there, the site uses an installed copy of Bagor if the
+visitor has one, and otherwise falls back to Unbounded from Google Fonts.
+
+## Pages
+`index.html` (home with intro), `work.html`, `project.html?p=<slug>`,
+`accolades.html`, `contact.html`. The intro plays once per browser session
+and is skipped for visitors who prefer reduced motion. Click anywhere to skip it.
+
+## Deploy (GitHub Pages)
+The repo is <https://github.com/nirtusbro/wlajko>; this folder is its root.
+
+1. Push `main` to GitHub.
+2. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from
+   a branch**, branch `main`, folder `/ (root)`, then **Save**. This is a
+   one-time step.
+3. The site is live a minute later at <https://nirtusbro.github.io/wlajko/>.
+   Every later push to `main` redeploys it.
+
+All links in the site are relative, so it works under the `/wlajko/` path
+without changes. The empty `.nojekyll` file tells Pages to serve the files
+as they are. File names are case-sensitive on Pages (unlike Windows), so an
+image must be referenced with the exact name it has in `assets/img/`.

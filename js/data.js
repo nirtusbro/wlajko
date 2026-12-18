@@ -1,0 +1,212 @@
+/* =========================================================================
+   VLAJKO PORTFOLIO — CONTENT
+   Every text on the site lives here. Edit this file to change copy,
+   add images or fill in project cases. No build step needed.
+   ========================================================================= */
+
+window.SITE = {
+  person: {
+    fullName: "Vladimir Kondžulović",
+    nickname: "Vlajko",
+    handle: "wlajkolija",
+    email: "wladakondzulovic@yahoo.com",
+    phone: "+381 64 033 60 60",
+    phoneHref: "+381640336060",
+    instagram: { label: "wlajkolija @ Instagram", url: "https://www.instagram.com/wlajkolija/" },
+    // TODO: paste the real LinkedIn profile URL
+    linkedin: { label: "Vladimir Kondžulović @ LinkedIn", url: "https://www.linkedin.com/" }
+  },
+
+  /* ---------------------------------------------------------------- HOME */
+  home: {
+    hello: "Hello",
+    intro: "My name is Vladimir Kondžulović and this is my portfolio.",
+    callMe: "pls, call me",
+    nameStory:
+      "My full name is reserved for my parents & IDs. Most of my colleagues and people from the industry know me by this nickname - stuck since my first days as an intern.",
+    status: { before: "I am currently a senior", word: "copywriter", after: "looking for work" },
+    experience: {
+      long: "long",
+      word: "experience",
+      short: "short",
+      paragraphs: [
+        "Without any knowledge of the creative industry and by pure coincidence I ended up in the largest creative agency in the Balkan region at the moment.",
+        "It didn’t take me long to show my everlasting desire to create, diverse skills and exceptional work ethic. Thanks to the guidance of some of the best people in the advertising industry I quickly progressed to my current position."
+      ]
+    }
+  },
+
+  /* ----------------------------------------------------------- TIMELINE */
+  timeline: [
+    { company: "McCann Belgrade", role: "Senior Copywriter", period: "JUL 2021 – PRESENT" },
+    { company: "McCann Belgrade", role: "Copywriter", period: "JUL 2020 – JUN 2021" },
+    { company: "Agency Drive", role: "Copywriter", period: "APR 2019 – JUN 2020" },
+    { company: "McCann Belgrade", role: "Digital Copywriter", period: "OCT 2018 – MAR 2019" },
+    { company: "McCann Belgrade", role: "Social Media Assistant", period: "OCT 2017 – SEP 2018" },
+    { company: "McCann Belgrade", role: "Digital Copywriter Intern", period: "MAY 2017 – SEP 2017" }
+  ],
+
+  /* ------------------------------------------------------------ CONTACT */
+  contact: {
+    before: "here’s how you can",
+    word: "contact me",
+    thanks: "thank you",
+    thanksSub: "for your attention!",
+    outro: [
+      "I really hope you like what you’ve seen. Unfortunately, there are a lot of things that didn’t fit into this presentation or they are, simply, just a great story to tell.",
+      "And that’s something I’m great at – storytelling."
+    ]
+  },
+
+  /* --------------------------------------------------------------- WORK
+     size:  "big" (green in the brief), "mid" (yellow), "small" (the rest)
+     shape: card silhouette — "rect" | "arch" | "archDown" | "circle" | "pill"
+     bg/fg: card colours. Use a palette pair (blue + yellow, pink + forest,
+            red + cyan, lime + violet) or a base colour (ink, paper) with one colour.
+     cover: thumbnail image (front of the card). Without one the card shows its line.
+     back:  image shown when the card flips on hover (optional)
+     Fill `text`, `contribution`, `media` as cases come in.            */
+  work: {
+    title: "work",
+    // Short intro at the top of the Work page (the "clients" slide in the brief)
+    clients: {
+      before: "these were some of my",
+      word: "clients",
+      text: "I had an opportunity to work on the biggest names in their respective industries and acquire versatile knowledge that gives me a comprehensive perspective in my work."
+    }
+  },
+
+  projects: [
+    {
+      slug: "till-death-do-us-part", client: "AŽC", title: "Till Death Do Us Part", local: "Dok nas smrt ne rastavi",
+      size: "big", shape: "rect", bg: "#2E00FF", fg: "#D1FF00",
+      text: [], contribution: [], media: []
+    },
+    {
+      slug: "stay-clean", client: "EXIT", title: "Stay Clean", local: "Stay Clean",
+      size: "big", shape: "rect", bg: "#013A17", fg: "#FEC5E8",
+      cover: "assets/img/exit-stage.jpg", back: "assets/img/kv-butt.jpg",
+      hero: "assets/img/exit-stage.jpg",
+      partner: "EXIT Festival × Ministry of Health",
+      text: [
+        "To prevent drug use and educate potential first-time users, we launched a campaign before the start of the EXIT Festival that made this problem the number one topic in Serbia during the festival.",
+        "We challenged potential drug users with the question: <strong>Da li znaš odakle dolazi tvoja roba? / Do you know where your drugs come from?</strong> Explicit pictures on Key Visuals showed the naked truth – literally. Body parts that could be used for drug smuggling.",
+        "The campaign was both praised and challenged, but the impact was inevitable. This allowed us to reach a wide audience and attract them to <strong>stayclean.rs</strong>, where the Ministry of Health prepared educational texts on this topic."
+      ],
+      punchline: ["My first campaign to feature an ass on OOH.", "Not the last."],
+      contribution: ["Creative Idea & Key Message", "Website Concept", "Social Media Content"],
+      media: [
+        { src: "assets/img/kv-butt.jpg", alt: "Key visual: Do you know where your drugs come from?", shape: "arch", span: 7, ratio: "4/3" },
+        { src: "assets/img/kv-briefs.jpg", alt: "Key visual with underwear", shape: "rect", span: 5, ratio: "4/5", offset: 1 },
+        { src: "assets/img/kv-sneakers.jpg", alt: "Key visual with sneakers: Da li znaš odakle dolazi tvoja roba?", shape: "pill", span: 12, ratio: "16/7" },
+        { src: "assets/img/toilet.jpg", alt: "Ambient placement in a toilet bowl", shape: "circle", span: 6, ratio: "1/1" },
+        { src: "assets/img/magazine.jpg", alt: "Print placement in a magazine", shape: "rect", span: 6, ratio: "1/1", offset: 1 },
+        { src: "assets/img/fb-tongue1.jpg", alt: "Social media post", shape: "rect", span: 3, ratio: "403/466", contain: true },
+        { src: "assets/img/fb-tongue2.jpg", alt: "Social media post", shape: "rect", span: 3, ratio: "403/466", contain: true, offset: 1 },
+        { src: "assets/img/digital.jpg", alt: "Website and digital executions", shape: "leaf", span: 6, ratio: "16/9" }
+      ],
+      // TODO: put a YouTube/Vimeo embed URL here, e.g. "https://player.vimeo.com/video/123456"
+      video: { label: "CASE VIDEO", embed: "" }
+    },
+    {
+      slug: "the-crumb-of-patience", client: "Plazma", title: "The Crumb of Patience", local: "Mrvica strpljenja",
+      size: "big", shape: "arch", bg: "#FEC5E8", fg: "#013A17",
+      text: [], contribution: [], media: []
+    },
+    {
+      slug: "5ica-postpaid", client: "mts", title: "5ica Postpaid", local: "5ica",
+      size: "mid", shape: "rect", bg: "#0111ED", fg: "#FEEE12",
+      text: [], contribution: [], media: []
+    },
+    {
+      slug: "swear-on-the-law", client: "AŽC", title: "Swear on the Law", local: "Zakuni se u zakon",
+      size: "mid", shape: "circle", bg: "#D20001", fg: "#2DFFFE",
+      text: [], contribution: [], media: []
+    },
+    {
+      slug: "so-good-so-maxi", client: "MAXI", title: "SO GOOD. SO MAXI.", local: "Tako dobro. Tako MAXI.",
+      size: "big", shape: "archDown", bg: "#D1FF00", fg: "#2E00FF",
+      text: [], contribution: [], media: []
+    },
+    {
+      slug: "skrati-pricu", client: "Poslovi Infostud", title: "Skrati priču", local: "Skrati priču",
+      size: "mid", shape: "rect", bg: "#0A0A0A", fg: "#D1FF00",
+      text: [], contribution: [], media: []
+    },
+    {
+      slug: "youth-tariffs", client: "mts", title: "Youth Tariffs", local: "Youth Tariffs",
+      size: "mid", shape: "arch", bg: "#FEC5E8", fg: "#013A17",
+      text: [], contribution: [], media: []
+    },
+    {
+      slug: "delulu", client: "Guarana", title: "Delulu", local: "Delulu",
+      size: "mid", shape: "rect", bg: "#D20001", fg: "#F4F2EE",
+      text: [], contribution: [], media: []
+    },
+    {
+      slug: "ovo-sve-znas", client: "Erste Bank", title: "Ovo sve znaš", local: "Ovo sve znaš",
+      size: "small", shape: "pill", bg: "#FEEE12", fg: "#0111ED",
+      text: [], contribution: [], media: []
+    },
+    {
+      slug: "misc", client: "Various clients", title: "MISC", local: "misc.",
+      size: "big", shape: "rect", bg: "#0A0A0A", fg: "#F4F2EE",
+      text: ["Odds, ends and one-liners: smaller jobs that still deserve a look."],
+      // Smaller pieces from the brief presentation that have no card of their own
+      items: [
+        { client: "Krka", title: "Bol je prava napast" },
+        { client: "mts", title: "Copy/Paste" },
+        { client: "Mega Maxi", title: "Tragač za akcijama" }
+      ],
+      contribution: [], media: []
+    },
+    {
+      slug: "prsti", client: "rmx", title: "PRŠTI", local: "PRŠTI",
+      size: "small", shape: "rect", bg: "#2DFFFE", fg: "#D20001",
+      text: [], contribution: [], media: []
+    },
+    {
+      slug: "zimska", client: "Plazma", title: "Zimska", local: "Zimska idila",
+      size: "small", shape: "circle", bg: "#013A17", fg: "#FEC5E8",
+      text: [], contribution: [], media: []
+    },
+    {
+      slug: "last-seen", client: "EXIT", title: "Last Seen", local: "Last Seen",
+      size: "small", shape: "rect", bg: "#0A0A0A", fg: "#F4F2EE",
+      text: [], contribution: [], media: []
+    },
+    {
+      slug: "to-je-televizija", client: "mts", title: "To je televizija", local: "To je televizija",
+      size: "small", shape: "pill", bg: "#0111ED", fg: "#F4F2EE",
+      text: [], contribution: [], media: []
+    }
+  ],
+
+  /* ---------------------------------------------------------- ACCOLADES
+     project: slug of the related project (links the row and shows the
+     award on that project's page)                                     */
+  accolades: [
+    { year: "2025", show: "Kaktus", category: "Brand awareness integrated campaign", result: "", project: "the-crumb-of-patience", credit: "Plazma / Mrvica strpljenja" },
+    { year: "2025", show: "Effie", category: "Timely Opportunity", result: "Grand Prix", project: "the-crumb-of-patience", credit: "Plazma / Mrvica strpljenja" },
+    { year: "2025", show: "Effie", category: "Commerce & Shopper: Crisis Response", result: "Gold", project: "the-crumb-of-patience", credit: "Plazma / Mrvica strpljenja" },
+    { year: "2025", show: "Effie", category: "Timely Opportunity", result: "Gold", project: "the-crumb-of-patience", credit: "Plazma / Mrvica strpljenja" },
+    { year: "2025", show: "Effie", category: "Positive change", result: "Silver", project: "swear-on-the-law", credit: "AŽC / Zakuni se u zakon" },
+    { year: "2025", show: "Effie", category: "Small budget", result: "Bronze", project: "swear-on-the-law", credit: "AŽC / Zakuni se u zakon" },
+    { year: "2025", show: "Balcannes", category: "Advertising Design", result: "Bronze", project: "the-crumb-of-patience", credit: "Plazma / Mrvica strpljenja" },
+    { year: "2024", show: "Kampanje sa svrhom", category: "Social", result: "Grand Prix", project: "swear-on-the-law", credit: "AŽC / Zakuni se u zakon" },
+    { year: "2024", show: "IAB Mixx", category: "Jury Member", result: "", project: "", credit: "" },
+    { year: "2023", show: "IAB Mixx", category: "Best in Video Advertising", result: "", project: "skrati-pricu", credit: "poslovi.infostud / Skrati priču" },
+    { year: "2022", show: "Disrupt Awards", category: "Education & Employment Award", result: "", project: "skrati-pricu", credit: "poslovi.infostud / Skrati priču" },
+    { year: "2022", show: "Young Kaktus", category: "Competition", result: "Finalist", project: "", credit: "w/ Sandra Milojević" },
+    { year: "2022", show: "Kaktus", category: "Execution Award", result: "", project: "skrati-pricu", credit: "poslovi.infostud / Skrati priču" },
+    { year: "2021", show: "UEPS", category: "Best Actor Performance Award", result: "", project: "so-good-so-maxi", credit: "Maxi / So good for holidays" },
+    { year: "2019", show: "SoMo Borac", category: "Digital Mix Award", result: "", project: "stay-clean", credit: "EXIT Festival / Stay Clean" },
+    { year: "2019", show: "SoMo Borac", category: "SoMo Web", result: "Finalist", project: "stay-clean", credit: "Exit Festival / Stay Clean" },
+    { year: "2019", show: "Golden Drum", category: "Public & Community Relations", result: "Shortlist", project: "stay-clean", credit: "Exit Festival / Stay Clean" },
+    { year: "2019", show: "Golden Drum", category: "Integrated Campaign", result: "Shortlist", project: "stay-clean", credit: "Exit Festival / Stay Clean" },
+    { year: "2019", show: "Balcannes", category: "Top 25 Regional Projects", result: "", project: "stay-clean", credit: "Exit Festival / Stay Clean" },
+    { year: "2019", show: "Kaktus", category: "Digital Integrated Campaign Award", result: "", project: "stay-clean", credit: "Exit Festival / Stay Clean" },
+    // TODO: add the year
+    { year: "", show: "Young Lions Competition", category: "Print Category", result: "Winner", project: "", credit: "w/ Ikonija Zdravković" }
+  ]
+};
