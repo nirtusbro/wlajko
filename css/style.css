@@ -115,10 +115,19 @@ button { font: inherit; }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 
 /* =========================================================== INTRO
-   Two panels, each split into a top and bottom half along a jagged
-   line. Each panel "tears" open in turn, revealing the hero.        */
-.intro { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
-.intro.is-running { pointer-events: auto; cursor: pointer; }
+   Scroll-driven, like the reference in the brief. The hero is pinned
+   (sticky) inside a tall track while two panels, each split along a
+   jagged line, "tear" open in turn: name, then hello, then the hero.
+   main.js writes how far each step has got (0 to 1) into --t1 and --t2
+   (the two tears), --zoom and --rise (the hero settling into place).
+   The track's height sets how much scrolling the whole intro takes.   */
+.intro-track { position: relative; height: 420vh; --t1: 0; --t2: 0; --zoom: 0; --rise: 0; }
+.intro-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.intro-stage .hero { height: 100%; min-height: 0; }
+.intro { position: absolute; inset: 0; z-index: 100; cursor: pointer; }
+.intro-track.is-open .intro { pointer-events: none; }
+.intro__panel { position: absolute; inset: 0; }
+.intro__panel--name { z-index: 2; }
 .intro__half {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; padding: var(--pad); will-change: transform;
@@ -130,24 +139,25 @@ button { font: inherit; }
 .intro__name { font-size: clamp(56px, 11vw, 170px); }
 .intro__hello { font-size: clamp(110px, 21vw, 300px); }
 .intro__sub { margin-top: 12px; font-size: clamp(20px, 2vw, 30px); font-weight: 600; }
-.intro__skip { position: absolute; right: var(--pad); bottom: 24px; z-index: 3; color: var(--ink); opacity: .6; }
+.intro__skip { position: absolute; right: var(--pad); bottom: 24px; z-index: 3; color: var(--ink); opacity: .6; transition: opacity .3s; }
+.intro-track.is-torn-1 .intro__skip { opacity: 0; }
 
-.intro.tear-1 .intro__panel--name .intro__half--top { animation: tearUp 1s var(--ease-io) forwards; }
-.intro.tear-1 .intro__panel--name .intro__half--bottom { animation: tearDown 1s var(--ease-io) forwards; }
-.intro.tear-2 .intro__panel--hello .intro__half--top { animation: tearUp2 1s var(--ease-io) forwards; }
-.intro.tear-2 .intro__panel--hello .intro__half--bottom { animation: tearDown2 1s var(--ease-io) forwards; }
-.intro.tear-1 .intro__skip { opacity: 0; }
-@keyframes tearUp { to { transform: translateY(-104%) rotate(-3deg); } }
-@keyframes tearDown { to { transform: translateY(104%) rotate(3deg); } }
-@keyframes tearUp2 { to { transform: translateY(-104%) rotate(3deg); } }
-@keyframes tearDown2 { to { transform: translateY(104%) rotate(-3deg); } }
-.intro__panel { position: absolute; inset: 0; }
-.intro__panel--hello::before { content: ""; position: absolute; inset: 0; background: var(--pink); }
-.intro__panel--name { z-index: 2; }
-.intro__panel--name::before { content: ""; position: absolute; inset: 0; background: var(--lime); }
-.intro.tear-1 .intro__panel--name::before, .intro.tear-2 .intro__panel--hello::before { display: none; }
-.intro.is-done { display: none; }
-body.intro-lock { overflow: hidden; }
+/* the two tears: each half slides off its own way, with a slight twist */
+.intro__panel--name .intro__half--top { transform: translateY(calc(var(--t1) * -104%)) rotate(calc(var(--t1) * -3deg)); }
+.intro__panel--name .intro__half--bottom { transform: translateY(calc(var(--t1) * 104%)) rotate(calc(var(--t1) * 3deg)); }
+.intro__panel--hello .intro__half--top { transform: translateY(calc(var(--t2) * -104%)) rotate(calc(var(--t2) * 3deg)); }
+.intro__panel--hello .intro__half--bottom { transform: translateY(calc(var(--t2) * 104%)) rotate(calc(var(--t2) * -3deg)); }
+/* Until a panel starts to tear, its bottom half is shown whole (unclipped),
+   so no hairline shows along the tear line through the letters. */
+.intro-track:not(.is-torn-1) .intro__panel--name .intro__half--bottom,
+.intro-track:not(.is-torn-2) .intro__panel--hello .intro__half--bottom { clip-path: none; }
+
+/* Intro switched off (already seen this session, or reduced motion):
+   a plain full-height hero with no extra scrolling. */
+.intro-track.is-static { height: auto; }
+.intro-track.is-static .intro-stage { position: static; height: auto; overflow: visible; }
+.intro-track.is-static .intro-stage .hero { height: auto; min-height: 100svh; }
+.intro-track.is-static .intro { display: none; }
 
 /* ============================================================ HOME */
 .hero { position: relative; min-height: 100svh; background: var(--ink); color: var(--paper); overflow: hidden; }
@@ -162,11 +172,10 @@ body.intro-lock { overflow: hidden; }
 .hero__scroll { color: var(--line); }
 .hero__star { position: absolute; left: 46%; top: 16%; width: clamp(56px, 7vw, 100px); height: auto; color: var(--lime); z-index: 2; animation: spin 24s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-/* reveal after the intro */
-.hero.is-revealing .hero__img img { animation: heroZoom 2.2s var(--ease) both; }
-.hero.is-revealing .hero__text { animation: heroRise 1.4s .5s var(--ease) both; }
+/* revealed by the intro as it is scrolled: the photo zooms out, the text rises */
+.intro-track:not(.is-static) .hero__img img { transform: scale(calc(1.35 - var(--zoom) * .35)); will-change: transform; }
+.intro-track:not(.is-static) .hero__text { transform: translateY(calc((1 - var(--rise)) * 110px)); opacity: var(--rise); }
 @keyframes heroZoom { from { transform: scale(1.35); } }
-@keyframes heroRise { from { transform: translateY(110px); opacity: 0; } }
 
 .name-story { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; }
 .name-story .label { grid-column: 1 / span 3; color: var(--muted); padding-top: 14px; }

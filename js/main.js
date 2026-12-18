@@ -75,7 +75,7 @@
     const h = S.home, p = S.person;
     const app = $("#app");
     app.innerHTML = `
-      ${introMarkup()}
+      <div class="intro-track" id="intro-track"><div class="intro-stage">
       <header class="hero on-dark" id="hero">
         ${nav("light")}
         <div class="hero__img"><img src="assets/img/portrait.jpg" alt="Portrait of ${esc(p.fullName)}"></div>
@@ -89,6 +89,8 @@
           </div>
         </div>
       </header>
+      ${introMarkup()}
+      </div></div>
 
       <main>
         <section class="section wrap name-story">
@@ -153,31 +155,71 @@
     return `<div class="intro" id="intro" aria-hidden="true">
       <div class="intro__panel intro__panel--hello">${helloHalf("top")}${helloHalf("bottom")}</div>
       <div class="intro__panel intro__panel--name">${nameHalf("top")}${nameHalf("bottom")}</div>
-      <p class="label intro__skip">Click to skip</p>
+      <p class="label intro__skip">Scroll ↓ · click to skip</p>
     </div>`;
   }
 
+  // The intro is driven by scroll: the hero stays pinned while the page
+  // scrolls through #intro-track, and the scroll position decides how far
+  // each step has got. Where each step starts and ends (as a share of that
+  // scroll, 0 to 1) is set in STEPS.
   function runIntro() {
-    const intro = $("#intro"), hero = $("#hero");
+    const STEPS = {
+      tear1: [0.03, 0.38],  // name panel tears open, showing hello
+      tear2: [0.45, 0.80],  // hello panel tears open, showing the hero
+      zoom:  [0.45, 0.97],  // portrait zooms out
+      rise:  [0.72, 0.97],  // hero text moves up into its final place
+    };
+    const track = $("#intro-track"), intro = $("#intro"), hero = $("#hero");
+
+    // Seen once already and now arriving by a link (e.g. the logo): skip it.
+    // A reload or back/forward keeps it, so the restored scroll position fits.
     let seen = false;
     try { seen = sessionStorage.getItem("vk-intro") === "1"; } catch (e) {}
-    if (reduced || seen) { intro.classList.add("is-done"); return; }
+    const entry = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+    const viaLink = !entry || entry.type === "navigate";
+    if (reduced || (seen && viaLink)) { track.classList.add("is-static"); return; }
 
-    document.body.classList.add("intro-lock");
-    intro.classList.add("is-running");
-    const timers = [];
-    const finish = () => {
-      timers.forEach(clearTimeout);
-      intro.classList.add("is-done");
-      intro.classList.remove("is-running");
-      document.body.classList.remove("intro-lock");
-      try { sessionStorage.setItem("vk-intro", "1"); } catch (e) {}
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    const part = (p, [from, to]) => clamp((p - from) / (to - from));
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    const endY = () => track.offsetTop + track.offsetHeight - window.innerHeight;
+    let target = 0, shown = 0, frame = 0, open = false;
+
+    const paint = (p) => {
+      const t1 = part(p, STEPS.tear1), t2 = part(p, STEPS.tear2);
+      track.style.setProperty("--t1", t1.toFixed(4));
+      track.style.setProperty("--t2", t2.toFixed(4));
+      track.style.setProperty("--zoom", easeOut(part(p, STEPS.zoom)).toFixed(4));
+      track.style.setProperty("--rise", easeOut(part(p, STEPS.rise)).toFixed(4));
+      track.classList.toggle("is-torn-1", t1 > 0);
+      track.classList.toggle("is-torn-2", t2 > 0);
+      open = t2 >= 1;
+      track.classList.toggle("is-open", open);
     };
-    // 1. name holds → tears  2. hello holds → tears  3. hero zooms out
-    timers.push(setTimeout(() => intro.classList.add("tear-1"), 1400));
-    timers.push(setTimeout(() => { intro.classList.add("tear-2"); hero.classList.add("is-revealing"); }, 3600));
-    timers.push(setTimeout(finish, 4700));
-    intro.addEventListener("click", () => { hero.classList.remove("is-revealing"); finish(); }, { once: true });
+    const measure = () => {
+      const distance = track.offsetHeight - window.innerHeight;
+      target = distance > 0 ? clamp((window.scrollY - track.offsetTop) / distance) : 1;
+    };
+    // Ease towards the scroll position a little each frame, so a mouse
+    // wheel's steps come out as one smooth movement.
+    const step = () => {
+      frame = 0;
+      shown += (target - shown) * 0.16;
+      if (Math.abs(target - shown) < 0.0005) shown = target;
+      paint(shown);
+      if (shown !== target) frame = requestAnimationFrame(step);
+      else if (shown >= 1) { try { sessionStorage.setItem("vk-intro", "1"); } catch (e) {} }
+    };
+    const onScroll = () => { measure(); if (!frame) frame = requestAnimationFrame(step); };
+
+    measure(); shown = target; paint(shown);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    // Click anywhere on the panels: scroll on to the finished hero.
+    intro.addEventListener("click", () => window.scrollTo({ top: endY(), behavior: "smooth" }));
+    // Keyboard focus landing on the hero (its nav) while it is still covered: uncover it at once.
+    hero.addEventListener("focusin", () => { if (!open) window.scrollTo(0, endY()); });
   }
 
   /* --------------------------------------------------------------- WORK */

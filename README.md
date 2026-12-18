@@ -37,8 +37,21 @@ visitor has one, and otherwise falls back to Unbounded from Google Fonts.
 
 ## Pages
 `index.html` (home with intro), `work.html`, `project.html?p=<slug>`,
-`accolades.html`, `contact.html`. The intro plays once per browser session
-and is skipped for visitors who prefer reduced motion. Click anywhere to skip it.
+`accolades.html`, `contact.html`.
+
+## Intro
+The home page opens with the intro from the brief, and it is driven by
+scrolling: the name tears open to show “Hello”, that tears open to show the
+hero, and the portrait zooms out as the text moves into place. Scrolling back
+up plays it in reverse. Clicking anywhere on it skips to the hero.
+
+- Once a visitor has scrolled through it, coming back to the home page by a
+  link (for example the logo) shows the hero straight away. A reload shows
+  the intro again.
+- It is switched off for visitors who prefer reduced motion.
+- **How much scrolling it takes:** the `height` of `.intro-track` in
+  `css/style.css` (420vh is about three screens of scrolling).
+- **When each step happens:** `STEPS` in `runIntro()` in `js/main.js`.
 
 ## Deploy (GitHub Pages)
 The repo is <https://github.com/nirtusbro/wlajko>; this folder is its root.
