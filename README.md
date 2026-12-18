@@ -40,20 +40,20 @@ visitor has one, and otherwise falls back to Unbounded from Google Fonts.
 `accolades.html`, `contact.html`.
 
 ## Intro
-The home page opens with a loader: rows of WLAJKOLIJA turn in as if on a
-drum, one after another, turn away the same way, and WL turns in as the
-logo, top left. Then HELLO turns in. From there it is driven by scrolling:
+The home page opens with a loader: WLAJKOLIJA turns in as if on a drum,
+turns away the same way, and WL turns in as the logo, top left. Then HELLO
+fades in. From there it is driven by scrolling:
 the hello panel splits open along a straight line, and the portrait pulls
 back from the eye while the hero text settles into place. Scrolling back up
 plays it in reverse. Clicking skips the loader, or after it, skips to the hero.
 
 - The halves hold together like magnets: the first stretch of scrolling
   barely parts them, then they break free. On the way back, however hard the
-  scroll, the last stretch closes on its own, slowly, into one clean edge.
+  scroll, the last stretch glides shut on its own, slowly, and lands with no
+  speed left, so the edges meet without a knock.
   Tune it with `MAGNET` in `runIntro()` in `js/main.js`; how heavy the page
   feels overall is `SPRING.stiffness` (lower is heavier).
-- **Loader timings:** `LOADER` in `runIntro()` (milliseconds); how many rows:
-  `ROWS` in `js/main.js`.
+- **Loader timings:** `LOADER` in `runIntro()` (milliseconds).
 - **Where the photo starts:** `EYE` in `runIntro()`.
 - Once a visitor has scrolled through it, coming back to the home page by a
   link (for example the logo) shows the hero straight away. A reload shows

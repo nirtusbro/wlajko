@@ -81,9 +81,10 @@
         <div class="hero__img"><img src="assets/img/portrait.jpg" alt="Portrait of ${esc(p.fullName)}" id="hero-img"></div>
         <div class="hero__star">${STAR.replace('class="star"', 'class="star" style="width:100%;height:auto"')}</div>
         <div class="hero__text">
-          <p class="hero__small hero__callme">${esc(h.callMe)}</p>
-          <h1 class="hero__name">${esc(p.nickname)}</h1>
-          <p class="hero__small hero__intro">${esc(h.intro)}</p>
+          <div class="hero__word">
+            <p class="hero__small hero__callme">${esc(h.callMe)}</p>
+            <h1 class="hero__name">${esc(p.nickname)}</h1>
+          </div>
           <p class="hero__small hero__story">${esc(h.nameStory)}</p>
         </div>
       </header>
@@ -138,25 +139,24 @@
   }
 
   /* ----------------------------------------------------- intro sequence */
-  // The "drum" animation used by the loader, the logo and hello, after the
+  // The "drum" animation used by the loader and the logo, after the
   // reference: a word turns in as if on a drum, growing from the right
-  // edge, and turns away to the left. Rows start one after another (--d).
+  // edge, and turns away to the left. --d delays it, in steps of 75ms.
   const drum = (text, d = 0) => `<span class="drum" style="--d:${d}">${esc(text)}</span>`;
-  const ROWS = 7; // how many rows of WLAJKOLIJA the loader stacks
 
   function introMarkup() {
     const h = S.home, p = S.person;
-    const helloHalf = (pos) => `<div class="intro__half intro__half--${pos}"><p class="intro__hello">${drum(h.hello)}</p><p class="intro__sub">${esc(h.intro)}</p></div>`;
+    const helloHalf = (pos) => `<div class="intro__half intro__half--${pos}"><p class="intro__hello">${esc(h.hello)}</p><p class="intro__sub">${esc(h.intro)}</p></div>`;
     return `<div class="intro" id="intro" aria-hidden="true">
       <div class="intro__panel intro__panel--hello" id="intro-hello">${helloHalf("top")}${helloHalf("bottom")}</div>
-      <div class="intro__loader" id="intro-loader"><div class="intro__name">${Array.from({ length: ROWS }, (_, i) => `<p>${drum(p.handle, i)}</p>`).join("")}</div></div>
+      <div class="intro__loader" id="intro-loader"><p class="intro__name">${drum(p.handle)}</p></div>
       <p class="label intro__skip">Scroll ↓</p>
     </div>`;
   }
 
-  // First the loader: rows of WLAJKOLIJA turn in on their drums in the middle
-  // of the screen, turn away the same way, and WL turns in as the logo, top
-  // left. Then HELLO turns in. LOADER holds the timings in milliseconds.
+  // First the loader: WLAJKOLIJA turns in on its drum in the middle of the
+  // screen, turns away the same way, and WL turns in as the logo, top left.
+  // Then HELLO fades in. LOADER holds the timings in milliseconds.
   //
   // After that the intro is driven by scroll: the hero stays pinned while
   // the page scrolls through #intro-track, and the scroll position decides
@@ -167,10 +167,10 @@
   // (SPRING), so it sets off slowly and glides on after a scroll. The halves
   // hold together like magnets (MAGNET): the first stretch of scrolling only
   // just parts them, then they break free. On the way back, however hard the
-  // scroll, once the gap is narrower than MAGNET.zone they close on their
-  // own, slowly, into one clean edge.
+  // scroll, once the gap is narrower than MAGNET.zone they glide shut on
+  // their own, slowly, and land with no speed left: one clean edge.
   function runIntro() {
-    const LOADER = { nameIn: 150, nameOut: 2050, logoIn: 2900, helloIn: 3150, done: 3900 };
+    const LOADER = { nameIn: 150, nameOut: 1700, logoIn: 2350, helloIn: 2650, done: 3300 };
     const STEPS = {
       tear: [0.03, 0.70],  // the hello panel opens, showing the portrait
       zoom: [0.03, 0.97],  // the portrait pulls back from the eye
@@ -181,11 +181,11 @@
     const SPRING = { stiffness: 30 };
     // pull: how hard the halves hold together while they are being parted
     // (higher holds longer). zone: below this opening (0 to 1) they close by
-    // themselves. close: how stiff that closing is (lower is slower).
-    const MAGNET = { pull: 2.6, zone: 0.2, close: 7, maxSpeed: 0.22 };
+    // themselves. glide: seconds that closing takes from the edge of the zone.
+    const MAGNET = { pull: 2.6, zone: 0.2, glide: 2.0 };
     // Where the portrait starts: zoomed into this point (the lit eye, as a
     // share of the photo's width and height), this many times larger.
-    const EYE = { x: 0.512, y: 0.205, zoom: 6 };
+    const EYE = { x: 0.512, y: 0.205, zoom: 2.4 };
 
     const track = $("#intro-track"), intro = $("#intro"), hero = $("#hero"), img = $("#hero-img");
     const loader = $("#intro-loader"), hello = $("#intro-hello");
@@ -255,6 +255,23 @@
 
     // pos: the page position on its spring. gap: how far the halves are open.
     let target = 0, pos = 0, vel = 0, gap = 0, gapVel = 0, last = 0, frame = 0, open = false;
+    // The closing glide: a curve from where the halves are to where they
+    // meet that starts at their current speed and ends with no speed and no
+    // pull left (a quintic), so the edges touch without the slightest knock.
+    let glide = null;
+    const startGlide = (to, now) => {
+      const dist = gap - to;
+      const T = MAGNET.glide * (0.45 + 0.55 * Math.min(1, dist / MAGNET.zone));
+      const m = clamp(gapVel * T / dist, -2, 0);
+      glide = { from: gap, to, dist, T, m, t0: now };
+    };
+    const glideAt = (g, now) => {
+      const u = clamp((now - g.t0) / 1000 / g.T), m = g.m;
+      const a = -10 - 6 * m, b = 15 + 8 * m, c = -6 - 3 * m;
+      const h = 1 + m * u + a * u ** 3 + b * u ** 4 + c * u ** 5;
+      const dh = m + 3 * a * u ** 2 + 4 * b * u ** 3 + 5 * c * u ** 4;
+      return { u, gap: g.to + g.dist * h, vel: g.dist * dh / g.T };
+    };
     const paint = () => {
       track.style.setProperty("--t2", gap.toFixed(5));
       track.style.setProperty("--rise", easeOut(part(pos, STEPS.rise)).toFixed(4));
@@ -277,16 +294,23 @@
       if (pos === 0 || pos === 1) vel = 0;
       // the halves: follow the page, except when closing the last stretch
       const want = magnet(part(pos, STEPS.tear));
-      const settling = want < gap && gap <= MAGNET.zone;
-      const kg = settling ? MAGNET.close : 90;
-      if (settling) gapVel = Math.max(gapVel, -MAGNET.maxSpeed); // catch a hard scroll
-      gapVel += (kg * (want - gap) - 2 * Math.sqrt(kg) * gapVel) * dt;
-      gap += gapVel * dt;
-      if (gap < 0 || (settling && want === 0 && gap < 0.0015)) { gap = 0; gapVel = 0; } // the edges meet, never pass
-      if (gap > 1) { gap = 1; gapVel = 0; }
-      const done = Math.abs(target - pos) < 0.0002 && Math.abs(vel) < 0.0005 &&
+      // aim the glide where the page is headed, not where it is on the way
+      const goal = magnet(part(target, STEPS.tear));
+      if (glide && goal > glide.to + 0.002) glide = null;              // pulled apart again: let go
+      else if (glide && goal < glide.to - 0.01) startGlide(goal, now);  // closing further: re-aim
+      if (!glide && goal < gap && want < gap && gap <= MAGNET.zone) startGlide(goal, now);
+      if (glide) {
+        const g = glideAt(glide, now);
+        gap = g.gap; gapVel = g.vel;
+        if (g.u >= 1) { gap = glide.to; gapVel = 0; glide = null; }
+      } else {
+        gapVel += (90 * (want - gap) - 2 * Math.sqrt(90) * gapVel) * dt;
+        gap = clamp(gap + gapVel * dt);
+        if (gap === 0 || gap === 1) gapVel = 0;
+      }
+      const done = !glide && Math.abs(target - pos) < 0.0002 && Math.abs(vel) < 0.0005 &&
                    Math.abs(want - gap) < 0.0002 && Math.abs(gapVel) < 0.0005;
-      if (done) { pos = target; vel = 0; gap = magnet(part(pos, STEPS.tear)); gapVel = 0; }
+      if (done) { pos = target; vel = 0; gapVel = 0; }
       paint();
       if (done) {
         frame = 0; last = 0;
