@@ -158,16 +158,18 @@
   //    on its own (AUTO.seconds), however hard the scroll was, until the
   //    portrait and text are in place. Then the page stays locked for
   //    AUTO.hold ms more, and until the scroll that brought it here has died.
-  // 3. Going back up is driven by scroll again, and the last stretch of
-  //    closing (MAGNET.zone) glides shut on its own, slowly, landing with no
-  //    speed left: one clean edge.
+  // 3. Going back up mirrors it. Leaving the finished hero, the page gathers
+  //    hello back on its own, at the same pace, to where the reveal took
+  //    over. From there the scroll has it again, against the same magnetic
+  //    pull, and the last stretch (MAGNET.zone) glides shut on its own,
+  //    landing with no speed left: one clean edge.
   //
   // Where each step sits along the track (as a share of it, 0 to 1) is set
   // in STEPS.
   function runIntro() {
     const STEPS = {
       tear: [0.03, 0.70],  // the hello panel opens, showing the portrait
-      zoom: [0.03, 0.97],  // the portrait settles from a slight zoom
+      zoom: [0.40, 0.97],  // the portrait settles from a slight zoom (once the gap is wide)
       rise: [0.80, 0.99],  // hero text settles into place
     };
     // stiffness: higher follows the scroll more tightly, lower feels heavier.
@@ -218,7 +220,7 @@
       const w = img.clientWidth || window.innerWidth, h = img.clientHeight || window.innerHeight;
       const iw = img.naturalWidth || 1611, ih = img.naturalHeight || 2000;
       const c = Math.max(w / iw, h / ih), dw = iw * c, dh = ih * c;
-      const ox = (w - dw) * 0.5, oy = (h - dh) * 0.22; // matches object-position: 50% 22%
+      const ox = (w - dw) * 0.5, oy = (h - dh) * 0.04; // matches object-position: 50% 4%
       box = { w, h, ex: ox + EYE.x * dw, ey: oy + EYE.y * dh };
     };
     const paintImg = (z) => {
@@ -254,11 +256,19 @@
       const T = MAGNET.glide * (0.45 + 0.55 * Math.min(1, dist / MAGNET.zone));
       glide = { from: gap, to, dist, T, m: clamp(-gapVel * T / dist, 0, 2), t0: now };
     };
-    const startReveal = (now) => {
-      const T = AUTO.seconds * (0.6 + 0.4 * (1 - pos));
-      reveal = { from: pos, T, m: clamp(vel * T / Math.max(0.001, 1 - pos), 0, 1.2), t0: now, doneAt: 0 };
+    // The reveal and its mirror: the page moves on its own from where it is
+    // to `to`, starting at its current speed and landing softly. Up to 1 it
+    // reveals the hero (then holds); down to closeAt it gathers hello back
+    // up to the point where the reveal took over, and the scroll has it again.
+    const closeAt = STEPS.tear[0] + Math.pow(AUTO.at, 1 / MAGNET.pull) * (STEPS.tear[1] - STEPS.tear[0]);
+    let armedClose = false;
+    const startAuto = (to, now) => {
+      const span = to - pos;
+      const T = AUTO.seconds * (0.6 + 0.4 * Math.abs(span));
+      reveal = { from: pos, to, span, T, m: clamp(vel * T / span, 0, 1.2), t0: now, doneAt: 0 };
       track.classList.add("is-revealing");
     };
+    const startReveal = (now) => startAuto(1, now);
 
     const k = SPRING.stiffness;
     const step = (now) => {
@@ -267,19 +277,25 @@
 
       if (reveal) {
         // the reveal runs on its own and carries the page along with it
+        // The stage is pinned, so the page itself can stay where it is until
+        // the end, then move to the matching place, which looks the same.
         if (!reveal.doneAt) {
           const u = clamp((now - reveal.t0) / 1000 / reveal.T), c = smooth(u, reveal.m);
-          pos = reveal.from + (1 - reveal.from) * c.f;
-          vel = (1 - reveal.from) * c.df / reveal.T;
-          if (u >= 1) { pos = 1; vel = 0; reveal.doneAt = now; }
+          pos = reveal.from + reveal.span * c.f;
+          vel = reveal.span * c.df / reveal.T;
+          if (u >= 1) {
+            pos = reveal.to; vel = 0;
+            if (reveal.to === 1) { reveal.doneAt = now; window.scrollTo(0, endY()); }
+            else {
+              reveal = null; armed = true; track.classList.remove("is-revealing");
+              window.scrollTo(0, Math.round(track.offsetTop + pos * distance()));
+            }
+          }
         } else if (now - reveal.doneAt >= AUTO.hold) {
           reveal = null; // held long enough: let go
           track.classList.remove("is-revealing");
         }
-        // The stage is pinned, so the page itself can stay where it is until
-        // the end, then move to the edge of the intro, which looks the same.
         target = pos;
-        if (reveal && reveal.doneAt === now) window.scrollTo(0, endY());
       } else {
         vel += (k * (target - pos) - 2 * Math.sqrt(k) * vel) * dt;
         vel = clamp(vel, -SPRING.maxSpeed, SPRING.maxSpeed);
@@ -308,6 +324,9 @@
       // it plays again only after hello has closed most of the way)
       if (gap < AUTO.at * 0.6) armed = true;
       if (armed && !reveal && !glide && vel > 0 && gap >= AUTO.at && pos < 0.995) { armed = false; startReveal(now); }
+      // leaving the finished hero on the way up: the mirror plays
+      if (pos >= 0.999) armedClose = true;
+      if (armedClose && !reveal && vel < 0 && pos < 0.985 && pos > closeAt + 0.01) { armedClose = false; startAuto(closeAt, now); }
 
       const done = !reveal && !glide && Math.abs(target - pos) < 0.0002 && Math.abs(vel) < 0.0005 &&
                    Math.abs(want - gap) < 0.0002 && Math.abs(gapVel) < 0.0005;
@@ -323,7 +342,7 @@
     window.addEventListener("scroll", () => { if (!reveal) { measure(); kick(); } }, { passive: true });
     window.addEventListener("resize", () => { layout(); if (!reveal) measure(); paint(); kick(); });
 
-    // While the reveal plays, the page does not scroll at all. In the two
+    // While the reveal (or its mirror) plays, the page does not scroll at all. In the two
     // seconds after (AUTO.hold) it does not scroll on down, but a scroll up
     // is free and ends the hold.
     const cancelHold = () => { if (reveal && reveal.doneAt) { reveal = null; track.classList.remove("is-revealing"); } };

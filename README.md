@@ -51,12 +51,16 @@ straight line onto the portrait:
    portrait settles from a slight zoom and the text moves into place at its
    own pace (`AUTO.seconds`), however hard the scroll. For `AUTO.hold` ms
    (2 s) after that the page does not scroll on down; scrolling up is free.
-3. **Going back up** follows the scroll again, and the last stretch of
-   closing glides shut on its own, slowly, landing with no speed left.
+3. **Going back up mirrors it.** Leaving the finished hero, hello gathers
+   back on its own at the same pace, up to where the reveal took over. From
+   there the scroll has it again, against the same magnetic pull, and the
+   last stretch glides shut on its own, landing with no speed left.
    The finished hero holds a scroll for a moment in both directions
    (`EDGE` in `runIntro()`), so a flick does not shoot past it.
 
 - **Where the photo starts:** `EYE` in `runIntro()` (the point and the zoom).
+  The gap opens on the eyes; the photo at rest shows the whole head
+  (`object-position: 50% 4%` in `css/style.css`, matched in `layout()`).
 - Clicking hello plays the reveal.
 - Every visit to the home page, a reload or the WL logo included, starts
   from HELLO.
