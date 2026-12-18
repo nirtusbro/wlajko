@@ -94,7 +94,8 @@ button { font: inherit; }
   color: var(--ink);
 }
 .nav--light { color: var(--paper); }
-.nav__logo { font-family: var(--f-display); font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+.nav__logo { font-family: var(--f-cond); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: .01em; }
+.nav--light .nav__logo { color: var(--lime); }
 .nav__links { display: flex; gap: clamp(18px, 3vw, 40px); }
 .nav__links a { font-family: var(--f-label); font-size: 13px; letter-spacing: .14em; padding: 10px 0; position: relative; }
 .nav__links a::after {
@@ -116,19 +117,19 @@ button { font: inherit; }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 
 /* =========================================================== INTRO
-   Scroll-driven, like the reference in the brief. The hero is pinned
-   while the page scrolls through .intro-track. Two full-screen panels,
-   each cut in half along a straight line, slide open in turn: the name,
-   then hello, then the hero. main.js writes how far each step has got
-   (0 to 1) into --t1 and --t2, and moves the portrait itself.
-   The track's height sets how much scrolling the whole intro takes.   */
-.intro-track { position: relative; height: 460vh; --t1: 0; --t2: 0; --rise: 0; }
+   First a loader: WLAJKOLIJA writes itself in and out, then WL writes
+   itself in as the logo and HELLO appears. Then it is driven by scroll:
+   the hero is pinned while the page scrolls through .intro-track, and the
+   hello panel, cut in half along a straight line, slides open onto the
+   portrait. main.js writes how far it is open (0 to 1) into --t2, and
+   moves the portrait itself. The track's height sets how much scrolling
+   the whole intro takes.   */
+.intro-track { position: relative; height: 400vh; --t2: 0; --rise: 0; }
 .intro-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .intro-stage .hero { height: 100%; min-height: 0; }
 .intro { position: absolute; inset: 0; z-index: 100; cursor: pointer; }
 .intro-track.is-open .intro { pointer-events: none; }
 .intro__panel { position: absolute; inset: 0; }
-.intro__panel--name { z-index: 2; }
 .intro__half {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; padding: var(--pad); will-change: transform; backface-visibility: hidden;
@@ -138,25 +139,39 @@ button { font: inherit; }
    picture, so when they meet there is no hairline, just one whole panel. */
 .intro__half--top { clip-path: inset(0 0 calc(50% - 1px) 0); z-index: 2; }
 .intro__half--bottom { clip-path: inset(50% 0 0 0); }
-.intro__panel--name .intro__half { background: var(--ink); color: var(--lime); }
 .intro__panel--hello .intro__half { background: var(--ink); color: var(--lime); }
-.intro__name {
-  font-family: var(--f-cond); font-weight: 400; text-transform: uppercase; line-height: .86;
-  font-size: min(21.5vw, 62vh); letter-spacing: -.01em; white-space: nowrap;
-}
-.intro__hello {
-  font-family: var(--f-cond); font-weight: 400; text-transform: uppercase; line-height: .86;
-  font-size: min(34vw, 62vh); letter-spacing: -.01em; white-space: nowrap;
-}
-.intro__sub { margin-top: 18px; font-family: var(--f-cond); text-transform: uppercase; font-size: clamp(13px, 1.05vw, 16px); letter-spacing: .02em; color: var(--paper); }
-.intro__skip { position: absolute; left: 0; right: 0; bottom: 24px; z-index: 3; text-align: center; color: var(--lime); opacity: .7; transition: opacity .4s; }
-.intro-track.is-moving .intro__skip { opacity: 0; }
-
-/* the two halves of each panel slide straight apart */
-.intro__panel--name .intro__half--top { transform: translate3d(0, calc(var(--t1) * -51%), 0); }
-.intro__panel--name .intro__half--bottom { transform: translate3d(0, calc(var(--t1) * 51%), 0); }
 .intro__panel--hello .intro__half--top { transform: translate3d(0, calc(var(--t2) * -51%), 0); }
 .intro__panel--hello .intro__half--bottom { transform: translate3d(0, calc(var(--t2) * 51%), 0); }
+
+.intro__loader { position: absolute; inset: 0; z-index: 3; color: var(--lime); display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.intro__name, .intro__hello {
+  font-family: var(--f-cond); font-weight: 400; text-transform: uppercase; line-height: 1;
+  letter-spacing: -.01em; white-space: nowrap;
+}
+.intro__name { font-size: min(12.5vh, 19vw); line-height: .9; text-align: center; }
+.intro__name p { margin: 0; }
+.intro__hello { font-size: min(34vw, 62vh); }
+.intro__sub {
+  margin-top: 18px; font-family: var(--f-cond); text-transform: uppercase; font-size: clamp(13px, 1.05vw, 16px);
+  letter-spacing: .02em; color: var(--paper); opacity: 0; transition: opacity 1s .7s;
+}
+.intro__panel--hello.is-in .intro__sub { opacity: 1; }
+.intro__skip { position: absolute; left: 0; right: 0; bottom: 24px; z-index: 3; text-align: center; color: var(--lime); opacity: .7; transition: opacity .4s; }
+.intro-track.is-loading .intro__skip, .intro-track.is-moving .intro__skip { opacity: 0; }
+
+/* The drum animation, after the reference: a word turns in as if on a
+   drum, growing out of its right edge, and turns away into its left edge.
+   Rows start one after another (--d). */
+.drum { display: inline-block; transform-origin: 100% 50%; transition: transform .9s cubic-bezier(.76, 0, .24, 1) calc(var(--d, 0) * 75ms); }
+.intro .drum { transform: scaleX(0); }
+.intro .is-in .drum { transform: none; }
+.intro .is-in.is-out .drum { transform-origin: 0 50%; transform: scaleX(0); }
+/* the logo, on the home page: hidden until the loader hands over to it */
+.intro-track.is-loading:not(.logo-in) .nav__logo .drum { transform: scaleX(0); }
+.intro-track:not(.is-static) .hero .nav { z-index: 120; }
+.intro-track .nav__links { transition: opacity .8s .5s; }
+.intro-track.is-loading:not(.logo-in) .nav__links { opacity: 0; }
+.intro-track.no-anim * { transition: none !important; }
 
 /* Intro switched off (already seen this session, or reduced motion):
    a plain full-height hero with no extra scrolling. */

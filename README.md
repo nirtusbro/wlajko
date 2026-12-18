@@ -40,28 +40,29 @@ visitor has one, and otherwise falls back to Unbounded from Google Fonts.
 `accolades.html`, `contact.html`.
 
 ## Intro
-The home page opens with the intro, driven by scrolling: the name
-(WLAJKOLIJA, fluo on black) splits open along a straight line to show
-“Hello”, that splits open in turn, and the portrait pulls back from the eye
-while the hero text settles into place. Scrolling back up plays it in
-reverse, and the halves glide back together into one whole panel. Clicking
-anywhere on it skips to the hero.
+The home page opens with a loader: rows of WLAJKOLIJA turn in as if on a
+drum, one after another, turn away the same way, and WL turns in as the
+logo, top left. Then HELLO turns in. From there it is driven by scrolling:
+the hello panel splits open along a straight line, and the portrait pulls
+back from the eye while the hero text settles into place. Scrolling back up
+plays it in reverse. Clicking skips the loader, or after it, skips to the hero.
 
-- The halves hang on a spring, so they feel heavy: they set off slowly,
-  follow the force of the scroll and settle without bouncing.
-  **How heavy:** `SPRING.stiffness` in `runIntro()` in `js/main.js`
-  (lower is heavier).
-- **Where the photo starts:** `EYE` in `runIntro()` (the point it zooms
-  into and how far).
+- The halves hold together like magnets: the first stretch of scrolling
+  barely parts them, then they break free. On the way back, however hard the
+  scroll, the last stretch closes on its own, slowly, into one clean edge.
+  Tune it with `MAGNET` in `runIntro()` in `js/main.js`; how heavy the page
+  feels overall is `SPRING.stiffness` (lower is heavier).
+- **Loader timings:** `LOADER` in `runIntro()` (milliseconds); how many rows:
+  `ROWS` in `js/main.js`.
+- **Where the photo starts:** `EYE` in `runIntro()`.
 - Once a visitor has scrolled through it, coming back to the home page by a
   link (for example the logo) shows the hero straight away. A reload shows
   the intro again.
 - It is switched off for visitors who prefer reduced motion.
 - **How much scrolling it takes:** the `height` of `.intro-track` in
-  `css/style.css` (460vh is about three and a half screens of scrolling).
-- **When each step happens:** `STEPS` in `runIntro()` in `js/main.js`.
-- The big condensed type (WLAJKOLIJA, VLAJKO and the small caps lines in the
-  hero) is **Anton** from Google Fonts (`--f-cond` in `css/style.css`).
+  `css/style.css`. **When each step happens:** `STEPS` in `runIntro()`.
+- The big condensed type (loader, logo, HELLO, VLAJKO and the small caps
+  lines) is **Anton** from Google Fonts (`--f-cond` in `css/style.css`).
 
 ## Deploy (GitHub Pages)
 The repo is <https://github.com/nirtusbro/wlajko>; this folder is its root.
