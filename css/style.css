@@ -37,6 +37,7 @@
   --f-display: "Bagor Expanded", "Unbounded", system-ui, sans-serif;
   --f-body: "Darker Grotesque", system-ui, sans-serif;
   --f-label: "JetBrains Mono", ui-monospace, monospace;
+  --f-cond: "Anton", "Impact", "Arial Narrow", sans-serif; /* massive condensed: intro name, hero name, small caps */
 
   --pad: clamp(20px, 3.4vw, 48px);
   --max: 1440px;
@@ -116,12 +117,12 @@ button { font: inherit; }
 
 /* =========================================================== INTRO
    Scroll-driven, like the reference in the brief. The hero is pinned
-   (sticky) inside a tall track while two panels, each split along a
-   jagged line, "tear" open in turn: name, then hello, then the hero.
-   main.js writes how far each step has got (0 to 1) into --t1 and --t2
-   (the two tears), --zoom and --rise (the hero settling into place).
+   while the page scrolls through .intro-track. Two full-screen panels,
+   each cut in half along a straight line, slide open in turn: the name,
+   then hello, then the hero. main.js writes how far each step has got
+   (0 to 1) into --t1 and --t2, and moves the portrait itself.
    The track's height sets how much scrolling the whole intro takes.   */
-.intro-track { position: relative; height: 420vh; --t1: 0; --t2: 0; --zoom: 0; --rise: 0; }
+.intro-track { position: relative; height: 460vh; --t1: 0; --t2: 0; --rise: 0; }
 .intro-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .intro-stage .hero { height: 100%; min-height: 0; }
 .intro { position: absolute; inset: 0; z-index: 100; cursor: pointer; }
@@ -130,58 +131,69 @@ button { font: inherit; }
 .intro__panel--name { z-index: 2; }
 .intro__half {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: var(--pad); will-change: transform;
+  text-align: center; padding: var(--pad); will-change: transform; backface-visibility: hidden;
 }
-.intro__half--top { clip-path: polygon(0 0,100% 0,100% 46.7%,96% 53%,92% 52.8%,88% 51.9%,84% 51%,80% 48.5%,76% 47.5%,72% 52.4%,68% 52.5%,64% 52.6%,60% 53.4%,56% 47.7%,52% 46.8%,48% 47.4%,44% 48.2%,40% 50.3%,36% 47.8%,32% 52.1%,28% 52.4%,24% 53.3%,20% 49.2%,16% 46.5%,12% 47.2%,8% 49.2%,4% 46.8%,0 47.9%); }
-.intro__half--bottom { clip-path: polygon(0 47.9%,4% 46.8%,8% 49.2%,12% 47.2%,16% 46.5%,20% 49.2%,24% 53.3%,28% 52.4%,32% 52.1%,36% 47.8%,40% 50.3%,44% 48.2%,48% 47.4%,52% 46.8%,56% 47.7%,60% 53.4%,64% 52.6%,68% 52.5%,72% 52.4%,76% 47.5%,80% 48.5%,84% 51%,88% 51.9%,92% 52.8%,96% 53%,100% 46.7%,100% 100%,0 100%); }
-.intro__panel--name .intro__half { background: var(--lime); color: var(--ink); z-index: 2; }
-.intro__panel--hello .intro__half { background: var(--pink); color: var(--blue); z-index: 1; }
-.intro__name { font-size: clamp(56px, 11vw, 170px); }
+/* A straight cut through the middle. The top half reaches 1px past the
+   middle and covers the bottom one there: both halves hold the same
+   picture, so when they meet there is no hairline, just one whole panel. */
+.intro__half--top { clip-path: inset(0 0 calc(50% - 1px) 0); z-index: 2; }
+.intro__half--bottom { clip-path: inset(50% 0 0 0); }
+.intro__panel--name .intro__half { background: var(--ink); color: var(--lime); }
+.intro__panel--hello .intro__half { background: var(--pink); color: var(--blue); }
+.intro__name {
+  font-family: var(--f-cond); font-weight: 400; text-transform: uppercase; line-height: .86;
+  font-size: min(21.5vw, 62vh); letter-spacing: -.01em; white-space: nowrap;
+}
 .intro__hello { font-size: clamp(110px, 21vw, 300px); }
 .intro__sub { margin-top: 12px; font-size: clamp(20px, 2vw, 30px); font-weight: 600; }
-.intro__skip { position: absolute; right: var(--pad); bottom: 24px; z-index: 3; color: var(--ink); opacity: .6; transition: opacity .3s; }
-.intro-track.is-torn-1 .intro__skip { opacity: 0; }
+.intro__skip { position: absolute; left: 0; right: 0; bottom: 24px; z-index: 3; text-align: center; color: var(--lime); opacity: .7; transition: opacity .4s; }
+.intro-track.is-moving .intro__skip { opacity: 0; }
 
-/* the two tears: each half slides off its own way, with a slight twist */
-.intro__panel--name .intro__half--top { transform: translateY(calc(var(--t1) * -104%)) rotate(calc(var(--t1) * -3deg)); }
-.intro__panel--name .intro__half--bottom { transform: translateY(calc(var(--t1) * 104%)) rotate(calc(var(--t1) * 3deg)); }
-.intro__panel--hello .intro__half--top { transform: translateY(calc(var(--t2) * -104%)) rotate(calc(var(--t2) * 3deg)); }
-.intro__panel--hello .intro__half--bottom { transform: translateY(calc(var(--t2) * 104%)) rotate(calc(var(--t2) * -3deg)); }
-/* Until a panel starts to tear, its bottom half is shown whole (unclipped),
-   so no hairline shows along the tear line through the letters. */
-.intro-track:not(.is-torn-1) .intro__panel--name .intro__half--bottom,
-.intro-track:not(.is-torn-2) .intro__panel--hello .intro__half--bottom { clip-path: none; }
+/* the two halves of each panel slide straight apart */
+.intro__panel--name .intro__half--top { transform: translate3d(0, calc(var(--t1) * -51%), 0); }
+.intro__panel--name .intro__half--bottom { transform: translate3d(0, calc(var(--t1) * 51%), 0); }
+.intro__panel--hello .intro__half--top { transform: translate3d(0, calc(var(--t2) * -51%), 0); }
+.intro__panel--hello .intro__half--bottom { transform: translate3d(0, calc(var(--t2) * 51%), 0); }
 
 /* Intro switched off (already seen this session, or reduced motion):
    a plain full-height hero with no extra scrolling. */
 .intro-track.is-static { height: auto; }
 .intro-track.is-static .intro-stage { position: static; height: auto; overflow: visible; }
-.intro-track.is-static .intro-stage .hero { height: auto; min-height: 100svh; }
+.intro-track.is-static .intro-stage .hero { height: 100vh; height: 100svh; min-height: 560px; }
 .intro-track.is-static .intro { display: none; }
 
-/* ============================================================ HOME */
+/* =========================================================== HERO */
 .hero { position: relative; min-height: 100svh; background: var(--ink); color: var(--paper); overflow: hidden; }
-.hero__img { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; overflow: hidden; }
-.hero__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; transform-origin: 60% 40%; }
-.hero__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 0, transparent 30%); }
-.hero__text { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(32px, 6vh, 64px); z-index: 2; }
-.hero__callme { font-size: clamp(26px, 2.8vw, 42px); font-weight: 500; margin-left: .2em; }
-.hero__name { font-size: clamp(96px, 17vw, 260px); color: var(--lime); margin-top: -.12em; letter-spacing: -.045em; }
-.hero__row { margin-top: 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-.hero__intro { font-size: clamp(20px, 2vw, 30px); font-weight: 600; max-width: 34ch; }
-.hero__scroll { color: var(--line); }
-.hero__star { position: absolute; left: 46%; top: 16%; width: clamp(56px, 7vw, 100px); height: auto; color: var(--lime); z-index: 2; animation: spin 24s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-/* revealed by the intro as it is scrolled: the photo zooms out, the text rises */
-.intro-track:not(.is-static) .hero__img img { transform: scale(calc(1.35 - var(--zoom) * .35)); will-change: transform; }
-.intro-track:not(.is-static) .hero__text { transform: translateY(calc((1 - var(--rise)) * 110px)); opacity: var(--rise); }
-@keyframes heroZoom { from { transform: scale(1.35); } }
+.hero__img { position: absolute; inset: 0; overflow: hidden; }
+.hero__img img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 22%; transform-origin: 0 0; will-change: transform;
+}
+.hero__img::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,.55) 0, transparent 18%, transparent 52%, rgba(10,10,10,.85) 88%);
+}
+.hero__text {
+  position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(24px, 4.5vh, 48px); z-index: 2;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.hero__small {
+  font-family: var(--f-cond); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(13px, 1.05vw, 16px); line-height: 1.35; letter-spacing: .02em;
+}
+.hero__callme { color: var(--lime); }
+.hero__name {
+  font-family: var(--f-cond); font-weight: 400; text-transform: uppercase; color: var(--lime);
+  font-size: min(31vw, 52vh); line-height: .8; letter-spacing: -.005em; margin: .06em 0 .1em;
+}
+.hero__intro { opacity: .75; }
+.hero__story { max-width: 62ch; margin-top: 4px; }
+.hero__star { position: absolute; right: calc(var(--pad) + 2vw); top: 18%; width: clamp(48px, 5.5vw, 84px); height: auto; color: var(--lime); z-index: 2; animation: spin 24s linear infinite; }
 
-.name-story { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; }
-.name-story .label { grid-column: 1 / span 3; color: var(--muted); padding-top: 14px; }
-.name-story__body { grid-column: 4 / span 9; }
-.name-story__big { font-family: var(--f-display); font-weight: 600; font-size: clamp(34px, 4vw, 60px); line-height: 1.08; letter-spacing: -.03em; }
-.name-story__small { margin-top: 36px; max-width: 30ch; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.2; color: #3a3a3a; }
+/* revealed by the intro as it is scrolled: the text settles into place */
+.intro-track:not(.is-static) .hero__text { transform: translateY(calc((1 - var(--rise)) * 80px)); opacity: var(--rise); }
+.intro-track:not(.is-static) .hero__star { opacity: var(--rise); }
+@keyframes heroZoom { from { transform: scale(1.35); } }
 
 .status { position: relative; background: var(--blue); color: var(--paper); }
 .status__line { font-size: clamp(30px, 3.8vw, 56px); font-weight: 600; }
@@ -384,10 +396,8 @@ button { font: inherit; }
 @media (max-width: 760px) {
   .nav__links { gap: 16px; }
   .nav__links a { font-size: 11px; }
-  .hero__img { width: 100%; opacity: .55; }
-  .hero__img::after { background: linear-gradient(0deg, var(--ink) 10%, transparent 60%); }
-  .hero__star { left: auto; right: var(--pad); top: 90px; }
-  .name-story .label, .name-story__body { grid-column: 1 / -1; }
+  .hero__star { top: 90px; }
+  .hero__small { font-size: 12px; }
   .timeline { grid-template-columns: 1fr 1fr; }
   .teaser__grid { grid-template-columns: 1fr; }
   .work-grid .card--mid, .work-grid .card--small { grid-column: span 12; }

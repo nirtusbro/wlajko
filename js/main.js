@@ -78,32 +78,22 @@
       <div class="intro-track" id="intro-track"><div class="intro-stage">
       <header class="hero on-dark" id="hero">
         ${nav("light")}
-        <div class="hero__img"><img src="assets/img/portrait.jpg" alt="Portrait of ${esc(p.fullName)}"></div>
+        <div class="hero__img"><img src="assets/img/portrait.jpg" alt="Portrait of ${esc(p.fullName)}" id="hero-img"></div>
         <div class="hero__star">${STAR.replace('class="star"', 'class="star" style="width:100%;height:auto"')}</div>
         <div class="hero__text">
-          <p class="hero__callme">${esc(h.callMe)}</p>
-          <h1 class="display hero__name">${esc(p.nickname)}</h1>
-          <div class="hero__row">
-            <p class="hero__intro">${esc(h.intro)}</p>
-            <p class="label hero__scroll">Senior copywriter · scroll ↓</p>
-          </div>
+          <p class="hero__small hero__callme">${esc(h.callMe)}</p>
+          <h1 class="hero__name">${esc(p.nickname)}</h1>
+          <p class="hero__small hero__intro">${esc(h.intro)}</p>
+          <p class="hero__small hero__story">${esc(h.nameStory)}</p>
         </div>
       </header>
       ${introMarkup()}
       </div></div>
 
       <main>
-        <section class="section wrap name-story">
-          <p class="label">01 — The name</p>
-          <div class="name-story__body" data-reveal>
-            <p class="name-story__big">${esc(h.nameStory.split(". ")[0])}.</p>
-            <p class="name-story__small">${esc(h.nameStory.split(". ").slice(1).join(". "))}</p>
-          </div>
-        </section>
-
         <section class="section status on-blue">
           <div class="wrap">
-            <p class="label" style="margin-bottom:28px;opacity:.85">02 — Status</p>
+            <p class="label" style="margin-bottom:28px;opacity:.85">01 — Status</p>
             <p class="status__line" data-reveal>${esc(h.status.before)}</p>
             <p class="display status__word" data-reveal>${esc(h.status.word)}</p>
             <div class="status__row" data-reveal>
@@ -116,7 +106,7 @@
 
         <section class="section exp">
           <div class="wrap">
-            <p class="label" style="margin-bottom:28px">03 — Experience</p>
+            <p class="label" style="margin-bottom:28px">02 — Experience</p>
             <div class="exp__head">
               <div data-reveal>
                 <p class="exp__small">${esc(h.experience.long)}</p>
@@ -155,7 +145,7 @@
     return `<div class="intro" id="intro" aria-hidden="true">
       <div class="intro__panel intro__panel--hello">${helloHalf("top")}${helloHalf("bottom")}</div>
       <div class="intro__panel intro__panel--name">${nameHalf("top")}${nameHalf("bottom")}</div>
-      <p class="label intro__skip">Scroll ↓ · click to skip</p>
+      <p class="label intro__skip">Scroll ↓</p>
     </div>`;
   }
 
@@ -163,14 +153,27 @@
   // scrolls through #intro-track, and the scroll position decides how far
   // each step has got. Where each step starts and ends (as a share of that
   // scroll, 0 to 1) is set in STEPS.
+  //
+  // The panels do not follow the scrollbar 1:1. They hang on a spring
+  // (SPRING), so they have weight: they set off slowly, keep up with a
+  // strong scroll, glide on after it, and settle without bouncing. Each
+  // opening is also eased in and out, so the halves start heavy and, on the
+  // way back, slow right down before their edges meet.
   function runIntro() {
     const STEPS = {
-      tear1: [0.03, 0.38],  // name panel tears open, showing hello
-      tear2: [0.45, 0.80],  // hello panel tears open, showing the hero
-      zoom:  [0.45, 0.97],  // portrait zooms out
-      rise:  [0.72, 0.97],  // hero text moves up into its final place
+      tear1: [0.02, 0.36],  // the name panel opens, showing hello
+      tear2: [0.42, 0.76],  // the hello panel opens, showing the portrait
+      zoom:  [0.42, 0.98],  // the portrait pulls back from the eye
+      rise:  [0.74, 0.98],  // hero text settles into place
     };
-    const track = $("#intro-track"), intro = $("#intro"), hero = $("#hero");
+    // stiffness: higher follows the scroll more tightly, lower feels heavier.
+    // Damping is set for the fastest settle with no overshoot.
+    const SPRING = { stiffness: 30 };
+    // Where the portrait starts: zoomed into this point (the lit eye, as a
+    // share of the photo's width and height), this many times larger.
+    const EYE = { x: 0.512, y: 0.205, zoom: 6 };
+
+    const track = $("#intro-track"), intro = $("#intro"), hero = $("#hero"), img = $("#hero-img");
 
     // Seen once already and now arriving by a link (e.g. the logo): skip it.
     // A reload or back/forward keeps it, so the restored scroll position fits.
@@ -180,42 +183,69 @@
     const viaLink = !entry || entry.type === "navigate";
     if (reduced || (seen && viaLink)) { track.classList.add("is-static"); return; }
 
-    const clamp = (v) => Math.min(1, Math.max(0, v));
+    const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
     const part = (p, [from, to]) => clamp((p - from) / (to - from));
+    const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const easeOut = (t) => 1 - Math.pow(1 - t, 3);
     const endY = () => track.offsetTop + track.offsetHeight - window.innerHeight;
-    let target = 0, shown = 0, frame = 0, open = false;
 
+    // The portrait: where the eye sits on screen once the photo is at rest.
+    let box = { w: 1, h: 1, ex: 0, ey: 0 };
+    const layout = () => {
+      const w = img.clientWidth || window.innerWidth, h = img.clientHeight || window.innerHeight;
+      const iw = img.naturalWidth || 1611, ih = img.naturalHeight || 2000;
+      const c = Math.max(w / iw, h / ih), dw = iw * c, dh = ih * c;
+      const ox = (w - dw) * 0.5, oy = (h - dh) * 0.22; // matches object-position: 50% 22%
+      box = { w, h, ex: ox + EYE.x * dw, ey: oy + EYE.y * dh };
+    };
+    const paintImg = (z) => {
+      // zoom out at an even pace (by ratio), while the eye travels from the
+      // middle of the screen, where the panels open, to its place at rest
+      const s = Math.pow(EYE.zoom, 1 - z);
+      const f = (EYE.zoom - s) / (EYE.zoom - 1);
+      const x = box.w / 2 + (box.ex - box.w / 2) * f, y = box.h / 2 + (box.ey - box.h / 2) * f;
+      const tx = clamp(x - s * box.ex, box.w - s * box.w, 0), ty = clamp(y - s * box.ey, box.h - s * box.h, 0);
+      img.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+    };
+
+    let target = 0, pos = 0, vel = 0, last = 0, frame = 0, open = false;
     const paint = (p) => {
-      const t1 = part(p, STEPS.tear1), t2 = part(p, STEPS.tear2);
-      track.style.setProperty("--t1", t1.toFixed(4));
-      track.style.setProperty("--t2", t2.toFixed(4));
-      track.style.setProperty("--zoom", easeOut(part(p, STEPS.zoom)).toFixed(4));
+      const t1 = easeInOut(part(p, STEPS.tear1)), t2 = easeInOut(part(p, STEPS.tear2));
+      track.style.setProperty("--t1", t1.toFixed(5));
+      track.style.setProperty("--t2", t2.toFixed(5));
       track.style.setProperty("--rise", easeOut(part(p, STEPS.rise)).toFixed(4));
-      track.classList.toggle("is-torn-1", t1 > 0);
-      track.classList.toggle("is-torn-2", t2 > 0);
-      open = t2 >= 1;
+      paintImg(easeInOut(part(p, STEPS.zoom)));
+      track.classList.toggle("is-moving", p > 0.004);
+      open = t2 >= 0.999;
       track.classList.toggle("is-open", open);
     };
     const measure = () => {
       const distance = track.offsetHeight - window.innerHeight;
       target = distance > 0 ? clamp((window.scrollY - track.offsetTop) / distance) : 1;
     };
-    // Ease towards the scroll position a little each frame, so a mouse
-    // wheel's steps come out as one smooth movement.
-    const step = () => {
-      frame = 0;
-      shown += (target - shown) * 0.16;
-      if (Math.abs(target - shown) < 0.0005) shown = target;
-      paint(shown);
-      if (shown !== target) frame = requestAnimationFrame(step);
-      else if (shown >= 1) { try { sessionStorage.setItem("vk-intro", "1"); } catch (e) {} }
+    const k = SPRING.stiffness, damping = 2 * Math.sqrt(k);
+    const step = (now) => {
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60);
+      last = now;
+      vel += (k * (target - pos) - damping * vel) * dt;
+      pos += vel * dt;
+      if (pos < 0) { pos = 0; vel = Math.max(0, vel); } // the edges meet, they never pass
+      if (pos > 1) { pos = 1; vel = Math.min(0, vel); }
+      const done = Math.abs(target - pos) < 0.0002 && Math.abs(vel) < 0.0005;
+      if (done) { pos = target; vel = 0; }
+      paint(pos);
+      if (done) {
+        frame = 0; last = 0;
+        if (pos >= 1) { try { sessionStorage.setItem("vk-intro", "1"); } catch (e) {} }
+      } else frame = requestAnimationFrame(step);
     };
-    const onScroll = () => { measure(); if (!frame) frame = requestAnimationFrame(step); };
+    const kick = () => { if (!frame) { last = 0; frame = requestAnimationFrame(step); } };
+    const onScroll = () => { measure(); kick(); };
 
-    measure(); shown = target; paint(shown);
+    layout(); measure(); pos = target; paint(pos);
+    if (!img.complete) img.addEventListener("load", () => { layout(); paint(pos); });
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", () => { layout(); measure(); paint(pos); kick(); });
     // Click anywhere on the panels: scroll on to the finished hero.
     intro.addEventListener("click", () => window.scrollTo({ top: endY(), behavior: "smooth" }));
     // Keyboard focus landing on the hero (its nav) while it is still covered: uncover it at once.

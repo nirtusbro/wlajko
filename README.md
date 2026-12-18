@@ -40,18 +40,28 @@ visitor has one, and otherwise falls back to Unbounded from Google Fonts.
 `accolades.html`, `contact.html`.
 
 ## Intro
-The home page opens with the intro from the brief, and it is driven by
-scrolling: the name tears open to show “Hello”, that tears open to show the
-hero, and the portrait zooms out as the text moves into place. Scrolling back
-up plays it in reverse. Clicking anywhere on it skips to the hero.
+The home page opens with the intro, driven by scrolling: the name
+(WLAJKOLIJA, fluo on black) splits open along a straight line to show
+“Hello”, that splits open in turn, and the portrait pulls back from the eye
+while the hero text settles into place. Scrolling back up plays it in
+reverse, and the halves glide back together into one whole panel. Clicking
+anywhere on it skips to the hero.
 
+- The halves hang on a spring, so they feel heavy: they set off slowly,
+  follow the force of the scroll and settle without bouncing.
+  **How heavy:** `SPRING.stiffness` in `runIntro()` in `js/main.js`
+  (lower is heavier).
+- **Where the photo starts:** `EYE` in `runIntro()` (the point it zooms
+  into and how far).
 - Once a visitor has scrolled through it, coming back to the home page by a
   link (for example the logo) shows the hero straight away. A reload shows
   the intro again.
 - It is switched off for visitors who prefer reduced motion.
 - **How much scrolling it takes:** the `height` of `.intro-track` in
-  `css/style.css` (420vh is about three screens of scrolling).
+  `css/style.css` (460vh is about three and a half screens of scrolling).
 - **When each step happens:** `STEPS` in `runIntro()` in `js/main.js`.
+- The big condensed type (WLAJKOLIJA, VLAJKO and the small caps lines in the
+  hero) is **Anton** from Google Fonts (`--f-cond` in `css/style.css`).
 
 ## Deploy (GitHub Pages)
 The repo is <https://github.com/nirtusbro/wlajko>; this folder is its root.
