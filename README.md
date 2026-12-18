@@ -40,32 +40,31 @@ visitor has one, and otherwise falls back to Unbounded from Google Fonts.
 `accolades.html`, `contact.html`.
 
 ## Intro
-The home page opens with a loader: WLAJKOLIJA turns in as if on a drum,
-turns away the same way, and WL turns in as the logo, top left. Then HELLO
-fades in. From there it is driven by scrolling:
-the hello panel splits open along a straight line, and the portrait pulls
-back from the eye while the hero text settles into place. Scrolling back up
-plays it in reverse. Clicking skips the loader, or after it, skips to the hero.
+The home page opens on HELLO, which fades in. Scrolling parts it along a
+straight line onto the portrait:
 
-- The halves hold together like magnets: the first stretch of scrolling
-  barely parts them, then they break free. On the way back, however hard the
-  scroll, the last stretch glides shut on its own, slowly, and lands with no
-  speed left, so the edges meet without a knock.
-  Tune it with `MAGNET` in `runIntro()` in `js/main.js`; how heavy the page
-  feels overall is `SPRING.stiffness` (lower is heavier).
-- **The edge holds:** a scroll that reaches the finished hero, going down,
-  or comes back up to it, stops there however hard it was. Only a fresh
-  scroll after a short pause goes past (`EDGE.pause` in `runIntro()`).
-- **Loader timings:** `LOADER` in `runIntro()` (milliseconds).
-- **Where the photo starts:** `EYE` in `runIntro()`.
-- Once a visitor has scrolled through it, coming back to the home page by a
-  link (for example the logo) shows the hero straight away. A reload shows
-  the intro again.
+1. **Parting hello** follows the scroll, with weight: the halves hold
+   together like magnets and only part slowly at first, and even the hardest
+   flick moves them at a weighty pace (`SPRING`, `MAGNET` in `runIntro()` in
+   `js/main.js`).
+2. **The reveal plays on its own.** Once they break free (`AUTO.at`), the
+   portrait settles from a slight zoom and the text moves into place at its
+   own pace (`AUTO.seconds`), however hard the scroll. The page cannot go on
+   until `AUTO.hold` ms (2 s) after that, and until the scroll that brought
+   it there has died down.
+3. **Going back up** follows the scroll again, and the last stretch of
+   closing glides shut on its own, slowly, landing with no speed left.
+   Coming up from below, a scroll stops at the finished hero first.
+
+- **Where the photo starts:** `EYE` in `runIntro()` (the point and the zoom).
+- Clicking hello plays the reveal.
+- Once a visitor has seen it, coming back to the home page by a link (for
+  example the logo) shows the hero straight away. A reload shows it again.
 - It is switched off for visitors who prefer reduced motion.
 - **How much scrolling it takes:** the `height` of `.intro-track` in
   `css/style.css`. **When each step happens:** `STEPS` in `runIntro()`.
-- The big condensed type (loader, logo, HELLO, VLAJKO and the small caps
-  lines) is **Anton** from Google Fonts (`--f-cond` in `css/style.css`).
+- The big condensed type (logo, HELLO, VLAJKO and the small caps lines) is
+  **Anton** from Google Fonts (`--f-cond` in `css/style.css`).
 
 ## Deploy (GitHub Pages)
 The repo is <https://github.com/nirtusbro/wlajko>; this folder is its root.

@@ -20,7 +20,7 @@
     const link = (href, label, key) =>
       `<a href="${href}"${page === key ? ' aria-current="page"' : ""}>${label}</a>`;
     return `<nav class="nav ${theme === "light" ? "nav--light" : ""}" aria-label="Main">
-      <a class="nav__logo" href="index.html" aria-label="${esc(S.person.nickname)} — home"><span aria-hidden="true">${drum("WL")}</span></a>
+      <a class="nav__logo" href="index.html" aria-label="${esc(S.person.nickname)} — home">WL</a>
       <div class="nav__links">${link("work.html", "WORK", "work")}${link("accolades.html", "ACCOLADES", "accolades")}${link("contact.html", "CONTACT", "contact")}</div>
     </nav>`;
   }
@@ -75,7 +75,7 @@
     const h = S.home, p = S.person;
     const app = $("#app");
     app.innerHTML = `
-      <div class="intro-track is-loading" id="intro-track"><div class="intro-stage">
+      <div class="intro-track" id="intro-track"><div class="intro-stage">
       <header class="hero on-dark" id="hero">
         ${nav("light")}
         <div class="hero__img"><img src="assets/img/portrait.jpg" alt="Portrait of ${esc(p.fullName)}" id="hero-img"></div>
@@ -139,56 +139,54 @@
   }
 
   /* ----------------------------------------------------- intro sequence */
-  // The "drum" animation used by the loader and the logo, after the
-  // reference: a word turns in as if on a drum, growing from the right
-  // edge, and turns away to the left. --d delays it, in steps of 75ms.
-  const drum = (text, d = 0) => `<span class="drum" style="--d:${d}">${esc(text)}</span>`;
-
   function introMarkup() {
-    const h = S.home, p = S.person;
+    const h = S.home;
     const helloHalf = (pos) => `<div class="intro__half intro__half--${pos}"><p class="intro__hello">${esc(h.hello)}</p><p class="intro__sub">${esc(h.intro)}</p></div>`;
     return `<div class="intro" id="intro" aria-hidden="true">
       <div class="intro__panel intro__panel--hello" id="intro-hello">${helloHalf("top")}${helloHalf("bottom")}</div>
-      <div class="intro__loader" id="intro-loader"><p class="intro__name">${drum(p.handle)}</p></div>
       <p class="label intro__skip">Scroll ↓</p>
     </div>`;
   }
 
-  // First the loader: WLAJKOLIJA turns in on its drum in the middle of the
-  // screen, turns away the same way, and WL turns in as the logo, top left.
-  // Then HELLO fades in. LOADER holds the timings in milliseconds.
+  // The home page opens on HELLO, which fades in. The hero stays pinned
+  // while the page scrolls through #intro-track.
   //
-  // After that the intro is driven by scroll: the hero stays pinned while
-  // the page scrolls through #intro-track, and the scroll position decides
-  // how far each step has got. Where each step starts and ends (as a share
-  // of that scroll, 0 to 1) is set in STEPS.
+  // 1. Parting hello is driven by scroll, with weight. The page position
+  //    hangs on a spring (SPRING), and the halves hold together like magnets
+  //    (MAGNET): the first stretch of scrolling only just parts them.
+  // 2. Once they break free (AUTO.at), the scroll lets go: the reveal plays
+  //    on its own (AUTO.seconds), however hard the scroll was, until the
+  //    portrait and text are in place. Then the page stays locked for
+  //    AUTO.hold ms more, and until the scroll that brought it here has died.
+  // 3. Going back up is driven by scroll again, and the last stretch of
+  //    closing (MAGNET.zone) glides shut on its own, slowly, landing with no
+  //    speed left: one clean edge.
   //
-  // The hello halves have weight. The page position hangs on a spring
-  // (SPRING), so it sets off slowly and glides on after a scroll. The halves
-  // hold together like magnets (MAGNET): the first stretch of scrolling only
-  // just parts them, then they break free. On the way back, however hard the
-  // scroll, once the gap is narrower than MAGNET.zone they glide shut on
-  // their own, slowly, and land with no speed left: one clean edge.
+  // Where each step sits along the track (as a share of it, 0 to 1) is set
+  // in STEPS.
   function runIntro() {
-    const LOADER = { nameIn: 150, nameOut: 1700, logoIn: 2350, helloIn: 2650, done: 3300 };
     const STEPS = {
       tear: [0.03, 0.70],  // the hello panel opens, showing the portrait
-      zoom: [0.03, 0.97],  // the portrait pulls back from the eye
-      rise: [0.66, 0.97],  // hero text settles into place
+      zoom: [0.03, 0.97],  // the portrait settles from a slight zoom
+      rise: [0.80, 0.99],  // hero text settles into place
     };
     // stiffness: higher follows the scroll more tightly, lower feels heavier.
-    // Damping is set for the fastest settle with no overshoot.
-    const SPRING = { stiffness: 30 };
+    // maxSpeed: the most of the track it covers in a second, so even the
+    // hardest flick parts hello at a weighty pace.
+    const SPRING = { stiffness: 30, maxSpeed: 0.6 };
     // pull: how hard the halves hold together while they are being parted
     // (higher holds longer). zone: below this opening (0 to 1) they close by
     // themselves. glide: seconds that closing takes from the edge of the zone.
     const MAGNET = { pull: 2.6, zone: 0.2, glide: 2.0 };
-    // Where the portrait starts: zoomed into this point (the lit eye, as a
-    // share of the photo's width and height), this many times larger.
-    const EYE = { x: 0.512, y: 0.205, zoom: 2.4 };
+    // at: how open (0 to 1) hello is when the reveal takes over. seconds: how
+    // long the reveal takes from there. hold: ms the page stays put after it.
+    const AUTO = { at: 0.22, seconds: 2.2, hold: 2000, settle: 350 };
+    // Where the portrait starts: slightly zoomed into this point (the lit
+    // eye, as a share of the photo's width and height), this many times larger.
+    const EYE = { x: 0.512, y: 0.205, zoom: 1.25 };
 
     const track = $("#intro-track"), intro = $("#intro"), hero = $("#hero"), img = $("#hero-img");
-    const loader = $("#intro-loader"), hello = $("#intro-hello");
+    const hello = $("#intro-hello");
 
     // Seen once already and now arriving by a link (e.g. the logo): skip it.
     // A reload or back/forward keeps it, so the restored scroll position fits.
@@ -196,43 +194,29 @@
     try { seen = sessionStorage.getItem("vk-intro") === "1"; } catch (e) {}
     const entry = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
     const viaLink = !entry || entry.type === "navigate";
-    if (reduced || (seen && viaLink)) { track.classList.remove("is-loading"); track.classList.add("is-static"); return; }
+    if (reduced || (seen && viaLink)) { track.classList.add("is-static"); return; }
 
-    /* --- loader */
-    const root = document.documentElement;
-    const timers = [];
-    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-    let loading = true;
-    const finishLoading = (instant) => {
-      if (!loading) return;
-      loading = false;
-      timers.forEach(clearTimeout);
-      if (instant) track.classList.add("no-anim");
-      loader.classList.add("is-in", "is-out");
-      track.classList.add("logo-in");
-      hello.classList.add("is-in");
-      track.classList.remove("is-loading");
-      root.style.overflow = "";
-      if (instant) requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove("no-anim")));
-    };
-    if (window.scrollY > track.offsetTop + 2) finishLoading(true); // came back mid-page
-    else {
-      track.classList.add("is-loading");
-      root.style.overflow = "hidden"; // no scrolling until hello is there
-      at(LOADER.nameIn, () => loader.classList.add("is-in"));
-      at(LOADER.nameOut, () => loader.classList.add("is-out"));
-      at(LOADER.logoIn, () => track.classList.add("logo-in"));
-      at(LOADER.helloIn, () => hello.classList.add("is-in"));
-      at(LOADER.done, () => finishLoading(false));
-    }
+    // hello fades in (at once, if the page comes back scrolled part way down)
+    if (window.scrollY > track.offsetTop + 2) {
+      track.classList.add("no-anim"); hello.classList.add("is-in");
+      requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove("no-anim")));
+    } else requestAnimationFrame(() => requestAnimationFrame(() => hello.classList.add("is-in")));
 
-    /* --- scroll */
     const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
     const part = (p, [from, to]) => clamp((p - from) / (to - from));
     const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const easeOut = (t) => 1 - Math.pow(1 - t, 3);
     const magnet = (u) => Math.pow(u, MAGNET.pull);
-    const endY = () => track.offsetTop + track.offsetHeight - window.innerHeight;
+    const distance = () => track.offsetHeight - window.innerHeight;
+    const endY = () => track.offsetTop + distance();
+
+    // A curve from 0 to 1 that starts at slope m and ends with no speed and
+    // no pull left (a quintic): used for the closing glide and the reveal,
+    // so neither starts with a jerk nor lands with a knock.
+    const smooth = (u, m) => {
+      const A = 10 - 6 * m, B = -15 + 8 * m, C = 6 - 3 * m;
+      return { f: m * u + A * u ** 3 + B * u ** 4 + C * u ** 5, df: m + 3 * A * u ** 2 + 4 * B * u ** 3 + 5 * C * u ** 4 };
+    };
 
     // The portrait: where the eye sits on screen once the photo is at rest.
     let box = { w: 1, h: 1, ex: 0, ey: 0 };
@@ -244,10 +228,8 @@
       box = { w, h, ex: ox + EYE.x * dw, ey: oy + EYE.y * dh };
     };
     const paintImg = (z) => {
-      // zoom out at an even pace (by ratio), while the eye travels from the
-      // middle of the screen, where the panels open, to its place at rest
       const s = Math.pow(EYE.zoom, 1 - z);
-      const f = (EYE.zoom - s) / (EYE.zoom - 1);
+      const f = EYE.zoom > 1 ? (EYE.zoom - s) / (EYE.zoom - 1) : 1;
       const x = box.w / 2 + (box.ex - box.w / 2) * f, y = box.h / 2 + (box.ey - box.h / 2) * f;
       const tx = clamp(x - s * box.ex, box.w - s * box.w, 0), ty = clamp(y - s * box.ey, box.h - s * box.h, 0);
       img.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
@@ -255,23 +237,10 @@
 
     // pos: the page position on its spring. gap: how far the halves are open.
     let target = 0, pos = 0, vel = 0, gap = 0, gapVel = 0, last = 0, frame = 0, open = false;
-    // The closing glide: a curve from where the halves are to where they
-    // meet that starts at their current speed and ends with no speed and no
-    // pull left (a quintic), so the edges touch without the slightest knock.
-    let glide = null;
-    const startGlide = (to, now) => {
-      const dist = gap - to;
-      const T = MAGNET.glide * (0.45 + 0.55 * Math.min(1, dist / MAGNET.zone));
-      const m = clamp(gapVel * T / dist, -2, 0);
-      glide = { from: gap, to, dist, T, m, t0: now };
-    };
-    const glideAt = (g, now) => {
-      const u = clamp((now - g.t0) / 1000 / g.T), m = g.m;
-      const a = -10 - 6 * m, b = 15 + 8 * m, c = -6 - 3 * m;
-      const h = 1 + m * u + a * u ** 3 + b * u ** 4 + c * u ** 5;
-      const dh = m + 3 * a * u ** 2 + 4 * b * u ** 3 + 5 * c * u ** 4;
-      return { u, gap: g.to + g.dist * h, vel: g.dist * dh / g.T };
-    };
+    let glide = null;   // the closing glide, while it runs
+    let reveal = null;  // the reveal on its own, while it runs or holds
+    let lastWheel = 0;
+
     const paint = () => {
       track.style.setProperty("--t2", gap.toFixed(5));
       track.style.setProperty("--rise", easeOut(part(pos, STEPS.rise)).toFixed(4));
@@ -281,84 +250,114 @@
       track.classList.toggle("is-open", open);
     };
     const measure = () => {
-      const distance = track.offsetHeight - window.innerHeight;
-      target = distance > 0 ? clamp((window.scrollY - track.offsetTop) / distance) : 1;
+      const d = distance();
+      target = d > 0 ? clamp((window.scrollY - track.offsetTop) / d) : 1;
     };
+
+    const startGlide = (to, now) => {
+      const dist = gap - to;
+      const T = MAGNET.glide * (0.45 + 0.55 * Math.min(1, dist / MAGNET.zone));
+      glide = { from: gap, to, dist, T, m: clamp(-gapVel * T / dist, 0, 2), t0: now };
+    };
+    const startReveal = (now) => {
+      const T = AUTO.seconds * (0.6 + 0.4 * (1 - pos));
+      reveal = { from: pos, T, m: clamp(vel * T / Math.max(0.001, 1 - pos), 0, 1.2), t0: now, doneAt: 0 };
+      track.classList.add("is-revealing");
+    };
+
     const k = SPRING.stiffness;
     const step = (now) => {
       const dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60);
       last = now;
-      // the page position
-      vel += (k * (target - pos) - 2 * Math.sqrt(k) * vel) * dt;
-      pos = clamp(pos + vel * dt);
-      if (pos === 0 || pos === 1) vel = 0;
+
+      if (reveal) {
+        // the reveal runs on its own and carries the page along with it
+        if (!reveal.doneAt) {
+          const u = clamp((now - reveal.t0) / 1000 / reveal.T), c = smooth(u, reveal.m);
+          pos = reveal.from + (1 - reveal.from) * c.f;
+          vel = (1 - reveal.from) * c.df / reveal.T;
+          if (u >= 1) { pos = 1; vel = 0; reveal.doneAt = now; try { sessionStorage.setItem("vk-intro", "1"); } catch (e) {} }
+        } else if (now - reveal.doneAt >= AUTO.hold && now - lastWheel >= AUTO.settle) {
+          reveal = null; // held long enough, and the scroll has died down: let go
+          track.classList.remove("is-revealing");
+        }
+        // The stage is pinned, so the page itself can stay where it is until
+        // the end, then move to the edge of the intro, which looks the same.
+        target = pos;
+        if (reveal && reveal.doneAt === now) window.scrollTo(0, endY());
+      } else {
+        vel += (k * (target - pos) - 2 * Math.sqrt(k) * vel) * dt;
+        vel = clamp(vel, -SPRING.maxSpeed, SPRING.maxSpeed);
+        pos = clamp(pos + vel * dt);
+        if (pos === 0 || pos === 1) vel = 0;
+      }
+
       // the halves: follow the page, except when closing the last stretch
       const want = magnet(part(pos, STEPS.tear));
-      // aim the glide where the page is headed, not where it is on the way
-      const goal = magnet(part(target, STEPS.tear));
+      const goal = reveal ? want : magnet(part(target, STEPS.tear)); // where the page is headed
       if (glide && goal > glide.to + 0.002) glide = null;              // pulled apart again: let go
       else if (glide && goal < glide.to - 0.01) startGlide(goal, now);  // closing further: re-aim
       if (!glide && goal < gap && want < gap && gap <= MAGNET.zone) startGlide(goal, now);
       if (glide) {
-        const g = glideAt(glide, now);
-        gap = g.gap; gapVel = g.vel;
-        if (g.u >= 1) { gap = glide.to; gapVel = 0; glide = null; }
+        const u = clamp((now - glide.t0) / 1000 / glide.T), c = smooth(u, glide.m);
+        gap = glide.from - glide.dist * c.f;
+        gapVel = -glide.dist * c.df / glide.T;
+        if (u >= 1) { gap = glide.to; gapVel = 0; glide = null; }
       } else {
         gapVel += (90 * (want - gap) - 2 * Math.sqrt(90) * gapVel) * dt;
         gap = clamp(gap + gapVel * dt);
         if (gap === 0 || gap === 1) gapVel = 0;
       }
-      const done = !glide && Math.abs(target - pos) < 0.0002 && Math.abs(vel) < 0.0005 &&
+
+      // broken free on the way down: the reveal takes over
+      if (!reveal && !glide && vel > 0 && gap >= AUTO.at && pos < 0.995) startReveal(now);
+
+      const done = !reveal && !glide && Math.abs(target - pos) < 0.0002 && Math.abs(vel) < 0.0005 &&
                    Math.abs(want - gap) < 0.0002 && Math.abs(gapVel) < 0.0005;
       if (done) { pos = target; vel = 0; gapVel = 0; }
       paint();
-      if (done) {
-        frame = 0; last = 0;
-        if (pos >= 1) { try { sessionStorage.setItem("vk-intro", "1"); } catch (e) {} }
-      } else frame = requestAnimationFrame(step);
+      if (done) { frame = 0; last = 0; if (pos >= 1) { try { sessionStorage.setItem("vk-intro", "1"); } catch (e) {} } }
+      else frame = requestAnimationFrame(step);
     };
     const kick = () => { if (!frame) { last = 0; frame = requestAnimationFrame(step); } };
-    const onScroll = () => { measure(); kick(); };
 
     layout(); measure(); pos = target; gap = magnet(part(pos, STEPS.tear)); paint();
     if (!img.complete) img.addEventListener("load", () => { layout(); paint(); });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", () => { layout(); measure(); paint(); kick(); });
-    // The edge of the intro holds. A scroll that reaches the finished hero
-    // (going down) or comes back up to it (going up) stops there, however
-    // hard it was: the rest of that flick, momentum included, is swallowed.
-    // Only a fresh scroll, after a pause of EDGE.pause ms, goes past it.
-    const EDGE = { pause: 320 };
-    let holding = 0, lastWheel = 0, side = 0; // side: -1 above the edge, 1 below
-    const sideOf = () => { const e = endY(), y = window.scrollY; return y < e - 1 ? -1 : y > e + 1 ? 1 : side; };
-    side = sideOf();
+    window.addEventListener("scroll", () => { if (!reveal) { measure(); kick(); } }, { passive: true });
+    window.addEventListener("resize", () => { layout(); if (!reveal) measure(); paint(); kick(); });
+
+    // While the reveal runs or holds, the page does not scroll: wheel and
+    // scrolling keys are swallowed (and the time noted, to know when a
+    // strong scroll has died down).
+    // Coming back up from below, the edge of the intro holds too: a scroll
+    // that reaches the finished hero stops there, and only a fresh scroll,
+    // after a pause of AUTO.settle ms, goes on into hello.
+    let holdUp = false, below = window.scrollY > endY() + 1;
     window.addEventListener("wheel", (ev) => {
-      if (loading) return;
-      const now = performance.now(), e = endY(), y = window.scrollY, dir = Math.sign(ev.deltaY);
-      if (holding) {
-        if (now - lastWheel < EDGE.pause && dir === holding) { lastWheel = now; ev.preventDefault(); return; }
-        holding = 0; side = dir; // a fresh scroll: let it through
-        return;
+      const now = performance.now(), quiet = now - lastWheel >= AUTO.settle;
+      lastWheel = now;
+      if (reveal) return ev.preventDefault();
+      // on the way down, however hard the scroll, the page stops at the edge
+      // of the intro until the reveal has played
+      if (ev.deltaY > 0 && pos < 0.999 && window.scrollY + ev.deltaY > endY()) {
+        ev.preventDefault(); window.scrollTo(0, endY()); return;
       }
-      const crossing = (dir > 0 && side < 0 && y + ev.deltaY > e) || (dir < 0 && side > 0 && y + ev.deltaY < e);
-      if (crossing) {
-        ev.preventDefault();
-        window.scrollTo(0, e);
-        holding = dir; lastWheel = now;
+      if (holdUp) { if (quiet || ev.deltaY > 0) holdUp = false; else return ev.preventDefault(); }
+      const e = endY();
+      if (ev.deltaY < 0 && below && window.scrollY + ev.deltaY < e) {
+        ev.preventDefault(); window.scrollTo(0, e); holdUp = true; below = false;
       }
     }, { passive: false });
-    window.addEventListener("scroll", () => { if (!holding) side = sideOf(); }, { passive: true });
+    window.addEventListener("scroll", () => { if (window.scrollY > endY() + 1) below = true; }, { passive: true });
+    const SCROLL_KEYS = [" ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home"];
+    window.addEventListener("keydown", (ev) => {
+      if (reveal && SCROLL_KEYS.includes(ev.key)) { lastWheel = performance.now(); ev.preventDefault(); }
+    });
 
-    // Click: during the loader, skip to hello; after it, scroll on to the finished hero.
-    intro.addEventListener("click", () => {
-      if (loading) return finishLoading(true);
-      window.scrollTo({ top: endY(), behavior: "smooth" });
-    });
+    // Click on hello: the reveal plays from where it is.
+    intro.addEventListener("click", () => { if (!reveal) { vel = Math.max(vel, 0.001); startReveal(performance.now()); kick(); } });
     // Keyboard focus landing on the hero (its nav) while it is still covered: uncover it at once.
-    hero.addEventListener("focusin", () => {
-      if (loading) finishLoading(true);
-      if (!open) window.scrollTo(0, endY());
-    });
+    hero.addEventListener("focusin", () => { if (!open && !reveal) window.scrollTo(0, endY()); });
   }
 
   /* --------------------------------------------------------------- WORK */
