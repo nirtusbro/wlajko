@@ -180,6 +180,7 @@
     const MAGNET = { pull: 2.6, zone: 0.2, glide: 2.0 };
     // at: how open (0 to 1) hello is when the reveal takes over. seconds: how
     // long the reveal takes from there. hold: ms the page stays put after it.
+    // settle: ms of quiet that counts as a fresh scroll at the bottom edge.
     const AUTO = { at: 0.22, seconds: 2.2, hold: 2000, settle: 350 };
     // Where the portrait starts: slightly zoomed into this point (the lit
     // eye, as a share of the photo's width and height), this many times larger.
@@ -188,19 +189,12 @@
     const track = $("#intro-track"), intro = $("#intro"), hero = $("#hero"), img = $("#hero-img");
     const hello = $("#intro-hello");
 
-    // Seen once already and now arriving by a link (e.g. the logo): skip it.
-    // A reload or back/forward keeps it, so the restored scroll position fits.
-    let seen = false;
-    try { seen = sessionStorage.getItem("vk-intro") === "1"; } catch (e) {}
-    const entry = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
-    const viaLink = !entry || entry.type === "navigate";
-    if (reduced || (seen && viaLink)) { track.classList.add("is-static"); return; }
+    if (reduced) { track.classList.add("is-static"); return; }
 
-    // hello fades in (at once, if the page comes back scrolled part way down)
-    if (window.scrollY > track.offsetTop + 2) {
-      track.classList.add("no-anim"); hello.classList.add("is-in");
-      requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove("no-anim")));
-    } else requestAnimationFrame(() => requestAnimationFrame(() => hello.classList.add("is-in")));
+    // Every visit to the home page, a reload included, starts from HELLO.
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => requestAnimationFrame(() => hello.classList.add("is-in")));
 
     const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
     const part = (p, [from, to]) => clamp((p - from) / (to - from));
@@ -239,6 +233,7 @@
     let target = 0, pos = 0, vel = 0, gap = 0, gapVel = 0, last = 0, frame = 0, open = false;
     let glide = null;   // the closing glide, while it runs
     let reveal = null;  // the reveal on its own, while it runs or holds
+    let armed = true;   // hello has closed far enough for the reveal to play again
     let lastWheel = 0;
 
     const paint = () => {
@@ -276,9 +271,9 @@
           const u = clamp((now - reveal.t0) / 1000 / reveal.T), c = smooth(u, reveal.m);
           pos = reveal.from + (1 - reveal.from) * c.f;
           vel = (1 - reveal.from) * c.df / reveal.T;
-          if (u >= 1) { pos = 1; vel = 0; reveal.doneAt = now; try { sessionStorage.setItem("vk-intro", "1"); } catch (e) {} }
-        } else if (now - reveal.doneAt >= AUTO.hold && now - lastWheel >= AUTO.settle) {
-          reveal = null; // held long enough, and the scroll has died down: let go
+          if (u >= 1) { pos = 1; vel = 0; reveal.doneAt = now; }
+        } else if (now - reveal.doneAt >= AUTO.hold) {
+          reveal = null; // held long enough: let go
           track.classList.remove("is-revealing");
         }
         // The stage is pinned, so the page itself can stay where it is until
@@ -309,14 +304,16 @@
         if (gap === 0 || gap === 1) gapVel = 0;
       }
 
-      // broken free on the way down: the reveal takes over
-      if (!reveal && !glide && vel > 0 && gap >= AUTO.at && pos < 0.995) startReveal(now);
+      // broken free on the way down: the reveal takes over (once per opening;
+      // it plays again only after hello has closed most of the way)
+      if (gap < AUTO.at * 0.6) armed = true;
+      if (armed && !reveal && !glide && vel > 0 && gap >= AUTO.at && pos < 0.995) { armed = false; startReveal(now); }
 
       const done = !reveal && !glide && Math.abs(target - pos) < 0.0002 && Math.abs(vel) < 0.0005 &&
                    Math.abs(want - gap) < 0.0002 && Math.abs(gapVel) < 0.0005;
       if (done) { pos = target; vel = 0; gapVel = 0; }
       paint();
-      if (done) { frame = 0; last = 0; if (pos >= 1) { try { sessionStorage.setItem("vk-intro", "1"); } catch (e) {} } }
+      if (done) { frame = 0; last = 0; }
       else frame = requestAnimationFrame(step);
     };
     const kick = () => { if (!frame) { last = 0; frame = requestAnimationFrame(step); } };
@@ -326,32 +323,47 @@
     window.addEventListener("scroll", () => { if (!reveal) { measure(); kick(); } }, { passive: true });
     window.addEventListener("resize", () => { layout(); if (!reveal) measure(); paint(); kick(); });
 
-    // While the reveal runs or holds, the page does not scroll: wheel and
-    // scrolling keys are swallowed (and the time noted, to know when a
-    // strong scroll has died down).
-    // Coming back up from below, the edge of the intro holds too: a scroll
-    // that reaches the finished hero stops there, and only a fresh scroll,
-    // after a pause of AUTO.settle ms, goes on into hello.
-    let holdUp = false, below = window.scrollY > endY() + 1;
+    // While the reveal plays, the page does not scroll at all. In the two
+    // seconds after (AUTO.hold) it does not scroll on down, but a scroll up
+    // is free and ends the hold.
+    const cancelHold = () => { if (reveal && reveal.doneAt) { reveal = null; track.classList.remove("is-revealing"); } };
+    const blocks = (down) => reveal && (!reveal.doneAt || down);
+    // The edge of the intro (the finished hero) holds too, both ways: a
+    // scroll that reaches it stops there, for at most EDGE ms or until a
+    // fresh scroll.
+    const EDGE = 600;
+    let holdAt = 0, holdDir = 0, side = -1; // side: -1 above the edge, 1 below
     window.addEventListener("wheel", (ev) => {
-      const now = performance.now(), quiet = now - lastWheel >= AUTO.settle;
+      const now = performance.now(), quiet = now - lastWheel >= AUTO.settle, down = ev.deltaY > 0;
       lastWheel = now;
-      if (reveal) return ev.preventDefault();
+      if (!down) cancelHold();
+      if (blocks(down)) return ev.preventDefault();
       // on the way down, however hard the scroll, the page stops at the edge
-      // of the intro until the reveal has played
-      if (ev.deltaY > 0 && pos < 0.999 && window.scrollY + ev.deltaY > endY()) {
+      // of the intro until hello is fully open
+      if (down && pos < 0.999 && window.scrollY + ev.deltaY > endY()) {
         ev.preventDefault(); window.scrollTo(0, endY()); return;
       }
-      if (holdUp) { if (quiet || ev.deltaY > 0) holdUp = false; else return ev.preventDefault(); }
-      const e = endY();
-      if (ev.deltaY < 0 && below && window.scrollY + ev.deltaY < e) {
-        ev.preventDefault(); window.scrollTo(0, e); holdUp = true; below = false;
+      const dir = down ? 1 : -1;
+      if (holdAt) {
+        if (quiet || dir !== holdDir || now - holdAt > EDGE) { holdAt = 0; side = dir; }
+        else return ev.preventDefault();
+      }
+      const e = endY(), y = window.scrollY + ev.deltaY;
+      if ((down && side < 0 && y > e) || (!down && side > 0 && y < e)) {
+        ev.preventDefault(); window.scrollTo(0, e); holdAt = now; holdDir = dir;
       }
     }, { passive: false });
-    window.addEventListener("scroll", () => { if (window.scrollY > endY() + 1) below = true; }, { passive: true });
-    const SCROLL_KEYS = [" ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home"];
+    window.addEventListener("scroll", () => {
+      if (holdAt) return;
+      const e = endY(), y = window.scrollY;
+      if (y < e - 1) side = -1; else if (y > e + 1) side = 1;
+    }, { passive: true });
+    const KEYS_DOWN = [" ", "PageDown", "ArrowDown", "End"], KEYS_UP = ["PageUp", "ArrowUp", "Home"];
     window.addEventListener("keydown", (ev) => {
-      if (reveal && SCROLL_KEYS.includes(ev.key)) { lastWheel = performance.now(); ev.preventDefault(); }
+      const down = KEYS_DOWN.includes(ev.key);
+      if (!down && !KEYS_UP.includes(ev.key)) return;
+      if (!down) cancelHold();
+      if (blocks(down)) ev.preventDefault();
     });
 
     // Click on hello: the reveal plays from where it is.

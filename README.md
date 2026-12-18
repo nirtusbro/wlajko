@@ -49,17 +49,17 @@ straight line onto the portrait:
    `js/main.js`).
 2. **The reveal plays on its own.** Once they break free (`AUTO.at`), the
    portrait settles from a slight zoom and the text moves into place at its
-   own pace (`AUTO.seconds`), however hard the scroll. The page cannot go on
-   until `AUTO.hold` ms (2 s) after that, and until the scroll that brought
-   it there has died down.
+   own pace (`AUTO.seconds`), however hard the scroll. For `AUTO.hold` ms
+   (2 s) after that the page does not scroll on down; scrolling up is free.
 3. **Going back up** follows the scroll again, and the last stretch of
    closing glides shut on its own, slowly, landing with no speed left.
-   Coming up from below, a scroll stops at the finished hero first.
+   The finished hero holds a scroll for a moment in both directions
+   (`EDGE` in `runIntro()`), so a flick does not shoot past it.
 
 - **Where the photo starts:** `EYE` in `runIntro()` (the point and the zoom).
 - Clicking hello plays the reveal.
-- Once a visitor has seen it, coming back to the home page by a link (for
-  example the logo) shows the hero straight away. A reload shows it again.
+- Every visit to the home page, a reload or the WL logo included, starts
+  from HELLO.
 - It is switched off for visitors who prefer reduced motion.
 - **How much scrolling it takes:** the `height` of `.intro-track` in
   `css/style.css`. **When each step happens:** `STEPS` in `runIntro()`.
