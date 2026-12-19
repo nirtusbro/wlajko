@@ -480,7 +480,7 @@
     const heroDark = onImage || isDark(p.bg);
 
     const story = p.text.length
-      ? `<div class="pc-text" data-reveal>${p.text.map((t) => typeof t === "string" ? `<p>${t}</p>` : `<div class="pc-text__part"><p class="wk-small pc-label">${esc(t.label)}</p><p>${t.text}</p></div>`).join("")}</div>`
+      ? `<div class="pc-text" data-reveal><p class="wk-small pc-label">About project</p>${p.text.map((t) => typeof t === "string" ? `<p>${t}</p>` : `<div class="pc-text__part"><p class="wk-small pc-label">${esc(t.label)}</p><p>${t.text}</p></div>`).join("")}</div>`
       : `<div class="pc-text" data-reveal><p>The full case is on its way. Until then, ask me about it — it’s a better story told live. <a href="contact.html">Get in touch →</a></p></div>`;
     const list = (label, items) => items.length ? `<div><p class="wk-small pc-label">${label}</p><ul class="pc-list">${items.join("")}</ul></div>` : "";
     const side = `<aside class="pc-side" data-reveal>

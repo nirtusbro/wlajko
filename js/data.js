@@ -109,11 +109,11 @@ window.SITE = {
       // Case video: an embed URL (Vimeo: https://player.vimeo.com/video/<id>)
       video: { label: "CASE VIDEO", embed: "https://player.vimeo.com/video/749079505?title=0&byline=0&portrait=0&dnt=1" },
       hero: "assets/img/exit-stage.jpg",
-      // The story under the hero. A line can be plain text or { label, text }.
+      // The story under the hero, under "About project". A line can also be { label, text }.
       text: [
-        { label: "Situation", text: "Drug misuse had been tackled by numerous campaigns in Serbia, with little to no success. Pop culture makes drugs look cool, the police are inefficient, government institutions have no prevention protocols and the law doesn’t allow any kind of substance testing." },
-        { label: "Solution", text: "To prevent drug use and educate potential first-time users, we launched a campaign before the start of the EXIT Festival. It revolved around one question: <strong>Da li znaš odakle dolazi tvoja roba? / Do you know where your drugs come from?</strong> Explicit key visuals showed the naked truth – literally: the body parts that could be used for drug smuggling. A brutal truth about the origin of drugs, told in a graphic, disgusting, yet honest way." },
-        { label: "Result", text: "The campaign was both praised and hated, but literally no one could ignore it. It reached everyone and brought them to <strong>stayclean.rs</strong>, where the Ministry of Health provided educational material on the subject. The debate was on, and drug misuse became the number one topic in Serbia during the festival." }
+        "Drug misuse had been tackled by numerous campaigns in Serbia, with little to no success. Pop culture makes drugs look cool, the police are inefficient, government institutions have no prevention protocols and the law doesn’t allow any kind of substance testing.",
+        "To prevent drug use and educate potential first-time users, we launched a campaign before the start of the EXIT Festival. It revolved around one question: <strong>Da li znaš odakle dolazi tvoja roba? / Do you know where your drugs come from?</strong> Explicit key visuals showed the naked truth – literally: the body parts that could be used for drug smuggling. A brutal truth about the origin of drugs, told in a graphic, disgusting, yet honest way.",
+        "The campaign was both praised and hated, but literally no one could ignore it. It reached everyone and brought them to <strong>stayclean.rs</strong>, where the Ministry of Health provided educational material on the subject. The debate was on, and drug misuse became the number one topic in Serbia during the festival."
       ],
       // closes the page, small
       punchline: ["My first campaign to feature an ass on OOH.", "Not the last."],
@@ -133,8 +133,6 @@ window.SITE = {
         { kind: "break" },
         { kind: "full", ratio: "1920/840", items: [
           { src: "assets/img/kv-sneakers.jpg", alt: "Key visual with dirty sneakers: Da li znaš odakle dolazi tvoja roba?" } ] },
-        { kind: "full", ratio: "1440/808", items: [
-          { src: "assets/img/case-board.jpg", alt: "Case board: the website and the buzz around the campaign" } ] },
         { kind: "pair", ratio: "16/9", items: [
           { src: "assets/img/web-pills.jpg", alt: "stayclean.rs: a cartoon body drops pills" },
           { src: "assets/img/web-sneakers.jpg", alt: "stayclean.rs: sneakers with tongues" } ] },
@@ -142,12 +140,15 @@ window.SITE = {
           { src: "assets/img/web-comb.jpg", alt: "stayclean.rs: combing through briefs" },
           { src: "assets/img/web-peach.jpg", alt: "stayclean.rs: an interactive screen" },
           { src: "assets/img/web-info.jpg", alt: "stayclean.rs: Now seriously #stayclean, the info page" } ] },
+        { kind: "break" },
         { kind: "pair", ratio: "16/9", items: [
           { src: "assets/img/toilet.jpg", alt: "Ambient: the question printed inside a toilet bowl" },
           { src: "assets/img/magazine.jpg", alt: "Print: a magazine spread with a ribbon bookmark" } ] },
         { kind: "panel", ratio: "403/466", items: [
           { src: "assets/img/fb-tongue1.jpg", alt: "Facebook post: briefs on a tongue" },
-          { src: "assets/img/fb-tongue2.jpg", alt: "Facebook post: a dark stain on a tongue" } ] }
+          { src: "assets/img/fb-tongue2.jpg", alt: "Facebook post: a dark stain on a tongue" } ] },
+        { kind: "full", ratio: "1440/808", items: [
+          { src: "assets/img/case-board.jpg", alt: "Case board: the website and the buzz around the campaign" } ] }
       ]
     },
     {

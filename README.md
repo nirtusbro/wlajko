@@ -14,7 +14,7 @@ the 15 work cards, project cases and the accolades list.
   project (see `stay-clean` as the example). Its awards show up on its page
   under Accolades automatically from the accolades list. The case page:
   `hero` image with the title on it (no `hero` = the project's colours),
-  the story (`text`; a line can be `{ label, text }`), then `media` as rows
+  the story under "About project" (`text`), then `media` as rows
   like the Work page (`full`, `pair`, `trio` at one `ratio`; `panel` for
   small posts on a grey panel; `video` places the case video; `break` adds
   a little space), and `punchline` small at the bottom.
