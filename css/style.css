@@ -407,22 +407,24 @@ body[data-page="accolades"] { background: var(--ink); color: var(--paper); }
 .acc { padding-bottom: clamp(100px, 10vw, 150px); }
 .acc__title { font-size: min(17vw, 40vh); }
 .wk-head__text i { font-style: normal; color: var(--lime); padding: 0 .3em; }
-.acc__table { width: calc(100% - 2 * var(--pad)); margin: 0 var(--pad); border-collapse: collapse; }
-.acc__table th { text-align: left; padding: 0 16px 14px; font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .02em; font-weight: 400; font-size: clamp(13px, 1.05vw, 16px); color: var(--lime); }
-.acc__table td { padding: 16px; border-top: 1px solid rgba(244,242,238,.14); vertical-align: middle; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.2; }
+/* the table's own accent (years, column names, tags, arrows, hover), so the
+   lime stays the title's; the table is as wide as the title (main.js) */
+.acc__table { --accent: var(--pink); width: min(100% - 2 * var(--pad), 1100px); margin: 0 auto; border-collapse: collapse; }
+.acc__table th { text-align: left; padding: 0 12px 14px; font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .02em; font-weight: 400; font-size: clamp(13px, 1.05vw, 16px); color: var(--accent); }
+.acc__table td { padding: 16px 12px; border-top: 1px solid rgba(244,242,238,.14); vertical-align: middle; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.2; }
 .acc__table tr.is-first td { border-top-color: rgba(244,242,238,.5); }
 .acc__table tbody tr:last-child td { border-bottom: 1px solid rgba(244,242,238,.14); }
 .acc__table tbody tr { transition: background .25s, color .25s; }
-.acc__table tbody tr:hover { background: var(--lime); color: var(--ink); }
-.acc__year { width: 110px; color: var(--lime); font-family: var(--f-cond); font-size: clamp(26px, 2.4vw, 38px) !important; }
+.acc__table tbody tr:hover { background: var(--accent); color: var(--ink); }
+.acc__year { width: 96px; color: var(--accent); font-family: var(--f-cond); font-size: clamp(26px, 2.4vw, 38px) !important; }
 .acc__table tbody tr:hover .acc__year { color: var(--ink); }
-.acc__show { width: 20%; font-weight: 700; }
+.acc__show { width: 1%; white-space: nowrap; padding-right: 32px !important; font-weight: 700; }
 .acc__cat em { font-style: normal; display: inline-block; vertical-align: 3px; margin-left: 8px; padding: 3px 8px 2px; border-radius: 3px; background: rgba(244,242,238,.12); color: var(--paper); font-family: var(--f-label); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 .acc__cat em.is-solo { margin-left: 0; }
-.acc__cat em.is-win { background: var(--lime); color: var(--ink); }
-.acc__table tbody tr:hover .acc__cat em { background: var(--ink); color: var(--lime); }
-.acc__credit { width: 30%; font-size: clamp(17px, 1.3vw, 20px) !important; }
-.acc__credit a b { font-weight: 400; color: var(--lime); display: inline-block; transition: transform .3s var(--ease); }
+.acc__cat em.is-win { background: var(--accent); color: var(--ink); }
+.acc__table tbody tr:hover .acc__cat em { background: var(--ink); color: var(--accent); }
+.acc__credit { width: 1%; white-space: nowrap; font-size: clamp(17px, 1.3vw, 20px) !important; }
+.acc__credit a b { font-weight: 400; color: var(--accent); display: inline-block; transition: transform .3s var(--ease); }
 .acc__table tbody tr:hover .acc__credit a b { color: var(--ink); transform: translateX(6px); }
 .js .acc__table tbody tr { opacity: 0; transform: translateY(16px); }
 .js .acc__table.is-in tbody tr { opacity: 1; transform: none; transition: opacity .6s var(--ease), transform .6s var(--ease), background .25s, color .25s; transition-delay: calc(var(--i) * 35ms), calc(var(--i) * 35ms), 0s, 0s; }

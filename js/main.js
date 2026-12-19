@@ -562,6 +562,12 @@
 
     const table = $("#acc-table");
     onVisible(table, () => table.classList.add("is-in"));
+    // as wide as the ACCOLADES title (never narrower than 900px or than the screen allows)
+    const title = $(".acc__title");
+    const fit = () => { table.style.width = `min(100% - 2 * var(--pad), ${Math.max(900, Math.round(title.getBoundingClientRect().width))}px)`; };
+    fit();
+    addEventListener("resize", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
   }
 
   /* ------------------------------------------------------------ CONTACT */
