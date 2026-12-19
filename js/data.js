@@ -260,7 +260,6 @@ window.SITE = {
     { year: "2022", show: "Kaktus", category: "Execution Award", result: "", project: "skrati-pricu", credit: "poslovi.infostud / Skrati priču" },
     { year: "2021", show: "UEPS", category: "Best Actor Performance Award", result: "", project: "so-good-so-maxi", credit: "Maxi / So good for holidays" },
     { year: "2019", show: "SoMo Borac", category: "Digital Mix Award", result: "", project: "stay-clean", credit: "EXIT Festival / Stay Clean" },
-    { year: "2019", show: "SoMo Borac", category: "SoMo Web", result: "Finalist", project: "stay-clean", credit: "Exit Festival / Stay Clean" },
     { year: "2019", show: "Golden Drum", category: "Public & Community Relations", result: "Shortlist", project: "stay-clean", credit: "Exit Festival / Stay Clean" },
     { year: "2019", show: "Golden Drum", category: "Integrated Campaign", result: "Shortlist", project: "stay-clean", credit: "Exit Festival / Stay Clean" },
     { year: "2019", show: "Balcannes", category: "Top 25 Regional Projects", result: "", project: "stay-clean", credit: "Exit Festival / Stay Clean" },
