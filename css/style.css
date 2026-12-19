@@ -4,7 +4,7 @@
    bubblegum + signal red. Light colours (lime, pink, yellow, cyan) are
    used as surfaces, never as text on light grounds.
    Roles: ink is the ground, paper the big titles and text. Blue is the
-   second ground (Experience, Accolades, Next project) and the hover disc.
+   second ground (Experience, Next project) and the hover disc.
    Lime is the signature only: HELLO, the name in the hero, WL, the footer.
    Pink marks the details (small lines, tags, dots, arrows, hover rows).
    ========================================================================= */
@@ -225,25 +225,34 @@ button { font: inherit; }
 .exp__copy { max-width: 58ch; margin-top: clamp(28px, 3vw, 44px); font-size: clamp(19px, 1.5vw, 22px); line-height: 1.35; }
 .exp__copy p + p { margin-top: 14px; }
 
-/* compact: a narrower row than the page, centred; tall, narrow photo frames */
-.tl { --dot: 12px; --tl: var(--pink); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 14px; width: min(100% - 2 * var(--pad), 1040px); margin: 0 auto; padding: 0; list-style: none; position: relative; overflow: hidden; }
-.tl__item { position: relative; display: grid; grid-template-rows: auto var(--dot) auto; }
-.tl__photo { aspect-ratio: 3 / 5; margin-bottom: 14px; border-radius: 4px; overflow: hidden; background: rgba(244,242,238,.08); }
-.tl__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
-.tl__item:hover .tl__photo img { transform: scale(1.05); }
-.tl__photo.is-empty { background: repeating-linear-gradient(135deg, rgba(244,242,238,.07) 0 10px, rgba(244,242,238,.11) 10px 20px); }
-/* the line runs from each dot to the right edge; the next dot covers it */
-.tl__dot { position: relative; width: var(--dot); height: var(--dot); border-radius: 50%; border: 2px solid var(--tl); background: var(--blue); transition: background .3s; }
-.tl__dot::before { content: ""; position: absolute; top: 50%; left: 100%; width: 100vw; height: 1px; background: var(--tl); transform: translateY(-50%); pointer-events: none; }
-.tl__item.is-now .tl__dot, .tl__item:hover .tl__dot { background: var(--tl); }
-.tl__year { margin-top: 12px; font-family: var(--f-cond); font-size: clamp(30px, 2.8vw, 44px); line-height: 1; color: var(--paper); }
+/* After the reference: tall, narrow photos at staggered heights, the year
+   above each, a dashed drop from the photo to its dot on the line, then
+   the details under the line. */
+.tl {
+  --tl: var(--pink); --dot: 12px; --ph: clamp(190px, 17vw, 270px); --pw: calc(var(--ph) / 3); --step: calc(var(--ph) * .16);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 20px;
+  width: min(100% - 2 * var(--pad), 1100px); margin: 0 auto; padding: 0; list-style: none; position: relative; overflow: hidden;
+}
+.tl__item { position: relative; display: flex; flex-direction: column; }
+/* the top part: same height in every column, the photo lower by --o steps */
+.tl__top { height: calc(var(--ph) + 2 * var(--step) + 60px); display: flex; flex-direction: column; width: var(--pw); padding-top: calc(var(--o, 0) * var(--step)); }
+.tl__year { font-family: var(--f-cond); font-size: clamp(15px, 1.2vw, 18px); line-height: 1; color: var(--paper); margin-bottom: 8px; }
 .tl__item.is-now .tl__year { color: var(--tl); }
-.tl__period { margin-top: 6px; font-family: var(--f-label); font-size: 10px; letter-spacing: .1em; color: rgba(244,242,238,.7); }
-.tl__what { margin: 12px 0 0; padding: 0; list-style: none; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.2; }
-.tl__what li { position: relative; padding-left: 12px; }
+.tl__photo { flex: none; width: var(--pw); height: var(--ph); overflow: hidden; background: rgba(244,242,238,.08); }
+.tl__photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: transform 1.1s var(--ease), filter .6s; }
+.tl__item:hover .tl__photo img { transform: scale(1.05); filter: none; }
+.tl__photo.is-empty { background: repeating-linear-gradient(135deg, rgba(244,242,238,.07) 0 10px, rgba(244,242,238,.11) 10px 20px); }
+/* the dashed drop from the photo to the dot */
+.tl__drop { flex: 1; min-height: 16px; width: 50%; border-right: 1px dashed rgba(244,242,238,.6); }
+/* the dot sits under the photo's centre; the line runs from it to the right */
+.tl__dot { position: relative; margin-left: calc(var(--pw) / 2 - var(--dot) / 2); width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--paper); transition: background .3s, transform .3s; }
+.tl__item.is-now .tl__dot, .tl__item:hover .tl__dot { background: var(--tl); transform: scale(1.25); }
+.tl__dot::before { content: ""; position: absolute; top: 50%; left: 100%; width: 100vw; height: 1px; background: rgba(244,242,238,.6); transform: translateY(-50%); pointer-events: none; }
+.tl__item:first-child .tl__dot::after { content: ""; position: absolute; top: 50%; right: 100%; width: 100vw; height: 1px; background: rgba(244,242,238,.6); transform: translateY(-50%); }
+.tl__what { margin: 18px 0 0; padding: 0; list-style: none; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.2; }
 .tl__what li + li { margin-top: 3px; }
-.tl__what li::before { content: ""; position: absolute; left: 0; top: .5em; width: 5px; height: 5px; border-radius: 50%; background: var(--tl); }
 .tl__what b { font-weight: 700; }
+.tl__period { margin-top: 8px; font-family: var(--f-label); font-size: 10px; letter-spacing: .1em; color: rgba(244,242,238,.7); }
 
 /* footer (thank you) */
 .footer { background: var(--lime); color: var(--blue); }
@@ -431,29 +440,29 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* ======================================================== ACCOLADES */
 /* ========================================================== ACCOLADES
    Set like the Work page (renderAccolades, main.js). */
-body[data-page="accolades"] { background: var(--blue); color: var(--paper); }
+body[data-page="accolades"] { background: var(--ink); color: var(--paper); }
 .acc { padding-bottom: clamp(100px, 10vw, 150px); }
-.acc .acc__title { font-size: min(17vw, 40vh); color: var(--pink); }
+.acc .acc__title { font-size: min(17vw, 40vh); }
 .wk-head__text i { font-style: normal; color: var(--pink); padding: 0 .3em; }
 /* the table's own accent (years, column names, tags, arrows, hover), so the
-   pink is the page's accent on blue; the table is as wide as the title (main.js) */
+   lime stays the signature; the table is as wide as the title (main.js) */
 .acc__table { --accent: var(--pink); width: min(100% - 2 * var(--pad), 1100px); margin: 0 auto; border-collapse: collapse; }
 .acc__table th { text-align: left; padding: 0 12px 14px; font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .02em; font-weight: 400; font-size: clamp(13px, 1.05vw, 16px); color: var(--accent); }
-.acc__table td { padding: 16px 12px; border-top: 1px solid rgba(244,242,238,.25); vertical-align: middle; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.2; }
-.acc__table tr.is-first td { border-top-color: rgba(244,242,238,.7); }
-.acc__table tbody tr:last-child td { border-bottom: 1px solid rgba(244,242,238,.25); }
+.acc__table td { padding: 16px 12px; border-top: 1px solid rgba(244,242,238,.14); vertical-align: middle; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.2; }
+.acc__table tr.is-first td { border-top-color: rgba(244,242,238,.5); }
+.acc__table tbody tr:last-child td { border-bottom: 1px solid rgba(244,242,238,.14); }
 .acc__table tbody tr { transition: background .25s, color .25s; }
-.acc__table tbody tr:hover { background: var(--accent); color: var(--blue); }
+.acc__table tbody tr:hover { background: var(--accent); color: var(--ink); }
 .acc__year { width: 96px; color: var(--accent); font-family: var(--f-cond); font-size: clamp(26px, 2.4vw, 38px) !important; }
-.acc__table tbody tr:hover .acc__year { color: var(--blue); }
+.acc__table tbody tr:hover .acc__year { color: var(--ink); }
 .acc__show { width: 1%; white-space: nowrap; padding-right: 32px !important; font-weight: 700; }
 .acc__cat em { font-style: normal; display: inline-block; vertical-align: 3px; margin-left: 8px; padding: 3px 8px 2px; border-radius: 3px; background: rgba(244,242,238,.12); color: var(--paper); font-family: var(--f-label); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 .acc__cat em.is-solo { margin-left: 0; }
 .acc__cat em.is-win { background: var(--accent); color: var(--ink); }
-.acc__table tbody tr:hover .acc__cat em { background: var(--blue); color: var(--accent); }
+.acc__table tbody tr:hover .acc__cat em { background: var(--ink); color: var(--accent); }
 .acc__credit { width: 1%; white-space: nowrap; font-size: clamp(17px, 1.3vw, 20px) !important; }
 .acc__credit a b { font-weight: 400; color: var(--accent); display: inline-block; transition: transform .3s var(--ease); }
-.acc__table tbody tr:hover .acc__credit a b { color: var(--blue); transform: translateX(6px); }
+.acc__table tbody tr:hover .acc__credit a b { color: var(--ink); transform: translateX(6px); }
 .js .acc__table tbody tr { opacity: 0; transform: translateY(16px); }
 .js .acc__table.is-in tbody tr { opacity: 1; transform: none; transition: opacity .6s var(--ease), transform .6s var(--ease), background .25s, color .25s; transition-delay: calc(var(--i) * 35ms), calc(var(--i) * 35ms), 0s, 0s; }
 

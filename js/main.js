@@ -81,13 +81,18 @@
           <ol class="tl" data-reveal>
             ${S.timeline.map((t, i) => {
               const photo = t.photo ? `<img src="${t.photo}" alt="${esc(t.company)}" loading="lazy">` : "";
-              const frame = photo || h.experience.photoSlots ? `<div class="tl__photo${photo ? "" : " is-empty"}">${photo}</div>` : "";
+              const show = photo || h.experience.photoSlots;
+              // staggered heights after the reference: high, middle, low, high, middle, high, low…
+              const o = [0, 1, 2, 0, 1, 0, 2][i % 7];
               return `<li class="tl__item${i === 0 ? " is-now" : ""}">
-                ${frame}
+                <div class="tl__top" style="--o:${show ? o : 2}">
+                  <p class="tl__year">${esc((t.period.match(/\d{4}/) || [""])[0])}</p>
+                  ${show ? `<div class="tl__photo${photo ? "" : " is-empty"}">${photo}</div>` : ""}
+                  <span class="tl__drop" aria-hidden="true"></span>
+                </div>
                 <span class="tl__dot" aria-hidden="true"></span>
-                <p class="tl__year">${esc((t.period.match(/\d{4}/) || [""])[0])}</p>
-                <p class="tl__period">${esc(t.period)}</p>
                 <ul class="tl__what"><li><b>${esc(t.company)}</b></li><li>${esc(t.role)}</li></ul>
+                <p class="tl__period">${esc(t.period)}</p>
               </li>`;
             }).join("")}
           </ol>
