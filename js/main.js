@@ -412,7 +412,8 @@
       const rest = S.projects.filter((p) => !used.has(p.slug)).map((p) => p.slug);
       for (let i = 0; i < rest.length; i += 2) layout.push([rest.length - i > 1 ? "pair" : "full", rest.slice(i, i + 2)]);
     }
-    // a kind may end in " small": the same row, lower (the least important projects)
+    // a kind may end in " small" (the same row, lower: the least important
+    // projects) or " tall" (portrait tiles)
     return layout.filter(([, slugs]) => slugs.length).map(([type, slugs]) => {
       const [kind, size] = type.split(" ");
       const tiles = slugs.map((s, i) => workTile(bySlug[s], kind === "split" ? (i ? "narrow" : "wide") : kind)).join("");

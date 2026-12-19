@@ -86,8 +86,7 @@ window.SITE = {
     ],
     // The work section on the home page: the most important projects.
     teaser: [
-      ["big", "stay-clean", "till-death-do-us-part"],
-      ["full", "the-crumb-of-patience"]
+      ["row tall", "stay-clean", "till-death-do-us-part", "the-crumb-of-patience"]
     ],
     clients: {
       before: "these were some of my",
