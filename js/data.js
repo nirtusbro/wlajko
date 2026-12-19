@@ -240,8 +240,7 @@ window.SITE = {
     // TODO: the year (from a "this year's" post)
     { year: "2026", show: "CIM Forum", category: "Positive Change", result: "Silver", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "Disrupt Awards", category: "Disrupt Star", result: "", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
-    // TODO: the module / topic of the lecture
-    { year: "2026", show: "AcademIAA", category: "Lecturer", result: "", project: "", credit: "IAA Srbija" },
+    { year: "2026", show: "AcademIAA", category: "Lecturer, Kreativa module", result: "", project: "", credit: "IAA Srbija" },
     { year: "2026", show: "Kaktus", category: "CSR Integrated Campaign", result: "", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "Kaktus", category: "Public Relations", result: "", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2025", show: "UEPS", category: "OOH Campaign", result: "Gold", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
