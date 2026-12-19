@@ -12,10 +12,12 @@ the 15 work cards, project cases and the accolades list.
 
 - **Add a project case:** fill `text`, `contribution` and `media` for that
   project (see `stay-clean` as the example). Its awards show up on its page
-  under Accolades automatically from the accolades list. The case page is
-  set like the Work page: title, case video, story, then `media` as rows
-  (`full`, `pair`, `trio` at one `ratio`; `panel` for small posts on a grey
-  panel), and `punchline` small at the bottom.
+  under Accolades automatically from the accolades list. The case page:
+  `hero` image with the title on it (no `hero` = the project's colours),
+  the story (`text`; a line can be `{ label, text }`), then `media` as rows
+  like the Work page (`full`, `pair`, `trio` at one `ratio`; `panel` for
+  small posts on a grey panel; `video` places the case video; `break` adds
+  a little space), and `punchline` small at the bottom.
 - **Work page:** projects show as a tight mosaic. The rows are listed in
   `work.layout` in `data.js`, top to bottom, by slug: `big` (two tall
   tiles), `full` (one wide), `pair` (two, a little lower), `split` (wide +

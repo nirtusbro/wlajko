@@ -460,10 +460,10 @@
 
 
   /* ------------------------------------------------------------ PROJECT */
-  // A case, set like the Work page: the title centred and huge, the case
-  // video, the story with my part and its accolades beside it, then the
-  // materials as a tight mosaic of rows (p.media), the punchline small at
-  // the bottom and the next project.
+  // A case: the hero image with the project's name on it, the story with my
+  // part and its accolades beside it, then the materials as a tight mosaic
+  // of rows like the Work page (p.media, the case video among them), the
+  // punchline small at the bottom and the next project.
   function renderProject() {
     const slug = new URLSearchParams(location.search).get("p") || S.projects[0].slug;
     const idx = Math.max(0, S.projects.findIndex((x) => x.slug === slug));
@@ -475,9 +475,12 @@
     const video = p.video && p.video.embed
       ? `<div class="pc-video" data-reveal><iframe src="${p.video.embed}" title="${esc(p.title)} case video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
       : "";
+    // no hero image yet: the project's colours
+    const onImage = !!p.hero;
+    const heroDark = onImage || isDark(p.bg);
 
     const story = p.text.length
-      ? `<div class="pc-text" data-reveal>${p.text.map((t) => `<p>${t}</p>`).join("")}</div>`
+      ? `<div class="pc-text" data-reveal>${p.text.map((t) => typeof t === "string" ? `<p>${t}</p>` : `<div class="pc-text__part"><p class="wk-small pc-label">${esc(t.label)}</p><p>${t.text}</p></div>`).join("")}</div>`
       : `<div class="pc-text" data-reveal><p>The full case is on its way. Until then, ask me about it — it’s a better story told live. <a href="contact.html">Get in touch →</a></p></div>`;
     const list = (label, items) => items.length ? `<div><p class="wk-small pc-label">${label}</p><ul class="pc-list">${items.join("")}</ul></div>` : "";
     const side = `<aside class="pc-side" data-reveal>
@@ -486,28 +489,42 @@
     </aside>`;
     const misc = p.items ? `<div class="pc-misc">${p.items.map((it) => `<div class="pc-misc__item" data-reveal><p class="wk-small">${esc(it.client)}</p><h3>${esc(it.title)}</h3></div>`).join("")}</div>` : "";
 
-    const rows = (p.media || []).map((r) => `<div class="wk-row pc-row pc-row--${r.kind}" style="--n:${r.items.length}">${r.items.map((m) =>
-      `<figure class="pc-media" style="aspect-ratio:${r.ratio}" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`).join("")}</div>`).join("");
+    let videoUsed = false;
+    const rows = (p.media || []).map((r) => {
+      if (r.kind === "video") { videoUsed = true; return video; }
+      if (r.kind === "break") return `<div class="pc-break" aria-hidden="true"></div>`;
+      return `<div class="wk-row pc-row pc-row--${r.kind}" style="--n:${r.items.length}">${r.items.map((m) =>
+        `<figure class="pc-media" style="aspect-ratio:${r.ratio}" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`).join("")}</div>`;
+    }).join("");
+    // a video the media rows don't place goes first
+    const media = (videoUsed || !video ? "" : video) + rows;
 
     const punch = p.punchline ? `<p class="pc-punch" data-reveal>${esc(p.punchline[0])} <span>${esc(p.punchline[1])}</span></p>` : "";
 
     $("#app").innerHTML = `
-      ${nav("light")}
+      ${nav(heroDark ? "light" : "")}
+      <header class="pc-hero${onImage ? " pc-hero--image" : ""}" style="background:${p.bg};color:${onImage ? "var(--lime)" : p.fg}">
+        ${onImage ? `<img src="${p.hero}" alt="${esc(p.client)} — ${esc(p.title)}">` : ""}
+        <div class="pc-hero__text">
+          <h1 class="pc-title">${esc(p.title)}</h1>
+          <p class="wk-small pc-hero__sub">${esc(p.partner || p.client)}${p.local && p.local !== p.title && p.slug !== "misc" ? ` <i>•</i> ${esc(p.local)}` : ""}</p>
+        </div>
+      </header>
       <main class="pc">
-        <header class="wk-head pc-head">
-          <h1 class="wk-head__title pc-title">${esc(p.title)}</h1>
-          <p class="wk-small wk-head__text">${esc(p.partner || p.client)}${p.local && p.local !== p.title && p.slug !== "misc" ? ` <i>•</i> ${esc(p.local)}` : ""}</p>
-        </header>
-        ${video}
         <section class="pc-body">${story}${side}</section>
         ${misc}
-        ${rows ? `<div class="wk-grid pc-grid">${rows}</div>` : ""}
+        ${media ? `<div class="wk-grid pc-grid">${media}</div>` : ""}
         ${punch}
       </main>
       <a class="pc-next" href="${projectUrl(next.slug)}">
         <span class="wk-small">Next project <i>•</i> ${esc(next.client)}</span>
         <span class="pc-next__title">${esc(next.title)} <b aria-hidden="true">→</b></span>
       </a>`;
+  }
+
+  function isDark(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) < 140;
   }
 
   /* ---------------------------------------------------------- ACCOLADES */
