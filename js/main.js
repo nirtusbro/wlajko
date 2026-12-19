@@ -97,6 +97,7 @@
       <div class="wk-cursor" aria-hidden="true"><span>View<br>case</span></div>`;
     runIntro();
     workCursor();
+    fitTeaser();
   }
 
   /* ----------------------------------------------------- intro sequence */
@@ -436,6 +437,24 @@
       <div class="wk-cursor" aria-hidden="true"><span>View<br>case</span></div>
       <div class="strip"><div class="wrap label"><span>Like what you read?</span><a href="contact.html">Let’s talk →</a></div></div>`;
     workCursor();
+  }
+
+  // Home work section: one screen from WORK to "See all projects". The row
+  // narrows so its portrait tiles (4:5) are as tall as the space left.
+  function fitTeaser() {
+    const sec = $(".wk--teaser");
+    if (!sec) return;
+    const grid = $(".wk-grid", sec);
+    const fit = () => sec.querySelectorAll(".wk-row").forEach((row) => {
+      row.style.maxWidth = "";
+      const n = row.children.length, gap = 8;
+      const cs = getComputedStyle(grid);
+      const h = grid.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      row.style.maxWidth = `${Math.floor(h * 0.8 * n + gap * (n - 1))}px`;
+    });
+    fit();
+    addEventListener("resize", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
   }
 
   // The hover moment: a lime disc that follows the mouse (with a little

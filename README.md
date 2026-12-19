@@ -32,6 +32,7 @@ the 15 work cards, project cases and the accolades list.
 - **Case video:** set `video.embed` to a YouTube/Vimeo embed URL.
 - **Home work section:** the same tiles as the Work page; its rows are
   `work.teaser` in `data.js` (now EXIT, AŽC, Plazma), then "See all projects".
+  The whole section fits one screen (`fitTeaser()` narrows the row).
 - **Accolades page:** set like the Work page, built from `accolades` in
   `data.js` (newest first; the year shows once per year). Results other than
   Shortlist / Finalist get a tag in the accent. The table is as wide as the

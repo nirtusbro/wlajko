@@ -319,12 +319,15 @@ body[data-page="work"] { background: var(--ink); color: var(--paper); }
 @media (hover: none) { .wk-cursor { display: none; } }
 
 /* the same, as the work section of the home page */
-.wk--teaser { background: var(--ink); color: var(--paper); }
-.wk--teaser .wk-head { padding-top: clamp(88px, 10vw, 150px); padding-bottom: clamp(36px, 4vw, 56px); }
+/* the whole section, WORK to "See all projects", fits one screen: the
+   tiles keep their portrait shape and the row narrows to fit (fitTeaser) */
+.wk--teaser { background: var(--ink); color: var(--paper); height: 100vh; height: 100svh; min-height: 600px; display: flex; flex-direction: column; overflow: hidden; }
+.wk--teaser .wk-head { padding-top: max(56px, 7vh); padding-bottom: max(20px, 3vh); flex: none; }
 /* on home it is a section, not the page: the title at about half the size */
-.wk--teaser .wk-head__title { font-size: min(15vw, 25vh); }
-.wk--teaser .wk-grid { padding-bottom: 0; }
-.wk-more { padding: clamp(40px, 4vw, 56px) var(--pad) clamp(88px, 10vw, 150px); text-align: center; }
+.wk--teaser .wk-head__title { font-size: min(15vw, 22vh); margin: 0; }
+.wk--teaser .wk-grid { padding-bottom: 0; flex: 1; min-height: 0; justify-content: center; }
+.wk--teaser .wk-row { width: 100%; margin: 0 auto; }
+.wk-more { flex: none; padding: max(18px, 3vh) var(--pad) max(28px, 5vh); text-align: center; }
 .wk-more a { color: var(--lime); font-size: clamp(15px, 1.25vw, 20px); border-bottom: 2px solid currentColor; padding-bottom: 2px; }
 
 .strip { background: var(--ink); color: var(--paper); }
