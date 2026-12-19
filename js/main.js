@@ -78,24 +78,7 @@
             </div>
             <div class="exp__copy">${h.experience.paragraphs.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
           </header>
-          <ol class="tl" data-reveal>
-            ${S.timeline.map((t, i) => {
-              const photo = t.photo ? `<img src="${t.photo}" alt="${esc(t.company)}" loading="lazy">` : "";
-              const show = photo || h.experience.photoSlots;
-              // staggered heights after the reference: high, middle, low, high, middle, high, low…
-              const o = [0, 1, 2, 0, 1, 0, 2][i % 7];
-              return `<li class="tl__item${i === 0 ? " is-now" : ""}">
-                <div class="tl__top" style="--o:${show ? o : 2}">
-                  <p class="tl__year">${esc((t.period.match(/\d{4}/) || [""])[0])}</p>
-                  ${show ? `<div class="tl__photo${photo ? "" : " is-empty"}">${photo}</div>` : ""}
-                  <span class="tl__drop" aria-hidden="true"></span>
-                </div>
-                <span class="tl__dot" aria-hidden="true"></span>
-                <ul class="tl__what"><li><b>${esc(t.company)}</b></li><li>${esc(t.role)}</li></ul>
-                <p class="tl__period">${esc(t.period)}</p>
-              </li>`;
-            }).join("")}
-          </ol>
+          ${timelineMarkup()}
         </section>
 
         <section class="wk wk--teaser">
@@ -111,6 +94,53 @@
     runIntro();
     workCursor();
     fitTeaser();
+  }
+
+  /* ----------------------------------------------------------- timeline */
+  // Oldest on the left. Each step is as long on the line as it lasted (with
+  // a floor, so the short ones still have room for their text); the current
+  // one runs pink to the edge. Above each step a photo frame of its own
+  // shape and height (FRAMES), a dashed drop from it to the step's dot.
+  const FRAMES = [
+    { w: 92, h: 128, y: 56 },   // portrait, low
+    { w: 150, h: 104, y: 0 },   // landscape, high
+    { w: 104, h: 104, y: 92 },  // square, lowest
+    { w: 104, h: 172, y: 8 },   // tall
+    { w: 160, h: 112, y: 64 },  // landscape, low
+    { w: 220, h: 160, y: 20 }   // big landscape: the current step
+  ];
+  const MONTHS = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
+  function timelineMarkup() {
+    const h = S.home;
+    const toM = (txt) => {
+      const m = /([A-Z]{3})\s+(\d{4})/.exec(txt || "");
+      if (!m) { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); }
+      return +m[2] * 12 + (MONTHS[m[1]] || 0);
+    };
+    const steps = S.timeline.slice().reverse().map((t) => {
+      const [from, to] = t.period.split(/[–-]/);
+      const start = toM(from), end = toM(/present/i.test(to || "") ? "" : to) + 1;
+      return { ...t, start, end, now: /present/i.test(to || ""), months: Math.max(1, end - start) };
+    });
+    const total = steps.reduce((n, t) => n + t.months, 0);
+    const FLOOR = 0.1; // every step gets at least a tenth of the line
+    const rest = 1 - FLOOR * steps.length;
+    return `<ol class="tl" data-reveal>${steps.map((t, i) => {
+      const f = FRAMES[i % FRAMES.length];
+      const width = (FLOOR + rest * (t.months / total)) * 100;
+      const photo = t.photo ? `<img src="${t.photo}" alt="${esc(t.company)}" loading="lazy">` : "";
+      const show = photo || h.experience.photoSlots;
+      return `<li class="tl__item${t.now ? " is-now" : ""}" style="width:${width.toFixed(2)}%;--fw:${f.w};--fh:${f.h};--fy:${f.y}">
+        <div class="tl__top">
+          <p class="tl__year">${Math.floor(t.start / 12)}</p>
+          ${show ? `<div class="tl__photo${photo ? "" : " is-empty"}">${photo}</div>` : ""}
+          <span class="tl__drop" aria-hidden="true"></span>
+        </div>
+        <span class="tl__dot" aria-hidden="true"></span>
+        <ul class="tl__what"><li><b>${esc(t.company)}</b></li><li>${esc(t.role)}</li></ul>
+        <p class="tl__period">${esc(t.period)}</p>
+      </li>`;
+    }).join("")}</ol>`;
   }
 
   /* ----------------------------------------------------- intro sequence */

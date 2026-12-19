@@ -31,8 +31,11 @@ the 15 work cards, project cases and the accolades list.
   dim and a lime "View case" disc follows the mouse.
 - **Case video:** set `video.embed` to a YouTube/Vimeo embed URL.
 - **Experience (home):** the timeline is `timeline` in `data.js`, newest
-  first. Each step can get a `photo`; until then an empty grey frame keeps
-  its place (`home.experience.photoSlots: false` hides the empty frames).
+  first; the page shows it oldest on the left. Each step is as wide as it
+  lasted (at least 10% of the line), the current one runs to the edge.
+  Each step can get a `photo`; until then an empty striped frame keeps its
+  place (`home.experience.photoSlots: false` hides the empty frames). Frame
+  sizes and heights are `FRAMES` in `js/main.js`.
 - **Home work section:** the same tiles as the Work page; its rows are
   `work.teaser` in `data.js` (now EXIT, AŽC, Plazma), then "See all projects".
   The whole section fits one screen (`fitTeaser()` narrows the row).
