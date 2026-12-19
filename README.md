@@ -24,8 +24,11 @@ the 15 work cards, project cases and the accolades list.
   tile, bottom left: client • project. On hover the tile zooms, the others
   dim and a lime "View case" disc follows the mouse.
 - **Case video:** set `video.embed` to a YouTube/Vimeo embed URL.
-- **Home teaser cards** (bottom of the home page) still use `back` (shown on
-  the hover flip), `size` and `shape` (`rect`, `arch`, `archDown`, `circle`, `pill`).
+- **Home work section:** the same tiles as the Work page; its rows are
+  `work.teaser` in `data.js`.
+- **Nav:** fixed at the top on every page. Past the top (on home, past the
+  intro) it turns into a black bar, hides while scrolling down and comes
+  back on any scroll up (`initNav()` in `js/main.js`).
 
 ## Still to fill in (marked TODO in data.js)
 - LinkedIn profile URL

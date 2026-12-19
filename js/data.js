@@ -24,7 +24,6 @@ window.SITE = {
     callMe: "pls, call me",
     nameStory:
       "My full name is reserved for my parents & IDs. Most of my colleagues and people from the industry know me by this nickname - stuck since my first days as an intern.",
-    status: { before: "I am currently a senior", word: "copywriter", after: "looking for work" },
     experience: {
       long: "long",
       word: "experience",
@@ -84,6 +83,12 @@ window.SITE = {
       ["full", "misc"],
       ["split small", "prsti", "to-je-televizija"],
       ["pair small", "zimska", "last-seen"]
+    ],
+    // The work section on the home page: the most important projects.
+    teaser: [
+      ["big", "till-death-do-us-part", "stay-clean"],
+      ["full", "the-crumb-of-patience"],
+      ["pair", "so-good-so-maxi", "misc"]
     ],
     clients: {
       before: "these were some of my",

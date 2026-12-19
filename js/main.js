@@ -47,37 +47,14 @@
     </footer>`;
   }
 
-  function card(p, opts = {}) {
-    const size = opts.size || p.size;
-    const shapeCls = `shape-${p.shape}`;
-    const tall = size === "small" && p.shape === "pill" ? " shape-tall" : "";
-    const sizeCls = p.slug === "misc" && !opts.size ? "wide" : size;
-    const front = p.cover
-      ? `<img src="${p.cover}" alt="" loading="lazy">`
-      : `<span>${esc(p.local)}</span>`;
-    const back = p.back
-      ? `<img src="${p.back}" alt="" loading="lazy">`
-      : `<span>${esc(p.local === p.title ? p.client : p.local)}<br><span class="card__cta">Read the case →</span></span>`;
-    return `<a class="card card--${sizeCls}${tall}" href="${projectUrl(p.slug)}" style="${opts.offset ? `--offset:${opts.offset}px` : ""}" data-reveal>
-      <div class="card__lift"><div class="card__flip">
-        <div class="card__face ${shapeCls}" style="background:${p.bg};color:${p.fg}">${front}</div>
-        <div class="card__face card__face--back ${shapeCls}" style="background:${p.fg};color:${p.bg}">${back}</div>
-      </div></div>
-      <div class="card__meta">
-        <p class="label card__client">${esc(p.client)}</p>
-        <p class="card__title">${esc(p.title)}${p.local && p.local !== p.title && p.slug !== "misc" ? ` <span class="card__local">/ ${esc(p.local)}</span>` : ""}</p>
-      </div>
-    </a>`;
-  }
-
   /* --------------------------------------------------------------- HOME */
   function renderHome() {
     const h = S.home, p = S.person;
     const app = $("#app");
     app.innerHTML = `
+      ${nav("light")}
       <div class="intro-track" id="intro-track"><div class="intro-stage">
       <header class="hero on-dark" id="hero">
-        ${nav("light")}
         <div class="hero__img"><img src="assets/img/portrait.jpg" alt="Portrait of ${esc(p.fullName)}" id="hero-img"></div>
         <div class="hero__star">${STAR.replace('class="star"', 'class="star" style="width:100%;height:auto"')}</div>
         <div class="hero__text">
@@ -92,22 +69,8 @@
       </div></div>
 
       <main>
-        <section class="section status on-blue">
-          <div class="wrap">
-            <p class="label" style="margin-bottom:28px;opacity:.85">01 — Status</p>
-            <p class="status__line" data-reveal>${esc(h.status.before)}</p>
-            <p class="display status__word" data-reveal>${esc(h.status.word)}</p>
-            <div class="status__row" data-reveal>
-              <p class="status__line status__after">${esc(h.status.after)}</p>
-              <a class="btn" href="contact.html">Let’s talk →</a>
-            </div>
-          </div>
-          <div class="status__star">${STAR.replace('class="star"', 'class="star" style="width:100%;height:auto"')}</div>
-        </section>
-
         <section class="section exp">
           <div class="wrap">
-            <p class="label" style="margin-bottom:28px">02 — Experience</p>
             <div class="exp__head">
               <div data-reveal>
                 <p class="exp__small">${esc(h.experience.long)}</p>
@@ -122,20 +85,19 @@
           </div>
         </section>
 
-        <section class="section teaser on-dark">
-          <div class="wrap">
-            <div class="teaser__head">
-              <h2 class="display teaser__title">${esc(S.work.title)}</h2>
-              <a class="label" href="work.html">All ${S.projects.length} projects →</a>
-            </div>
-            <div class="teaser__grid">
-              ${S.projects.filter((p) => p.size === "big" && p.slug !== "misc").slice(0, 3).map((p) => card(p, { size: "teaser" })).join("")}
-            </div>
-          </div>
+        <section class="wk wk--teaser">
+          <header class="wk-head">
+            <h2 class="wk-head__title">${esc(S.work.title)}</h2>
+            <p class="wk-small wk-head__text">${esc(S.work.clients.text)}</p>
+          </header>
+          <div class="wk-grid">${workRows(S.work.teaser)}</div>
+          <p class="wk-more"><a class="wk-small" href="work.html">All ${S.projects.length} projects →</a></p>
         </section>
       </main>
-      ${footer()}`;
+      ${footer()}
+      <div class="wk-cursor" aria-hidden="true"><span>View<br>case</span></div>`;
     runIntro();
+    workCursor();
   }
 
   /* ----------------------------------------------------- intro sequence */
@@ -431,33 +393,37 @@
   }
 
   /* --------------------------------------------------------------- WORK */
-  // The Work page, after the reference: a centred title set like the hero
-  // (a small line, the word huge, small caps under it), then the projects as
-  // a mosaic of rows. Rows follow ROWS in turn; each takes the next projects
-  // in the order of S.projects, so the order there decides which project gets
-  // a large tile. "misc" always closes the page, full width.
-  function renderWork() {
-    const c = S.work.clients;
+  // The projects as a mosaic of rows, after the reference. The rows are
+  // listed in data.js: work.layout for the Work page, work.teaser for home.
+  function workTile(p, kind) {
+    const face = p.cover ? `<img src="${p.cover}" alt="" loading="lazy">` : `<span>${esc(p.local)}</span>`;
+    // a black card would vanish on the black page: it gets a dark grey
+    return `<a class="tile tile--${kind}" href="${projectUrl(p.slug)}" data-reveal>
+      <div class="tile__media" style="background:${/^#0a0a0a$/i.test(p.bg) ? "#1a1a1a" : p.bg};color:${p.fg}">${face}</div>
+      <p class="tile__label">${esc(p.client)}<i>•</i>${esc(p.title)}</p>
+    </a>`;
+  }
+
+  // rows = [[kind, ...slugs], ...]; with all, projects the rows leave out follow in pairs
+  function workRows(rows, all) {
     const bySlug = Object.fromEntries(S.projects.map((p) => [p.slug, p]));
-    const tile = (p, kind) => {
-      const face = p.cover ? `<img src="${p.cover}" alt="" loading="lazy">` : `<span>${esc(p.local)}</span>`;
-      // a black card would vanish on the black page: it gets a dark grey
-      return `<a class="tile tile--${kind}" href="${projectUrl(p.slug)}" data-reveal>
-        <div class="tile__media" style="background:${/^#0a0a0a$/i.test(p.bg) ? "#1a1a1a" : p.bg};color:${p.fg}">${face}</div>
-        <p class="tile__label">${esc(p.client)}<i>•</i>${esc(p.title)}</p>
-      </a>`;
-    };
-    // rows come from S.work.layout; anything it leaves out follows in pairs
-    const layout = (S.work.layout || []).map(([kind, ...slugs]) => [kind, slugs.filter((s) => bySlug[s])]);
-    const used = new Set(layout.flatMap(([, slugs]) => slugs));
-    const rest = S.projects.filter((p) => !used.has(p.slug)).map((p) => p.slug);
-    for (let i = 0; i < rest.length; i += 2) layout.push([rest.length - i > 1 ? "pair" : "full", rest.slice(i, i + 2)]);
+    const layout = (rows || []).map(([kind, ...slugs]) => [kind, slugs.filter((s) => bySlug[s])]);
+    if (all) {
+      const used = new Set(layout.flatMap(([, slugs]) => slugs));
+      const rest = S.projects.filter((p) => !used.has(p.slug)).map((p) => p.slug);
+      for (let i = 0; i < rest.length; i += 2) layout.push([rest.length - i > 1 ? "pair" : "full", rest.slice(i, i + 2)]);
+    }
     // a kind may end in " small": the same row, lower (the least important projects)
-    const rows = layout.filter(([, slugs]) => slugs.length).map(([type, slugs]) => {
+    return layout.filter(([, slugs]) => slugs.length).map(([type, slugs]) => {
       const [kind, size] = type.split(" ");
-      const tiles = slugs.map((s, i) => tile(bySlug[s], kind === "split" ? (i ? "narrow" : "wide") : kind)).join("");
+      const tiles = slugs.map((s, i) => workTile(bySlug[s], kind === "split" ? (i ? "narrow" : "wide") : kind)).join("");
       return `<div class="wk-row wk-row--${kind}${size ? ` wk-row--${size}` : ""}" style="--n:${slugs.length}">${tiles}</div>`;
     }).join("");
+  }
+
+  function renderWork() {
+    const c = S.work.clients;
+    const rows = workRows(S.work.layout, true);
     $("#app").innerHTML = `
       ${nav("light")}
       <main class="wk">
@@ -625,7 +591,30 @@
     els.forEach((e) => io.observe(e));
   }
 
+  // The nav stays fixed at the top. Over the home intro it stays as it is
+  // (clear, always there). Past it, or on any other page once scrolled, it
+  // gets a black bar; it slides away while scrolling down and comes back on
+  // any scroll up, so it is never in the way and always one flick away.
+  function initNav() {
+    const bar = $(".nav");
+    if (!bar) return;
+    const track = $("#intro-track");
+    const calm = () => (track && !track.classList.contains("is-static") ? track.offsetTop + track.offsetHeight - innerHeight : 0);
+    let last = window.scrollY;
+    const update = () => {
+      const y = window.scrollY, from = calm();
+      bar.classList.toggle("is-solid", y > from + 40);
+      if (y <= from + 200 || y < last - 4) bar.classList.remove("is-hidden");
+      else if (y > last + 4) bar.classList.add("is-hidden");
+      if (Math.abs(y - last) > 4) last = y;
+    };
+    addEventListener("scroll", update, { passive: true });
+    bar.addEventListener("focusin", () => bar.classList.remove("is-hidden"));
+    update();
+  }
+
   const pages = { home: renderHome, work: renderWork, project: renderProject, accolades: renderAccolades, contact: renderContact };
   (pages[document.body.dataset.page] || renderHome)();
+  initNav();
   initReveal();
 })();
