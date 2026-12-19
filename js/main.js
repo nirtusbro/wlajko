@@ -528,15 +528,12 @@
   }
 
   /* ---------------------------------------------------------- ACCOLADES */
-  // Set like the Work page: the title centred and huge in Anton, a small
-  // caps line, then the list in Anton caps, the year shown once per year.
+  // Set like the Work page: the title centred and huge in Anton, then the
+  // list in the body font (Anton only for the years), the year shown once.
   // Hover: the row turns lime.
   function renderAccolades() {
     const A = S.accolades;
     const titleFor = (slug) => (S.projects.find((p) => p.slug === slug) || {}).title;
-    // the line under the title: how many, then the metal
-    const count = (r) => A.filter((a) => a.result === r).length;
-    const metal = ["Grand Prix", "Gold", "Silver", "Bronze"].filter(count).map((r) => `${count(r)} ${r}`);
     let lastYear = null;
     const rows = A.map((a, i) => {
       const year = a.year || "—", first = year !== lastYear;
@@ -554,7 +551,6 @@
       <main class="acc">
         <header class="wk-head">
           <h1 class="wk-head__title acc__title">accolades</h1>
-          <p class="wk-small wk-head__text">${[`${A.length} awards &amp; recognitions`, ...metal].join(" <i>•</i> ")}</p>
         </header>
         <table class="acc__table" id="acc-table">
           <caption class="sr-only">All awards and recognitions</caption>

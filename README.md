@@ -33,8 +33,7 @@ the 15 work cards, project cases and the accolades list.
 - **Home work section:** the same tiles as the Work page; its rows are
   `work.teaser` in `data.js` (now EXIT, AŽC, Plazma), then "See all projects".
 - **Accolades page:** set like the Work page, built from `accolades` in
-  `data.js` (newest first; the year shows once per year). The line under
-  the title counts them and the metal on its own. Results other than
+  `data.js` (newest first; the year shows once per year). Results other than
   Shortlist / Finalist get a lime tag.
 - **Nav:** fixed at the top on every page. Past the top (on home, past the
   intro) it turns into a black bar, hides while scrolling down and comes
