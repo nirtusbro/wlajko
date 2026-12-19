@@ -465,7 +465,7 @@
     if (document.fonts) document.fonts.ready.then(fit);
   }
 
-  // The hover moment: a lime disc that follows the mouse (with a little
+  // The hover moment: a blue disc that follows the mouse (with a little
   // lag) and pops open over a tile; the other tiles dim (CSS).
   function workCursor() {
     const dot = $(".wk-cursor");
@@ -530,7 +530,7 @@
 
     $("#app").innerHTML = `
       ${nav(heroDark ? "light" : "")}
-      <header class="pc-hero${onImage ? " pc-hero--image" : ""}" style="background:${p.bg};color:${onImage ? "var(--lime)" : p.fg}">
+      <header class="pc-hero${onImage ? " pc-hero--image" : ""}" style="background:${p.bg};color:${onImage ? "var(--paper)" : p.fg}">
         ${onImage ? `<img src="${p.hero}" alt="${esc(p.client)} — ${esc(p.title)}">` : ""}
         <div class="pc-hero__text">
           <h1 class="pc-title">${esc(p.title)}</h1>
@@ -557,7 +557,7 @@
   /* ---------------------------------------------------------- ACCOLADES */
   // Set like the Work page: the title centred and huge in Anton, then the
   // list in the body font (Anton only for the years), the year shown once.
-  // Hover: the row turns lime.
+  // Hover: the row turns pink.
   function renderAccolades() {
     const A = S.accolades;
     const titleFor = (slug) => (S.projects.find((p) => p.slug === slug) || {}).title;
