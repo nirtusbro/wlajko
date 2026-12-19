@@ -452,9 +452,11 @@
     const used = new Set(layout.flatMap(([, slugs]) => slugs));
     const rest = S.projects.filter((p) => !used.has(p.slug)).map((p) => p.slug);
     for (let i = 0; i < rest.length; i += 2) layout.push([rest.length - i > 1 ? "pair" : "full", rest.slice(i, i + 2)]);
-    const rows = layout.filter(([, slugs]) => slugs.length).map(([kind, slugs]) => {
+    // a kind may end in " small": the same row, lower (the least important projects)
+    const rows = layout.filter(([, slugs]) => slugs.length).map(([type, slugs]) => {
+      const [kind, size] = type.split(" ");
       const tiles = slugs.map((s, i) => tile(bySlug[s], kind === "split" ? (i ? "narrow" : "wide") : kind)).join("");
-      return `<div class="wk-row wk-row--${kind}" style="--n:${slugs.length}">${tiles}</div>`;
+      return `<div class="wk-row wk-row--${kind}${size ? ` wk-row--${size}` : ""}" style="--n:${slugs.length}">${tiles}</div>`;
     }).join("");
     $("#app").innerHTML = `
       ${nav("light")}

@@ -16,7 +16,8 @@ the 15 work cards, project cases and the accolades list.
 - **Work page:** projects show as a tight mosaic. The rows are listed in
   `work.layout` in `data.js`, top to bottom, by slug: `big` (two tall
   tiles), `full` (one wide), `pair` (two, a little lower), `split` (wide +
-  narrow), `row` (small tiles side by side). Move a slug to change its
+  narrow), `row` (small tiles side by side). Add ` small` to a kind
+  (e.g. `"pair small"`) for a lower row of the same shape. Move a slug to change its
   place and size; a project left out is added at the end in pairs.
 - **Tile images:** set `cover` to an image in `assets/img/`. Without one the
   tile shows the project's line on its `bg` / `fg` colours. Inside each

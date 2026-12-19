@@ -82,7 +82,8 @@ window.SITE = {
       ["pair", "skrati-pricu", "youth-tariffs"],
       ["split", "delulu", "ovo-sve-znas"],
       ["full", "misc"],
-      ["row", "prsti", "zimska", "last-seen", "to-je-televizija"]
+      ["split small", "prsti", "to-je-televizija"],
+      ["pair small", "zimska", "last-seen"]
     ],
     clients: {
       before: "these were some of my",
