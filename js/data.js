@@ -240,6 +240,8 @@ window.SITE = {
     // TODO: the year (from a "this year's" post)
     { year: "2026", show: "CIM Forum", category: "Positive Change", result: "Silver", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "Disrupt Awards", category: "Disrupt Star", result: "", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
+    // TODO: the module / topic of the lecture
+    { year: "2026", show: "AcademIAA", category: "Lecturer", result: "", project: "", credit: "IAA Srbija" },
     { year: "2026", show: "Kaktus", category: "CSR Integrated Campaign", result: "", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "Kaktus", category: "Public Relations", result: "", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2025", show: "UEPS", category: "OOH Campaign", result: "Gold", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
@@ -264,7 +266,6 @@ window.SITE = {
     { year: "2019", show: "Golden Drum", category: "Integrated Campaign", result: "Shortlist", project: "stay-clean", credit: "Exit Festival / Stay Clean" },
     { year: "2019", show: "Balcannes", category: "Top 25 Regional Projects", result: "", project: "stay-clean", credit: "Exit Festival / Stay Clean" },
     { year: "2019", show: "Kaktus", category: "Digital Integrated Campaign Award", result: "", project: "stay-clean", credit: "Exit Festival / Stay Clean" },
-    // TODO: add the year
-    { year: "", show: "Young Lions Competition", category: "Print Category", result: "Winner", project: "", credit: "w/ Ikonija Zdravković" }
+    { year: "2019", show: "Young Lions Competition", category: "Print Category", result: "Winner", project: "", credit: "w/ Ikonija Zdravković" }
   ]
 };
