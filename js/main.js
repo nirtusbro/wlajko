@@ -528,26 +528,40 @@
   }
 
   /* ---------------------------------------------------------- ACCOLADES */
+  // Set like the Work page: the title centred and huge in Anton, a small
+  // caps line, then the list in Anton caps, the year shown once per year.
+  // Hover: the row turns lime.
   function renderAccolades() {
     const A = S.accolades;
     const titleFor = (slug) => (S.projects.find((p) => p.slug === slug) || {}).title;
+    // the line under the title: how many, then the metal
+    const count = (r) => A.filter((a) => a.result === r).length;
+    const metal = ["Grand Prix", "Gold", "Silver", "Bronze"].filter(count).map((r) => `${count(r)} ${r}`);
+    let lastYear = null;
+    const rows = A.map((a, i) => {
+      const year = a.year || "—", first = year !== lastYear;
+      lastYear = year;
+      const credit = a.project && titleFor(a.project) ? `<a href="${projectUrl(a.project)}">${esc(a.credit)} <b aria-hidden="true">→</b></a>` : esc(a.credit || "—");
+      return `<tr class="${first ? "is-first" : ""}" style="--i:${i}">
+        <td class="acc__year">${first ? esc(year) : `<span class="sr-only">${esc(year)}</span>`}</td>
+        <td class="acc__show">${esc(a.show)}</td>
+        <td class="acc__cat">${esc(a.category)}${a.result ? ` <em class="${/shortlist|finalist/i.test(a.result) ? "" : "is-win"}">${esc(a.result)}</em>` : ""}</td>
+        <td class="acc__credit">${credit}</td>
+      </tr>`;
+    }).join("");
     $("#app").innerHTML = `
-      <div class="acc on-blue">
-        ${nav("light")}
-        <main class="wrap page-top" style="padding-bottom:clamp(100px,10vw,150px)">
-          <h1 class="display acc__title">accolades</h1>
-          <table class="acc__table" id="acc-table">
-            <caption class="sr-only">All awards and recognitions</caption>
-            <thead><tr><th scope="col">Year</th><th scope="col">Show</th><th scope="col">Category</th><th scope="col">Project</th></tr></thead>
-            <tbody>${A.map((a, i) => `<tr style="--i:${i}">
-              <td class="acc__year">${esc(a.year || "—")}</td>
-              <td class="acc__show">${esc(a.show)}</td>
-              <td class="acc__cat">${esc(a.category)}${a.result ? `<span class="tag ${a.result === "Grand Prix" ? "tag--gp" : ""}">${esc(a.result)}</span>` : ""}</td>
-              <td class="acc__credit">${a.project && titleFor(a.project) ? `<a href="${projectUrl(a.project)}">${esc(a.credit)}</a>` : esc(a.credit || "—")}</td>
-            </tr>`).join("")}</tbody>
-          </table>
-        </main>
-      </div>
+      ${nav("light")}
+      <main class="acc">
+        <header class="wk-head">
+          <h1 class="wk-head__title acc__title">accolades</h1>
+          <p class="wk-small wk-head__text">${[`${A.length} awards &amp; recognitions`, ...metal].join(" <i>•</i> ")}</p>
+        </header>
+        <table class="acc__table" id="acc-table">
+          <caption class="sr-only">All awards and recognitions</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Show</th><th scope="col">Category</th><th scope="col">Project</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </main>
       <div class="strip"><div class="wrap label"><span>Next one could be yours.</span><a href="contact.html">Let’s talk →</a></div></div>`;
 
     const table = $("#acc-table");

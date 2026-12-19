@@ -401,23 +401,31 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-next:hover .pc-next__title b { transform: translateX(14px); }
 
 /* ======================================================== ACCOLADES */
-.acc { background: var(--blue); color: var(--paper); min-height: 100vh; }
-.acc__title { font-size: clamp(76px, 12vw, 180px); letter-spacing: -.06em; line-height: .95; }
-.acc__table { margin-top: 64px; width: 100%; border-collapse: collapse; }
-.acc__table th { text-align: left; padding: 12px 16px; font-family: var(--f-label); font-size: 12px; font-weight: 400; letter-spacing: .14em; opacity: .85; }
-.acc__table td { padding: 18px 16px; border-top: 1px solid rgba(244,242,238,.45); vertical-align: middle; }
-.acc__table tbody tr { transition: background .2s, color .2s; }
-.acc__table tbody tr:hover { background: var(--lime); color: var(--blue); }
-.acc__year { font-family: var(--f-label); font-size: 15px; width: 90px; }
-.acc__show { font-family: var(--f-display); font-weight: 600; font-size: 22px; letter-spacing: -.02em; }
-.acc__cat { font-size: 24px; font-weight: 600; }
-.acc__credit { font-size: 22px; }
-.acc__credit a { border-bottom: 1px solid currentColor; }
-.tag { display: inline-block; vertical-align: middle; margin-left: 10px; padding: 6px 10px; border-radius: 999px; background: var(--pink); color: var(--blue); font-family: var(--f-label); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
-.tag--gp { background: var(--lime); }
-.acc__table tbody tr:hover .tag--gp { background: var(--blue); color: var(--lime); }
+/* ========================================================== ACCOLADES
+   Set like the Work page (renderAccolades, main.js). */
+body[data-page="accolades"] { background: var(--ink); color: var(--paper); }
+.acc { padding-bottom: clamp(100px, 10vw, 150px); }
+.acc__title { font-size: min(17vw, 40vh); }
+.acc .wk-head__text { max-width: none; }
+.wk-head__text i { font-style: normal; color: var(--lime); padding: 0 .3em; }
+.acc__table { width: calc(100% - 2 * var(--pad)); margin: 0 var(--pad); border-collapse: collapse; font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .02em; }
+.acc__table th { text-align: left; padding: 0 16px 14px; font-weight: 400; font-size: clamp(13px, 1.05vw, 16px); color: var(--lime); }
+.acc__table td { padding: 16px; border-top: 1px solid rgba(244,242,238,.14); vertical-align: middle; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.15; }
+.acc__table tr.is-first td { border-top-color: rgba(244,242,238,.5); }
+.acc__table tbody tr:last-child td { border-bottom: 1px solid rgba(244,242,238,.14); }
+.acc__table tbody tr { transition: background .25s, color .25s; }
+.acc__table tbody tr:hover { background: var(--lime); color: var(--ink); }
+.acc__year { width: 110px; color: var(--lime); font-size: clamp(26px, 2.4vw, 38px) !important; }
+.acc__table tbody tr:hover .acc__year { color: var(--ink); }
+.acc__show { width: 20%; }
+.acc__cat em { font-style: normal; display: inline-block; vertical-align: 2px; margin-left: 8px; padding: 3px 8px 2px; border-radius: 3px; background: rgba(244,242,238,.12); color: var(--paper); font-size: .62em; white-space: nowrap; }
+.acc__cat em.is-win { background: var(--lime); color: var(--ink); }
+.acc__table tbody tr:hover .acc__cat em { background: var(--ink); color: var(--lime); }
+.acc__credit { width: 30%; font-size: clamp(14px, 1.15vw, 17px) !important; }
+.acc__credit a b { font-weight: 400; color: var(--lime); display: inline-block; transition: transform .3s var(--ease); }
+.acc__table tbody tr:hover .acc__credit a b { color: var(--ink); transform: translateX(6px); }
 .js .acc__table tbody tr { opacity: 0; transform: translateY(16px); }
-.js .acc__table.is-in tbody tr { opacity: 1; transform: none; transition: opacity .6s var(--ease), transform .6s var(--ease), background .2s, color .2s; transition-delay: calc(var(--i) * 35ms), calc(var(--i) * 35ms), 0s, 0s; }
+.js .acc__table.is-in tbody tr { opacity: 1; transform: none; transition: opacity .6s var(--ease), transform .6s var(--ease), background .25s, color .25s; transition-delay: calc(var(--i) * 35ms), calc(var(--i) * 35ms), 0s, 0s; }
 
 /* ========================================================== CONTACT */
 .c-hero { position: relative; min-height: 100svh; overflow: hidden; background: var(--line); }
