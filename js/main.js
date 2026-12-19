@@ -542,7 +542,7 @@
       return `<tr class="${first ? "is-first" : ""}" style="--i:${i}">
         <td class="acc__year">${first ? esc(year) : `<span class="sr-only">${esc(year)}</span>`}</td>
         <td class="acc__show">${esc(a.show)}</td>
-        <td class="acc__cat">${esc(a.category)}${a.result ? ` <em class="${/shortlist|finalist/i.test(a.result) ? "" : "is-win"}">${esc(a.result)}</em>` : ""}</td>
+        <td class="acc__cat">${esc(a.category)}${a.result ? ` <em class="${/shortlist|finalist/i.test(a.result) ? "" : "is-win"}${a.category ? "" : " is-solo"}">${esc(a.result)}</em>` : ""}</td>
         <td class="acc__credit">${credit}</td>
       </tr>`;
     }).join("");
