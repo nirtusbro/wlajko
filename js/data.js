@@ -141,6 +141,8 @@ window.SITE = {
           { src: "assets/img/web-peach.jpg", alt: "stayclean.rs: an interactive screen" },
           { src: "assets/img/web-info.jpg", alt: "stayclean.rs: Now seriously #stayclean, the info page" } ] },
         { kind: "break" },
+        { kind: "full", ratio: "2878/1554", items: [
+          { src: "assets/img/ooh-peephole.jpg", alt: "Ambient OOH: Look here, a peephole in the citylight reveals a hairy behind. #stayclean" } ] },
         { kind: "pair", ratio: "16/9", items: [
           { src: "assets/img/toilet.jpg", alt: "Ambient: the question printed inside a toilet bowl" },
           { src: "assets/img/magazine.jpg", alt: "Print: a magazine spread with a ribbon bookmark" } ] },
