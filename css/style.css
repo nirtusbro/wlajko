@@ -276,20 +276,6 @@ button { font: inherit; }
 
 /* ============================================================ WORK */
 .page-top { padding-top: 150px; }
-.work-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; padding-bottom: 72px; }
-.work-head__title { font-size: clamp(110px, 15vw, 210px); color: var(--blue); line-height: .9; letter-spacing: -.06em; }
-.work-head__intro { flex: 0 1 470px; }
-.work-head__word { border-bottom: 5px solid var(--red); }
-.work-head__text { margin-top: 18px; color: #3a3a3a; }
-.work-grid {
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px;
-  align-items: start; grid-auto-flow: row dense; padding-bottom: clamp(100px, 10vw, 150px);
-}
-.work-grid .card--big { grid-column: span 6; }
-.work-grid .card--mid { grid-column: span 4; }
-.work-grid .card--small { grid-column: span 3; }
-.work-grid .card--wide { grid-column: span 12; order: 99; }
-.work-grid .card { margin-top: var(--offset, 0); }
 .card--big .card__flip { aspect-ratio: 4 / 3; }
 .card--mid .card__flip { aspect-ratio: 1 / 1; }
 .card--small .card__flip { aspect-ratio: 1 / 1; }
@@ -301,6 +287,54 @@ button { font: inherit; }
 .card--mid .card__face { font-size: clamp(26px, 2.8vw, 44px); }
 .card--small .card__face { font-size: clamp(20px, 1.9vw, 30px); }
 .card--wide .card__face { font-size: clamp(64px, 9vw, 130px); }
+
+/* ======================================================== WORK PAGE
+   After the reference: a centred title set like the home hero (a small
+   lime line, the word huge in Anton, small caps under it), then the
+   projects as a mosaic of rows (built in renderWork, main.js). Each tile
+   has its client and project under it. */
+body[data-page="work"] { background: var(--ink); color: var(--paper); }
+.wk-head { padding: 150px var(--pad) clamp(72px, 9vw, 130px); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.wk-small { font-family: var(--f-cond); font-weight: 400; text-transform: uppercase; font-size: clamp(13px, 1.05vw, 16px); line-height: 1.35; letter-spacing: .02em; }
+.wk-head__word { display: inline-block; text-align: left; }
+.wk-head__kicker { color: var(--lime); font-size: clamp(15px, 1.25vw, 20px); padding-left: .3em; }
+.wk-head__title {
+  font-family: var(--f-cond); font-weight: 400; text-transform: uppercase; color: var(--lime);
+  font-size: min(31vw, 52vh); line-height: .8; letter-spacing: -.005em; margin: .06em 0 .1em;
+}
+.wk-head__text { max-width: 62ch; margin-top: 4px; }
+
+.wk-grid { padding: 0 var(--pad) clamp(96px, 10vw, 150px); display: flex; flex-direction: column; gap: clamp(28px, 3vw, 44px); }
+.wk-row { display: grid; gap: clamp(12px, 1.2vw, 18px); }
+.wk-row--pair { grid-template-columns: 1fr 1fr; }
+.wk-row--full { grid-template-columns: 1fr; }
+.wk-row--stackL { grid-template-columns: 1fr 2fr; }
+.wk-row--stackR { grid-template-columns: 2fr 1fr; }
+.wk-stack { display: grid; grid-template-rows: 1fr 1fr; gap: clamp(12px, 1.2vw, 18px); min-height: 0; }
+
+.tile { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.tile__media {
+  position: relative; overflow: hidden; border-radius: 4px; display: flex; align-items: center; justify-content: center; text-align: center;
+}
+.tile--pair .tile__media { aspect-ratio: 4 / 3; }
+.tile--full .tile__media { aspect-ratio: 21 / 9; }
+.tile--large .tile__media { aspect-ratio: 4 / 3; }
+.tile--small { min-height: 0; }
+.tile--small .tile__media { flex: 1; min-height: 0; }
+.tile__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.tile__media span {
+  font-family: var(--f-cond); text-transform: uppercase; line-height: .95; padding: 0 8%;
+  font-size: clamp(28px, 3.6vw, 64px); transition: transform 1s var(--ease);
+}
+.tile--small .tile__media span { font-size: clamp(22px, 2.2vw, 40px); }
+.tile--full .tile__media span { font-size: clamp(64px, 9vw, 150px); }
+.tile:hover .tile__media img, .tile:hover .tile__media span,
+.tile:focus-visible .tile__media img, .tile:focus-visible .tile__media span { transform: scale(1.04); }
+.tile__label {
+  margin-top: 10px; font-family: var(--f-cond); text-transform: uppercase; font-size: 13px; letter-spacing: .03em;
+  color: var(--lime); display: flex; align-items: center; gap: .7em;
+}
+.tile__label i { font-style: normal; font-size: .7em; color: var(--paper); }
 
 .strip { background: var(--ink); color: var(--paper); }
 .strip .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding-top: 40px; padding-bottom: 40px; }
@@ -393,10 +427,6 @@ button { font: inherit; }
 /* ======================================================= RESPONSIVE */
 @media (max-width: 1000px) {
   .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; border-bottom: 0; }
-  .work-grid .card--big { grid-column: span 12; }
-  .work-grid .card--mid { grid-column: span 6; }
-  .work-grid .card--small { grid-column: span 6; }
-  .work-grid .card { margin-top: 0; }
   .teaser__grid { grid-template-columns: 1fr 1fr; }
   .p-misc { grid-template-columns: 1fr; }
 }
@@ -407,7 +437,6 @@ button { font: inherit; }
   .hero__small { font-size: 12px; }
   .timeline { grid-template-columns: 1fr 1fr; }
   .teaser__grid { grid-template-columns: 1fr; }
-  .work-grid .card--mid, .work-grid .card--small { grid-column: span 12; }
   .p-side, .p-text, .p-soon { grid-column: 1 / -1; }
   .media__item { grid-column: 1 / -1 !important; }
   .media__item--offset { margin-top: 0; }

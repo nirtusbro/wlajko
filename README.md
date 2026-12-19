@@ -13,11 +13,17 @@ the 15 work cards, project cases and the accolades list.
 - **Add a project case:** fill `text`, `contribution` and `media` for that
   project (see `stay-clean` as the example). Its awards show up on its page
   automatically from the accolades list.
-- **Card images:** set `cover` (front) and optionally `back` (shown on the
-  hover flip). Put images in `assets/img/`.
+- **Work page:** projects show as a mosaic, in the order of `projects` in
+  `data.js`. Rows take turns: two side by side, one full width, two small
+  stacked beside one large, two side by side, one large beside two small
+  (`ROWS` in `renderWork()` in `js/main.js`). So the order decides which
+  project gets a large tile; `misc` always closes the page, full width.
+- **Tile images:** set `cover` to an image in `assets/img/`. Without one the
+  tile shows the project's line on its `bg` / `fg` colours. Under each tile:
+  client • project.
 - **Case video:** set `video.embed` to a YouTube/Vimeo embed URL.
-- **Card size:** `size` is `big` / `mid` / `small` (green / yellow / plain in the brief).
-- **Card shape:** `rect`, `arch`, `archDown`, `circle`, `pill`.
+- **Home teaser cards** (bottom of the home page) still use `back` (shown on
+  the hover flip), `size` and `shape` (`rect`, `arch`, `archDown`, `circle`, `pill`).
 
 ## Still to fill in (marked TODO in data.js)
 - LinkedIn profile URL

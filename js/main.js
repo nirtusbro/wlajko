@@ -431,24 +431,51 @@
   }
 
   /* --------------------------------------------------------------- WORK */
+  // The Work page, after the reference: a centred title set like the hero
+  // (a small line, the word huge, small caps under it), then the projects as
+  // a mosaic of rows. Rows follow ROWS in turn; each takes the next projects
+  // in the order of S.projects, so the order there decides which project gets
+  // a large tile. "misc" always closes the page, full width.
   function renderWork() {
-    // Gentle stagger, Kirschberg-style: per-position vertical offsets (desktop only)
-    const offsets = [0, 96, 0, 120, 40, 0, 160, 40, 0, 140, 48, 80, 200, 0, 24];
+    const ROWS = ["pair", "full", "stackL", "pair", "stackR"];
+    const TAKES = { pair: 2, full: 1, stackL: 3, stackR: 3 };
     const c = S.work.clients;
+    const tile = (p, kind) => {
+      const face = p.cover ? `<img src="${p.cover}" alt="" loading="lazy">` : `<span>${esc(p.local)}</span>`;
+      // a black card would vanish on the black page: it gets a dark grey
+      return `<a class="tile tile--${kind}" href="${projectUrl(p.slug)}" data-reveal>
+        <div class="tile__media" style="background:${/^#0a0a0a$/i.test(p.bg) ? "#1a1a1a" : p.bg};color:${p.fg}">${face}</div>
+        <p class="tile__label">${esc(p.client)}<i>•</i>${esc(p.title)}</p>
+      </a>`;
+    };
+    const list = S.projects.filter((p) => p.slug !== "misc");
+    const misc = S.projects.find((p) => p.slug === "misc");
+    let rows = "", i = 0, r = 0;
+    while (i < list.length) {
+      let kind = ROWS[r++ % ROWS.length];
+      const left = list.length - i;
+      if (TAKES[kind] > left) kind = left >= 2 ? "pair" : "full";
+      const ps = list.slice(i, i + TAKES[kind]); i += ps.length;
+      if (kind === "stackL") rows += `<div class="wk-row wk-row--stackL"><div class="wk-stack">${tile(ps[0], "small")}${tile(ps[1], "small")}</div>${tile(ps[2], "large")}</div>`;
+      else if (kind === "stackR") rows += `<div class="wk-row wk-row--stackR">${tile(ps[0], "large")}<div class="wk-stack">${tile(ps[1], "small")}${tile(ps[2], "small")}</div></div>`;
+      else rows += `<div class="wk-row wk-row--${kind}">${ps.map((p) => tile(p, kind)).join("")}</div>`;
+    }
+    if (misc) rows += `<div class="wk-row wk-row--full">${tile(misc, "full")}</div>`;
     $("#app").innerHTML = `
-      ${nav()}
-      <main class="wrap page-top">
-        <div class="work-head">
-          <h1 class="display work-head__title">${esc(S.work.title)}</h1>
-          <div class="work-head__intro">
-            <p class="lead">${esc(c.before)} <span class="work-head__word">${esc(c.word)}</span></p>
-            <p class="work-head__text">${esc(c.text)}</p>
+      ${nav("light")}
+      <main class="wk">
+        <header class="wk-head">
+          <div class="wk-head__word">
+            <p class="wk-small wk-head__kicker">${esc(c.before)} ${esc(c.word)}</p>
+            <h1 class="wk-head__title">${esc(S.work.title)}</h1>
           </div>
-        </div>
-        <div class="work-grid">${S.projects.map((p, i) => card(p, { offset: offsets[i] || 0 })).join("")}</div>
+          <p class="wk-small wk-head__text">${esc(c.text)}</p>
+        </header>
+        <div class="wk-grid">${rows}</div>
       </main>
       <div class="strip"><div class="wrap label"><span>Like what you read?</span><a href="contact.html">Let’s talk →</a></div></div>`;
   }
+
 
   /* ------------------------------------------------------------ PROJECT */
   function renderProject() {
