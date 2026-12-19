@@ -88,10 +88,9 @@
         <section class="wk wk--teaser">
           <header class="wk-head">
             <h2 class="wk-head__title">${esc(S.work.title)}</h2>
-            <p class="wk-small wk-head__text">${esc(S.work.clients.text)}</p>
           </header>
           <div class="wk-grid">${workRows(S.work.teaser)}</div>
-          <p class="wk-more"><a class="wk-small" href="work.html">All ${S.projects.length} projects →</a></p>
+          <p class="wk-more"><a class="wk-small" href="work.html">See all projects →</a></p>
         </section>
       </main>
       ${footer()}
