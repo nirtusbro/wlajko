@@ -236,14 +236,12 @@ window.SITE = {
     { year: "2026", show: "Balcannes", category: "Miscellaneous", result: "Gold", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "Effie Europe", category: "Crisis Response / Critical Pivot", result: "Bronze", project: "the-crumb-of-patience", credit: "Plazma / Mrvica strpljenja" },
     { year: "2026", show: "Effie", category: "Non-Profit", result: "Bronze", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
-    // TODO: the Golden Drum category
-    { year: "2026", show: "Golden Drum", category: "", result: "Bronze", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
+    { year: "2026", show: "Golden Drum", category: "Creative Effectiveness: Non-Profit", result: "Bronze", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     // TODO: the year (from a "this year's" post)
     { year: "2026", show: "CIM Forum", category: "Positive Change", result: "Silver", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "Disrupt Awards", category: "Disrupt Star", result: "", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
-    // TODO: the year (2025 or 2026?)
-    { year: "2025", show: "Kaktus", category: "CSR Integrated Campaign", result: "", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
-    { year: "2025", show: "Kaktus", category: "Public Relations", result: "", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
+    { year: "2026", show: "Kaktus", category: "CSR Integrated Campaign", result: "", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
+    { year: "2026", show: "Kaktus", category: "Public Relations", result: "", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2025", show: "UEPS", category: "OOH Campaign", result: "Gold", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2025", show: "UEPS", category: "Creative Efficiency", result: "Gold", project: "the-crumb-of-patience", credit: "Plazma / Mrvica strpljenja" },
     { year: "2025", show: "Kaktus", category: "Brand awareness integrated campaign", result: "", project: "the-crumb-of-patience", credit: "Plazma / Mrvica strpljenja" },
