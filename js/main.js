@@ -69,20 +69,28 @@
       </div></div>
 
       <main>
-        <section class="section exp">
-          <div class="wrap">
-            <div class="exp__head">
-              <div data-reveal>
-                <p class="exp__small">${esc(h.experience.long)}</p>
-                <p class="display exp__word">${esc(h.experience.word)}</p>
-                <p class="exp__small exp__short">${esc(h.experience.short)}</p>
-              </div>
-              <div class="exp__copy" data-reveal>${h.experience.paragraphs.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+        <section class="exp">
+          <header class="wk-head exp__head" data-reveal>
+            <div class="exp__word">
+              <p class="wk-small exp__long">${esc(h.experience.long)}</p>
+              <h2 class="wk-head__title exp__title">${esc(h.experience.word)}</h2>
+              <p class="wk-small exp__short">${esc(h.experience.short)}</p>
             </div>
-            <ol class="timeline" data-reveal>
-              ${S.timeline.map((t) => `<li><p class="label">${esc(t.period)}</p><p class="timeline__co">${esc(t.company)}</p><p class="timeline__role">${esc(t.role)}</p></li>`).join("")}
-            </ol>
-          </div>
+            <div class="exp__copy">${h.experience.paragraphs.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+          </header>
+          <ol class="tl" data-reveal>
+            ${S.timeline.map((t, i) => {
+              const photo = t.photo ? `<img src="${t.photo}" alt="${esc(t.company)}" loading="lazy">` : "";
+              const frame = photo || h.experience.photoSlots ? `<div class="tl__photo${photo ? "" : " is-empty"}">${photo}</div>` : "";
+              return `<li class="tl__item${i === 0 ? " is-now" : ""}">
+                ${frame}
+                <span class="tl__dot" aria-hidden="true"></span>
+                <p class="tl__year">${esc((t.period.match(/\d{4}/) || [""])[0])}</p>
+                <p class="tl__period">${esc(t.period)}</p>
+                <ul class="tl__what"><li><b>${esc(t.company)}</b></li><li>${esc(t.role)}</li></ul>
+              </li>`;
+            }).join("")}
+          </ol>
         </section>
 
         <section class="wk wk--teaser">

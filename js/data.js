@@ -28,6 +28,7 @@ window.SITE = {
       long: "long",
       word: "experience",
       short: "short",
+      photoSlots: true,
       paragraphs: [
         "Without any knowledge of the creative industry and by pure coincidence I ended up in the largest creative agency in the Balkan region at the moment.",
         "It didn’t take me long to show my everlasting desire to create, diverse skills and exceptional work ethic. Thanks to the guidance of some of the best people in the advertising industry I quickly progressed to my current position."
@@ -36,6 +37,9 @@ window.SITE = {
   },
 
   /* ----------------------------------------------------------- TIMELINE */
+  // Newest first. Each step can get a photo: add photo: "assets/img/…".
+  // Without one, an empty grey frame keeps its place (set
+  // home.experience.photoSlots to false to hide the empty frames).
   timeline: [
     { company: "McCann Belgrade", role: "Senior Copywriter", period: "JUL 2021 – PRESENT" },
     { company: "McCann Belgrade", role: "Copywriter", period: "JUL 2020 – JUN 2021" },

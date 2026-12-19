@@ -207,18 +207,39 @@ button { font: inherit; }
 .intro-track:not(.is-static) .hero__text { transform: translateY(calc((1 - var(--rise)) * 80px)); opacity: var(--rise); }
 .intro-track:not(.is-static) .hero__star { opacity: var(--rise); }
 
-.exp { background: var(--pink); color: var(--blue); }
-.exp__head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 48px; }
-.exp__small { font-size: clamp(30px, 3.2vw, 48px); font-weight: 600; }
-.exp__word { font-size: clamp(60px, 9vw, 130px); margin: -.06em 0; }
-.exp__short { display: inline-block; border-bottom: 5px solid var(--blue); }
-.exp__copy { flex: 0 1 470px; color: var(--ink); }
-.exp__copy p + p { margin-top: 16px; }
-.timeline { margin-top: clamp(64px, 7vw, 100px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 2px solid var(--blue); }
-.timeline li { list-style: none; padding: 0 16px 28px; border-left: 2px solid var(--blue); }
-.timeline { padding: 0; }
-.timeline__co { margin-top: 24px; font-size: 26px; font-weight: 700; line-height: 1; }
-.timeline__role { margin-top: 6px; font-size: 20px; color: var(--ink); }
+/* Experience: set like the Work page, a centred Anton title with "long"
+   above it and "short" under it, the story, then the timeline after the
+   reference: a line with a dot per step, the year big, the details as a
+   short list, and a photo frame above each step (empty grey until a photo
+   is added in data.js). */
+.exp { background: var(--ink); color: var(--paper); padding-bottom: clamp(100px, 10vw, 150px); }
+.exp__head { padding-top: clamp(100px, 10vw, 150px); }
+.exp__word { display: inline-block; text-align: left; }
+.exp__long { color: var(--lime); font-size: clamp(15px, 1.25vw, 20px); padding-left: .3em; }
+.exp .exp__title { font-size: min(13vw, 24vh); margin: .06em 0 .04em; }
+.exp__short { color: var(--lime); font-size: clamp(15px, 1.25vw, 20px); text-align: right; padding-right: .3em; }
+.exp__copy { max-width: 58ch; margin-top: clamp(28px, 3vw, 44px); font-size: clamp(19px, 1.5vw, 22px); line-height: 1.35; }
+.exp__copy p + p { margin-top: 14px; }
+
+.tl { --dot: 14px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0 var(--pad); padding: 0; list-style: none; position: relative; }
+.tl__item { position: relative; padding-right: 16px; display: grid; grid-template-rows: auto var(--dot) auto; }
+.tl__photo { aspect-ratio: 4 / 5; margin-bottom: 22px; border-radius: 4px; overflow: hidden; background: #1a1a1a; }
+.tl__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+.tl__item:hover .tl__photo img { transform: scale(1.05); }
+.tl__photo.is-empty { background: repeating-linear-gradient(135deg, #161616 0 10px, #1b1b1b 10px 20px); }
+/* the line runs through the dots, across the whole row */
+.tl__dot { position: relative; width: var(--dot); height: var(--dot); border-radius: 50%; border: 2px solid var(--lime); background: var(--ink); transition: background .3s; }
+.tl__dot::before { content: ""; position: absolute; top: 50%; left: 100%; width: 100vw; height: 1px; background: rgb(110,132,5); transform: translateY(-50%); pointer-events: none; }
+.tl { overflow: hidden; }
+.tl__item.is-now .tl__dot, .tl__item:hover .tl__dot { background: var(--lime); }
+.tl__year { margin-top: 22px; font-family: var(--f-cond); font-size: clamp(36px, 3.6vw, 56px); line-height: 1; color: var(--paper); }
+.tl__item.is-now .tl__year { color: var(--lime); }
+.tl__period { margin-top: 8px; font-family: var(--f-label); font-size: 11px; letter-spacing: .12em; color: var(--line); }
+.tl__what { margin: 16px 0 0; padding: 0; list-style: none; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.25; }
+.tl__what li { position: relative; padding-left: 14px; }
+.tl__what li + li { margin-top: 4px; }
+.tl__what li::before { content: ""; position: absolute; left: 0; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: var(--lime); }
+.tl__what b { font-weight: 700; }
 
 /* footer (thank you) */
 .footer { background: var(--lime); color: var(--blue); }
@@ -451,14 +472,12 @@ body[data-page="accolades"] { background: var(--ink); color: var(--paper); }
 
 /* ======================================================= RESPONSIVE */
 @media (max-width: 1000px) {
-  .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; border-bottom: 0; }
 }
 @media (max-width: 760px) {
   .nav__links { gap: 16px; }
   .nav__links a { font-size: 11px; }
   .hero__star { top: 90px; }
   .hero__small { font-size: 12px; }
-  .timeline { grid-template-columns: 1fr 1fr; }
   .acc__table thead { display: none; }
   .acc__table tr { display: grid; grid-template-columns: 70px 1fr; padding: 14px 0; border-top: 1px solid rgba(244,242,238,.45); }
   .acc__table td { border: 0; padding: 3px 8px; }
