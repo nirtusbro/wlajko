@@ -133,9 +133,8 @@ window.SITE = {
         { kind: "break" },
         { kind: "full", ratio: "1920/840", items: [
           { src: "assets/img/kv-sneakers.jpg", alt: "Key visual with dirty sneakers: Da li znaš odakle dolazi tvoja roba?" } ] },
-        // TODO: swap in the hi-res case board
         { kind: "full", ratio: "1440/808", items: [
-          { src: "assets/img/digital.jpg", alt: "Case board: the website and the buzz around the campaign" } ] },
+          { src: "assets/img/case-board.jpg", alt: "Case board: the website and the buzz around the campaign" } ] },
         { kind: "pair", ratio: "16/9", items: [
           { src: "assets/img/web-pills.jpg", alt: "stayclean.rs: a cartoon body drops pills" },
           { src: "assets/img/web-sneakers.jpg", alt: "stayclean.rs: sneakers with tongues" } ] },
