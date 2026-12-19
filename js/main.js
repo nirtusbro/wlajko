@@ -460,6 +460,10 @@
 
 
   /* ------------------------------------------------------------ PROJECT */
+  // A case, set like the Work page: the title centred and huge, the case
+  // video, the story with my part and its accolades beside it, then the
+  // materials as a tight mosaic of rows (p.media), the punchline small at
+  // the bottom and the next project.
   function renderProject() {
     const slug = new URLSearchParams(location.search).get("p") || S.projects[0].slug;
     const idx = Math.max(0, S.projects.findIndex((x) => x.slug === slug));
@@ -468,56 +472,42 @@
     const awards = S.accolades.filter((a) => a.project === p.slug);
     document.title = `${p.title} — ${p.client} · Vlajko`;
 
-    const hero = p.hero
-      ? `<img src="${p.hero}" alt="${esc(p.client)} — ${esc(p.title)}">`
-      : `<div class="p-hero__fill" style="background:${p.bg}"></div>`;
-    const titleColor = p.hero ? "var(--lime)" : p.fg;
-
-    const side = `
-      <aside class="p-side" data-reveal>
-        ${p.contribution.length ? `<div><p class="label">My contribution</p><ul class="p-side__contrib">${p.contribution.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
-        ${awards.length ? `<div><p class="label">Recognition</p><ul class="p-side__awards">${awards.map((a) => `<li>${esc(a.show)} ${esc(a.year)} — ${esc(a.category)}${a.result ? `<span class="tag ${a.result === "Grand Prix" ? "tag--gp" : ""}">${esc(a.result)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
-        <div><p class="label">Client</p><p style="font-size:28px;font-weight:600">${esc(p.client)}</p></div>
-      </aside>`;
-
-    const text = p.text.length
-      ? `<div class="p-text" data-reveal>${p.question ? `<p class="p-question">${esc(p.question)}</p>` : ""}${p.text.map((t) => `<p>${t}</p>`).join("")}</div>`
-      : `<div class="p-soon" data-reveal><p class="lead">The full case is on its way.</p><p style="margin-top:12px">Until then, ask me about it — it’s a better story told live. <a href="contact.html" style="color:var(--blue);border-bottom:1px solid">Get in touch →</a></p></div>`;
-
-    const punch = p.punchline ? `<p class="p-punch" data-reveal>${esc(p.punchline[0])} <mark>${esc(p.punchline[1])}</mark></p>` : "";
-    const misc = p.items ? `<div class="p-misc">${p.items.map((it) => `<div class="p-misc__item" data-reveal><p class="label">${esc(it.client)}</p><h3>${esc(it.title)}</h3></div>`).join("")}</div>` : "";
-
-    const media = p.media.map((m) => `<figure class="media__item shape-${m.shape}${m.contain ? " media__item--contain" : ""}${m.offset ? " media__item--offset" : ""}" style="grid-column:span ${m.span};aspect-ratio:${m.ratio};margin-left:0;margin-right:0;margin-bottom:0" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`).join("");
-    const video = p.video
-      ? `<div class="video" data-reveal>${p.video.embed
-          ? `<iframe src="${p.video.embed}" title="${esc(p.title)} case video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
-          : `<span class="video__play" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#0A0A0A"/></svg></span><p class="label">${esc(p.video.label)}</p>`}</div>`
+    const video = p.video && p.video.embed
+      ? `<div class="pc-video" data-reveal><iframe src="${p.video.embed}" title="${esc(p.title)} case video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
       : "";
 
-    $("#app").innerHTML = `
-      <header class="p-hero on-dark">
-        ${hero}
-        ${nav(p.hero || isDark(p.bg) ? "light" : "")}
-        <div class="p-hero__text">
-          ${p.partner ? `<p class="label p-hero__tag">${esc(p.partner)}</p>` : `<p class="label p-hero__tag">${esc(p.client)}</p>`}
-          <h1 class="display p-hero__title" style="color:${titleColor}">${esc(p.title)}</h1>
-          ${p.local && p.local !== p.title && p.slug !== "misc" ? `<p class="p-hero__local" style="color:${p.hero ? "var(--paper)" : p.fg}">${esc(p.local)}</p>` : ""}
-        </div>
-      </header>
-      <main>
-        <section class="section wrap p-body">${side}${text}${punch}${misc}</section>
-        ${media || video ? `<section class="wrap media">${media}${video}</section>` : ""}
-      </main>
-      <a class="next" href="${projectUrl(next.slug)}">
-        <span><span class="label">Next project · ${esc(next.client)}</span><span class="display next__title" style="display:block">${esc(next.title)}</span></span>
-        <span class="next__arrow" aria-hidden="true">→</span>
-      </a>`;
-  }
+    const story = p.text.length
+      ? `<div class="pc-text" data-reveal>${p.text.map((t) => `<p>${t}</p>`).join("")}</div>`
+      : `<div class="pc-text" data-reveal><p>The full case is on its way. Until then, ask me about it — it’s a better story told live. <a href="contact.html">Get in touch →</a></p></div>`;
+    const list = (label, items) => items.length ? `<div><p class="wk-small pc-label">${label}</p><ul class="pc-list">${items.join("")}</ul></div>` : "";
+    const side = `<aside class="pc-side" data-reveal>
+      ${list("My contribution", p.contribution.map((c) => `<li>${esc(c)}</li>`))}
+      ${list("Accolades", awards.map((a) => `<li><span>${esc(a.show)} ${esc(a.year)}</span> ${esc(a.category)}${a.result ? ` <em>${esc(a.result)}</em>` : ""}</li>`))}
+    </aside>`;
+    const misc = p.items ? `<div class="pc-misc">${p.items.map((it) => `<div class="pc-misc__item" data-reveal><p class="wk-small">${esc(it.client)}</p><h3>${esc(it.title)}</h3></div>`).join("")}</div>` : "";
 
-  function isDark(hex) {
-    const n = parseInt(hex.slice(1), 16);
-    const r = n >> 16, g = (n >> 8) & 255, b = n & 255;
-    return 0.299 * r + 0.587 * g + 0.114 * b < 140;
+    const rows = (p.media || []).map((r) => `<div class="wk-row pc-row pc-row--${r.kind}" style="--n:${r.items.length}">${r.items.map((m) =>
+      `<figure class="pc-media" style="aspect-ratio:${r.ratio}" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`).join("")}</div>`).join("");
+
+    const punch = p.punchline ? `<p class="pc-punch" data-reveal>${esc(p.punchline[0])} <span>${esc(p.punchline[1])}</span></p>` : "";
+
+    $("#app").innerHTML = `
+      ${nav("light")}
+      <main class="pc">
+        <header class="wk-head pc-head">
+          <h1 class="wk-head__title pc-title">${esc(p.title)}</h1>
+          <p class="wk-small wk-head__text">${esc(p.partner || p.client)}${p.local && p.local !== p.title && p.slug !== "misc" ? ` <i>•</i> ${esc(p.local)}` : ""}</p>
+        </header>
+        ${video}
+        <section class="pc-body">${story}${side}</section>
+        ${misc}
+        ${rows ? `<div class="wk-grid pc-grid">${rows}</div>` : ""}
+        ${punch}
+      </main>
+      <a class="pc-next" href="${projectUrl(next.slug)}">
+        <span class="wk-small">Next project <i>•</i> ${esc(next.client)}</span>
+        <span class="pc-next__title">${esc(next.title)} <b aria-hidden="true">→</b></span>
+      </a>`;
   }
 
   /* ---------------------------------------------------------- ACCOLADES */

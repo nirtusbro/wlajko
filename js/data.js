@@ -105,27 +105,42 @@ window.SITE = {
       slug: "stay-clean", client: "EXIT", title: "Stay Clean", local: "Stay Clean",
       size: "big", shape: "rect", bg: "#013A17", fg: "#FEC5E8",
       cover: "assets/img/exit-stage.jpg", back: "assets/img/kv-butt.jpg",
-      hero: "assets/img/exit-stage.jpg",
       partner: "EXIT Festival × Ministry of Health",
+      // Case video: an embed URL (Vimeo: https://player.vimeo.com/video/<id>)
+      video: { label: "CASE VIDEO", embed: "https://player.vimeo.com/video/749079505?title=0&byline=0&portrait=0&dnt=1" },
       text: [
         "To prevent drug use and educate potential first-time users, we launched a campaign before the start of the EXIT Festival that made this problem the number one topic in Serbia during the festival.",
         "We challenged potential drug users with the question: <strong>Da li znaš odakle dolazi tvoja roba? / Do you know where your drugs come from?</strong> Explicit pictures on Key Visuals showed the naked truth – literally. Body parts that could be used for drug smuggling.",
         "The campaign was both praised and challenged, but the impact was inevitable. This allowed us to reach a wide audience and attract them to <strong>stayclean.rs</strong>, where the Ministry of Health prepared educational texts on this topic."
       ],
+      // closes the page, small
       punchline: ["My first campaign to feature an ass on OOH.", "Not the last."],
       contribution: ["Creative Idea & Key Message", "Website Concept", "Social Media Content"],
+      // The materials, row by row, like the Work page: full = one wide,
+      // pair / trio = side by side at the same height (ratio = their shape),
+      // panel = small pieces (posts) side by side on a grey panel.
       media: [
-        { src: "assets/img/kv-butt.jpg", alt: "Key visual: Do you know where your drugs come from?", shape: "arch", span: 7, ratio: "4/3" },
-        { src: "assets/img/kv-briefs.jpg", alt: "Key visual with underwear", shape: "rect", span: 5, ratio: "4/5", offset: 1 },
-        { src: "assets/img/kv-sneakers.jpg", alt: "Key visual with sneakers: Da li znaš odakle dolazi tvoja roba?", shape: "pill", span: 12, ratio: "16/7" },
-        { src: "assets/img/toilet.jpg", alt: "Ambient placement in a toilet bowl", shape: "circle", span: 6, ratio: "1/1" },
-        { src: "assets/img/magazine.jpg", alt: "Print placement in a magazine", shape: "rect", span: 6, ratio: "1/1", offset: 1 },
-        { src: "assets/img/fb-tongue1.jpg", alt: "Social media post", shape: "rect", span: 3, ratio: "403/466", contain: true },
-        { src: "assets/img/fb-tongue2.jpg", alt: "Social media post", shape: "rect", span: 3, ratio: "403/466", contain: true, offset: 1 },
-        { src: "assets/img/digital.jpg", alt: "Website and digital executions", shape: "leaf", span: 6, ratio: "16/9" }
-      ],
-      // TODO: put a YouTube/Vimeo embed URL here, e.g. "https://player.vimeo.com/video/123456"
-      video: { label: "CASE VIDEO", embed: "" }
+        { kind: "pair", ratio: "4/3", items: [
+          { src: "assets/img/kv-briefs.jpg", alt: "Key visual with dirty briefs: Do you know where your drugs come from?" },
+          { src: "assets/img/kv-butt.jpg", alt: "Key visual: Da li znaš odakle dolazi tvoja roba?" } ] },
+        { kind: "full", ratio: "1920/840", items: [
+          { src: "assets/img/kv-sneakers.jpg", alt: "Key visual with dirty sneakers: Da li znaš odakle dolazi tvoja roba?" } ] },
+        { kind: "pair", ratio: "16/9", items: [
+          { src: "assets/img/toilet.jpg", alt: "Ambient: the question printed inside a toilet bowl" },
+          { src: "assets/img/magazine.jpg", alt: "Print: a magazine spread with a ribbon bookmark" } ] },
+        { kind: "full", ratio: "1440/808", items: [
+          { src: "assets/img/digital.jpg", alt: "The website and the buzz around the campaign" } ] },
+        { kind: "trio", ratio: "16/9", items: [
+          { src: "assets/img/web-pills.jpg", alt: "stayclean.rs: a cartoon body drops pills" },
+          { src: "assets/img/web-sneakers.jpg", alt: "stayclean.rs: sneakers with tongues" },
+          { src: "assets/img/web-comb.jpg", alt: "stayclean.rs: combing through briefs" } ] },
+        { kind: "pair", ratio: "16/9", items: [
+          { src: "assets/img/web-peach.jpg", alt: "stayclean.rs: an interactive screen" },
+          { src: "assets/img/web-info.jpg", alt: "stayclean.rs: Now seriously #stayclean, the info page" } ] },
+        { kind: "panel", ratio: "403/466", items: [
+          { src: "assets/img/fb-tongue1.jpg", alt: "Facebook post: briefs on a tongue" },
+          { src: "assets/img/fb-tongue2.jpg", alt: "Facebook post: a dark stain on a tongue" } ] }
+      ]
     },
     {
       slug: "the-crumb-of-patience", client: "Plazma", title: "The Crumb of Patience", local: "Mrvica strpljenja",
