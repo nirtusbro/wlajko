@@ -69,6 +69,21 @@ window.SITE = {
   work: {
     title: "work",
     // Short intro at the top of the Work page (the "clients" slide in the brief)
+    // The mosaic, row by row, top to bottom (slugs from projects below).
+    // full = one wide tile, big = two equal tall ones, pair = two equal
+    // (a little lower), split = wide + narrow,
+    // row = small tiles side by side. A project left out here is added
+    // at the end in pairs.
+    layout: [
+      ["big", "till-death-do-us-part", "stay-clean"],
+      ["full", "the-crumb-of-patience"],
+      ["pair", "5ica-postpaid", "swear-on-the-law"],
+      ["full", "so-good-so-maxi"],
+      ["pair", "skrati-pricu", "youth-tariffs"],
+      ["split", "delulu", "ovo-sve-znas"],
+      ["full", "misc"],
+      ["row", "prsti", "zimska", "last-seen", "to-je-televizija"]
+    ],
     clients: {
       before: "these were some of my",
       word: "clients",

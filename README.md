@@ -13,14 +13,15 @@ the 15 work cards, project cases and the accolades list.
 - **Add a project case:** fill `text`, `contribution` and `media` for that
   project (see `stay-clean` as the example). Its awards show up on its page
   automatically from the accolades list.
-- **Work page:** projects show as a mosaic, in the order of `projects` in
-  `data.js`. Rows take turns: two side by side, one full width, two small
-  stacked beside one large, two side by side, one large beside two small
-  (`ROWS` in `renderWork()` in `js/main.js`). So the order decides which
-  project gets a large tile; `misc` always closes the page, full width.
+- **Work page:** projects show as a tight mosaic. The rows are listed in
+  `work.layout` in `data.js`, top to bottom, by slug: `big` (two tall
+  tiles), `full` (one wide), `pair` (two, a little lower), `split` (wide +
+  narrow), `row` (small tiles side by side). Move a slug to change its
+  place and size; a project left out is added at the end in pairs.
 - **Tile images:** set `cover` to an image in `assets/img/`. Without one the
-  tile shows the project's line on its `bg` / `fg` colours. Under each tile:
-  client • project.
+  tile shows the project's line on its `bg` / `fg` colours. Inside each
+  tile, bottom left: client • project. On hover the tile zooms, the others
+  dim and a lime "View case" disc follows the mouse.
 - **Case video:** set `video.embed` to a YouTube/Vimeo embed URL.
 - **Home teaser cards** (bottom of the home page) still use `back` (shown on
   the hover flip), `size` and `shape` (`rect`, `arch`, `archDown`, `circle`, `pill`).

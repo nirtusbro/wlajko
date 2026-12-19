@@ -437,9 +437,8 @@
   // in the order of S.projects, so the order there decides which project gets
   // a large tile. "misc" always closes the page, full width.
   function renderWork() {
-    const ROWS = ["pair", "full", "stackL", "pair", "stackR"];
-    const TAKES = { pair: 2, full: 1, stackL: 3, stackR: 3 };
     const c = S.work.clients;
+    const bySlug = Object.fromEntries(S.projects.map((p) => [p.slug, p]));
     const tile = (p, kind) => {
       const face = p.cover ? `<img src="${p.cover}" alt="" loading="lazy">` : `<span>${esc(p.local)}</span>`;
       // a black card would vanish on the black page: it gets a dark grey
@@ -448,32 +447,47 @@
         <p class="tile__label">${esc(p.client)}<i>•</i>${esc(p.title)}</p>
       </a>`;
     };
-    const list = S.projects.filter((p) => p.slug !== "misc");
-    const misc = S.projects.find((p) => p.slug === "misc");
-    let rows = "", i = 0, r = 0;
-    while (i < list.length) {
-      let kind = ROWS[r++ % ROWS.length];
-      const left = list.length - i;
-      if (TAKES[kind] > left) kind = left >= 2 ? "pair" : "full";
-      const ps = list.slice(i, i + TAKES[kind]); i += ps.length;
-      if (kind === "stackL") rows += `<div class="wk-row wk-row--stackL"><div class="wk-stack">${tile(ps[0], "small")}${tile(ps[1], "small")}</div>${tile(ps[2], "large")}</div>`;
-      else if (kind === "stackR") rows += `<div class="wk-row wk-row--stackR">${tile(ps[0], "large")}<div class="wk-stack">${tile(ps[1], "small")}${tile(ps[2], "small")}</div></div>`;
-      else rows += `<div class="wk-row wk-row--${kind}">${ps.map((p) => tile(p, kind)).join("")}</div>`;
-    }
-    if (misc) rows += `<div class="wk-row wk-row--full">${tile(misc, "full")}</div>`;
+    // rows come from S.work.layout; anything it leaves out follows in pairs
+    const layout = (S.work.layout || []).map(([kind, ...slugs]) => [kind, slugs.filter((s) => bySlug[s])]);
+    const used = new Set(layout.flatMap(([, slugs]) => slugs));
+    const rest = S.projects.filter((p) => !used.has(p.slug)).map((p) => p.slug);
+    for (let i = 0; i < rest.length; i += 2) layout.push([rest.length - i > 1 ? "pair" : "full", rest.slice(i, i + 2)]);
+    const rows = layout.filter(([, slugs]) => slugs.length).map(([kind, slugs]) => {
+      const tiles = slugs.map((s, i) => tile(bySlug[s], kind === "split" ? (i ? "narrow" : "wide") : kind)).join("");
+      return `<div class="wk-row wk-row--${kind}" style="--n:${slugs.length}">${tiles}</div>`;
+    }).join("");
     $("#app").innerHTML = `
       ${nav("light")}
       <main class="wk">
         <header class="wk-head">
-          <div class="wk-head__word">
-            <p class="wk-small wk-head__kicker">${esc(c.before)} ${esc(c.word)}</p>
-            <h1 class="wk-head__title">${esc(S.work.title)}</h1>
-          </div>
+          <h1 class="wk-head__title">${esc(S.work.title)}</h1>
           <p class="wk-small wk-head__text">${esc(c.text)}</p>
         </header>
         <div class="wk-grid">${rows}</div>
       </main>
+      <div class="wk-cursor" aria-hidden="true"><span>View<br>case</span></div>
       <div class="strip"><div class="wrap label"><span>Like what you read?</span><a href="contact.html">Let’s talk →</a></div></div>`;
+    workCursor();
+  }
+
+  // The hover moment: a lime disc that follows the mouse (with a little
+  // lag) and pops open over a tile; the other tiles dim (CSS).
+  function workCursor() {
+    const dot = $(".wk-cursor");
+    if (!dot || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, raf = 0;
+    const step = () => {
+      x += (tx - x) * 0.2; y += (ty - y) * 0.2;
+      dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(step) : 0;
+    };
+    addEventListener("mousemove", (e) => {
+      tx = e.clientX; ty = e.clientY;
+      if (!dot.classList.contains("is-on")) { x = tx; y = ty; }
+      dot.classList.toggle("is-on", !!e.target.closest(".tile"));
+      if (!raf) raf = requestAnimationFrame(step);
+    }, { passive: true });
+    document.addEventListener("mouseleave", () => dot.classList.remove("is-on"));
   }
 
 
