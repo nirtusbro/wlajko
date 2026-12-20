@@ -505,20 +505,19 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-quad__tile > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* the halves and the film under them are one piece */
 .pc-quad--halves + .pc-video { margin-top: calc(-1 * var(--gap)); }
-/* a quad whose pictures are bordered the way the posts are: a thin edge in
-   the campaign's lime and orange, crosswise; the picture inside the
-   border keeps 16:9, so the subtitles of the stills are never cut */
-.pc-quad--framed { --b: 12px; --e: calc(1.5 * var(--b));
-  --w: min(50vw, calc((50svh - var(--e)) * 16 / 9 + var(--e)));
-  height: auto; grid-template: auto auto / repeat(2, var(--w)); justify-content: center; gap: 0; }
-/* the borders meet in the middle: a full border on the outer edges, half
-   on the inner ones, so the line is the same thickness everywhere */
-.pc-quad--framed .pc-quad__cell { box-sizing: content-box; width: calc(var(--w) - var(--e)); aspect-ratio: 16 / 9;
+/* a quad whose pictures are bordered the way the posts are: a 12px edge in
+   the campaign's lime and orange. The pictures overlap by one border, so a
+   line between two of them is one line, as thick as the outer edge, never
+   two half lines; the orange ones lie on top. The picture inside the border
+   keeps 16:9, so the subtitles of the stills are never cut */
+.pc-quad--framed { --b: 12px;
+  --w: min(calc((100vw + var(--b)) / 2), calc(((100svh + var(--b)) / 2 - 2 * var(--b)) * 16 / 9 + 2 * var(--b)));
+  height: auto; grid-template: auto auto / var(--w) calc(var(--w) - var(--b)); justify-content: center; gap: 0; }
+.pc-quad--framed .pc-quad__cell { box-sizing: content-box; width: calc(var(--w) - 2 * var(--b)); aspect-ratio: 16 / 9;
   border: var(--b) solid #E5FF6A; border-radius: 0; }
-.pc-quad--framed .pc-quad__cell:nth-child(1) { border-right-width: calc(var(--b) / 2); border-bottom-width: calc(var(--b) / 2); }
-.pc-quad--framed .pc-quad__cell:nth-child(2) { border-left-width: calc(var(--b) / 2); border-bottom-width: calc(var(--b) / 2); border-color: #F27025; }
-.pc-quad--framed .pc-quad__cell:nth-child(3) { border-right-width: calc(var(--b) / 2); border-top-width: calc(var(--b) / 2); border-color: #F27025; }
-.pc-quad--framed .pc-quad__cell:nth-child(4) { border-left-width: calc(var(--b) / 2); border-top-width: calc(var(--b) / 2); }
+.pc-quad--framed .pc-quad__cell:nth-child(2n) { margin-left: calc(-1 * var(--b)); }
+.pc-quad--framed .pc-quad__cell:nth-child(n+3) { margin-top: calc(-1 * var(--b)); }
+.pc-quad--framed .pc-quad__cell:nth-child(2), .pc-quad--framed .pc-quad__cell:nth-child(3) { border-color: #F27025; z-index: 1; }
 /* joined to the band under it */
 .pc-quad--join + .pc-band { margin-top: calc(-1 * var(--gap)); }
 /* a quarter left empty for now */
