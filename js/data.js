@@ -182,9 +182,10 @@ window.SITE = {
       video: { label: "VIDEO", embed: "https://www.youtube.com/embed/52K5DzW8d0U?rel=0" },
       hero: "assets/img/sp-hero.jpg",
       text: [
-        "We often choose not to bother our family and friends with problems at work. But, there are people around whom we feel free to talk about anything, even jobs – our hairdressers.",
-        "Based on this insight, we created a campaign Skrati priču / Cut the Talk featuring 4 inspiring characters & stories based on true events for the leading employment website in Serbia.",
-        "In each one of them, every person could recognize themselves. Because the frustrations of our heroes were also their own!"
+        "<strong>“How’s work?”</strong> For many of us, that’s a sore spot – one of those questions that can set off an avalanche of frustration and the stress we try to keep bottled up. And for every reason to be unhappy at work, there’s a reason to doubt we’ll ever find something better.",
+        "Together with our long-time partner poslovi.infostud, we set out to inspire people to find the job that’s right for them. The goal: more visits to poslovi.infostud.com, and a position as the first and the right place for job ads – for job seekers and employers alike. Our strategy was simple: the time we waste complaining about our jobs is more than enough to find a new one. So we showed up exactly where those conversations naturally happen.",
+        "Looking for a creative way in, we found the people we confide in about everything, work included: our hairdressers. The campaign was built on four stories inspired by real frustrations people in Serbia shared in the hairdresser’s chair. Lines we’ve all heard, or said, a hundred times, wrapped in a bold, striking art direction – in the films and on social media alike. The four characters and their workplace woes became heroes everyone could recognize themselves in. They also visited other places where people vent about work: taxis, restaurants and cafés, through different forms of branding.",
+        "The message: go ahead, complain to your hairdresser about your boss, your colleagues or your workload – or use that time to find a new, better job on poslovi.infostud.com."
       ],
       contribution: ["Creative Idea & Key Message", "Scripts Co-Creation w/ Vladimir Simić", "Social Media Content"],
       // heroes = a slider on a flat band one screen high, one hero a slide,
