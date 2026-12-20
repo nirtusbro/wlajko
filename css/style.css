@@ -461,8 +461,11 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* heroes: four heads on a flat band one screen high, a name under each */
 .pc-band:has(> .pc-row--heroes) { height: 100svh; display: flex; align-items: center; justify-content: center; }
 .pc-row--heroes { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, calc((100svh - 220px) * 4 + 3 * var(--gap))); margin: 0 auto; }
-.pc-row--heroes .pc-media { aspect-ratio: 1; background: none; border-radius: 0; overflow: visible; }
-.pc-row--heroes .pc-media:hover img { transform: none; }
+.pc-row--heroes .pc-media { aspect-ratio: 623 / 614; background: none; border-radius: 0; overflow: visible; }
+/* the heads a size bigger than their slots, almost touching */
+.pc-row--heroes .pc-media img, .pc-row--heroes .pc-media:hover img { transform: scale(1.22); transform-origin: 50% 100%; }
+.pc-row--heroes { column-gap: 0; padding-top: 5vw; }
+.pc-row--heroes .pc-hero-card__name--img { margin-top: clamp(14px, 1.6vw, 28px); }
 .pc-hero-card { container-type: inline-size; text-align: center; }
 .pc-hero-card__name { margin-top: 14px; font-family: var(--f-cond); text-transform: uppercase; font-size: clamp(20px, 1.8vw, 28px); line-height: 1; color: var(--ink); }
 /* the name as set on the visuals: same cap height for all four */

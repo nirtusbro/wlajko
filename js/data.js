@@ -191,25 +191,25 @@ window.SITE = {
       // (nameImg = the name as set on the visuals; an item with no src
       // is an empty slot until its picture arrives); sign = the device, a
       // cut-out (transparent PNG) centred on one screen; tall = 9:16 visuals
-      // in one row; bleed = one picture the width of the screen;
+      // in one row; frame = how wide the even band's frame is;
       // squares = 2 + 2. Each fits one screen.
       media: [
-        { kind: "heroes", band: "#F27025", items: [
+        { kind: "heroes", band: "#F27025", wide: true, items: [
           { src: "assets/img/sp-head-baksuz.png", name: "Baksuz", nameImg: "assets/img/sp-name-baksuz.png", alt: "Baksuz: blue curls, crossed-out eyes" },
           { src: "assets/img/sp-head-putnik.png", name: "Putnik", nameImg: "assets/img/sp-name-putnik.png", alt: "Putnik: a safari hat and a moustache" },
           { src: "assets/img/sp-head-koleginica.png", name: "Koleginica", nameImg: "assets/img/sp-name-koleginica.png", alt: "Koleginica: red hair, spiral eyes" },
           { src: "assets/img/sp-head-lepa.png", name: "Lepa", nameImg: "assets/img/sp-name-lepa.png", alt: "Lepa: big black curls and earrings" } ] },
         { kind: "video" },
-        { kind: "sign", band: "#DCEAF5", items: [
+        { kind: "sign", band: "#E6FF6B", items: [
           { src: "assets/img/sp-sticker.png", alt: "Ne žali se frizeru na šefa. Potraži novi posao na poslovi.infostud.com" } ] },
         { kind: "tall", band: "#F6EADF", items: [
           { src: "assets/img/sp-veze.jpg", alt: "Ako su ti veze poznanika prekardašile. Potraži novi posao na poslovi.infostud.com" },
           { src: "assets/img/sp-konj.jpg", alt: "Ako ne želiš da radiš kao konj" },
           { src: "assets/img/sp-petlovi.jpg", alt: "Ako ne želiš da ustaješ sa petlovima" },
           { src: "assets/img/sp-mirises.jpg", alt: "Ako ne „mirišeš“ kolege u kancelariji" } ] },
-        { kind: "bleed", ratio: "1673/940", items: [
+        { kind: "full", ratio: "1673/940", band: "#82C6F8", even: true, frame: "clamp(40px, 5vw, 96px)", items: [
           { src: "assets/img/sp-frizer.jpg", alt: "The hairdresser in his salon, leaning on the chair" } ] },
-        { kind: "squares", band: "#DCEAF5", items: [
+        { kind: "squares", band: "#F27025", items: [
           { src: "assets/img/sp-robija.jpg", alt: "Ako ti je na poslu kao na robiji" },
           { src: "assets/img/sp-obecanja.jpg", alt: "Ako ti je više muka od praznih obećanja" },
           { src: "assets/img/sp-otkaz.jpg", alt: "Ako se namunjavaš da daš otkaz već neko vreme" },
