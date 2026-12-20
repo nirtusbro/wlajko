@@ -557,7 +557,7 @@
       if (r.kind === "break") return `<div class="pc-break" aria-hidden="true"></div>`;
       if (r.kind === "screen") return `<figure class="pc-screen" data-reveal><img src="${r.items[0].src}" alt="${esc(r.items[0].alt)}" loading="lazy"></figure>`;
       return `<div class="wk-row pc-row pc-row--${r.kind}" style="--n:${r.items.length}">${r.items.map((m) =>
-        `<figure class="pc-media" style="aspect-ratio:${r.ratio}" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`).join("")}</div>`;
+        `<figure class="pc-media"${r.ratio ? ` style="aspect-ratio:${r.ratio}"` : ""} data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`).join("")}</div>`;
     }).join("");
     // a video the media rows don't place goes first
     const media = (videoUsed || !video ? "" : video) + rows;

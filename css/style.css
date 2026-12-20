@@ -424,13 +424,25 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* 2/3 + 1/3: the wide one sets the height, the narrow one fills it */
 .pc-row--split { grid-template-columns: 2fr 1fr; }
 .pc-row--split .pc-media:last-child { aspect-ratio: auto !important; }
+/* key visuals: two side by side (4:3) and a wide one under them (1920:840),
+   the whole block one screen tall at most */
+.pc-row--kvs { grid-template-columns: 1fr 1fr; width: min(100%, calc((100svh - 48px - .625 * var(--gap)) / .8125)); margin: 0 auto; }
+.pc-row--kvs .pc-media { aspect-ratio: 4 / 3; }
+.pc-row--kvs .pc-media:nth-child(3) { grid-column: 1 / -1; aspect-ratio: 1920 / 840; }
+/* OOH: the width of the screen; citylight over the peephole on the left
+   (16:9 each), the magazine filling the right */
+.pc-row--ooh { grid-template-columns: 1fr 1fr; width: 100vw; margin-left: calc(50% - 50vw); }
+.pc-row--ooh .pc-media { aspect-ratio: 16 / 9; }
+.pc-row--ooh .pc-media:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; aspect-ratio: auto; position: relative; }
+.pc-row--ooh .pc-media:nth-child(3) img { position: absolute; inset: 0; }
 /* one picture on a dark band the width and height of the screen */
 .pc-screen { width: 100vw; height: 100svh; margin: 0 0 0 calc(50% - 50vw); background: #0a0a0a; }
 .pc-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
+/* the closing line, set like the text under "About project" */
 .pc-punch {
   padding: 0 var(--pad) clamp(100px, 10vw, 150px); text-align: center;
-  font-family: var(--f-cond); text-transform: uppercase; font-size: clamp(26px, 2.6vw, 42px); line-height: 1.1; letter-spacing: .01em;
+  font-size: clamp(22px, 1.8vw, 27px); line-height: 1.3;
 }
 .pc-punch span { color: var(--pink); }
 

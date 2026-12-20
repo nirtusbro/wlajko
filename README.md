@@ -16,8 +16,10 @@ the 15 work cards, project cases and the accolades list.
   `hero` image with the title on it (no `hero` = the project's colours),
   the story under "About project" (`text`), then `media` as rows
   like the Work page (`full`, `pair`, `trio` at one `ratio`; `panel` for
-  small posts on a grey panel; `split` for 2/3 + 1/3 side by side; `screen` for one picture on a dark band the size of the screen; `video` places the case video; `break` adds
-  a little space), and `punchline` small at the bottom.
+  small posts on a grey panel; `split` for 2/3 + 1/3 side by side; `kvs` for two key visuals and a wide one under them on one screen; `ooh`
+  for two pictures stacked left and a tall one right, the width of the screen;
+  `screen` for one picture on a dark band the size of the screen; `video` places the case video; `break` adds
+  a little space), and `punchline` at the bottom, set like the text.
 - **Work page:** projects show as a tight mosaic. The rows are listed in
   `work.layout` in `data.js`, top to bottom, by slug: `big` (two tall
   tiles), `full` (one wide), `pair` (two, a little lower), `split` (wide +

@@ -125,16 +125,18 @@ window.SITE = {
       // The materials, row by row, like the Work page: full = one wide,
       // pair / trio = side by side at the same height (ratio = their shape),
       // panel = small pieces (posts) side by side on a grey panel,
+      // kvs = two key visuals side by side and a wide one under them, all
+      // on one screen; ooh = the width of the screen: two pictures on the
+      // left one under the other, a tall one on the right,
       // screen = one picture on a dark band the width and height of the screen,
       // video = the case video, break = a little extra space.
       media: [
-        { kind: "pair", ratio: "4/3", items: [
+        { kind: "kvs", items: [
           { src: "assets/img/kv-briefs.jpg", alt: "Key visual with dirty briefs: Do you know where your drugs come from?" },
-          { src: "assets/img/kv-butt.jpg", alt: "Key visual: Da li znaš odakle dolazi tvoja roba?" } ] },
+          { src: "assets/img/kv-butt.jpg", alt: "Key visual: Da li znaš odakle dolazi tvoja roba?" },
+          { src: "assets/img/kv-sneakers.jpg", alt: "Key visual with dirty sneakers: Da li znaš odakle dolazi tvoja roba?" } ] },
         { kind: "video" },
         { kind: "break" },
-        { kind: "full", ratio: "1920/840", items: [
-          { src: "assets/img/kv-sneakers.jpg", alt: "Key visual with dirty sneakers: Da li znaš odakle dolazi tvoja roba?" } ] },
         { kind: "pair", ratio: "16/9", items: [
           { src: "assets/img/web-pills.jpg", alt: "stayclean.rs: a cartoon body drops pills" },
           { src: "assets/img/web-sneakers.jpg", alt: "stayclean.rs: sneakers with tongues" } ] },
@@ -143,12 +145,11 @@ window.SITE = {
           { src: "assets/img/web-peach.jpg", alt: "stayclean.rs: an interactive screen" },
           { src: "assets/img/web-info.jpg", alt: "stayclean.rs: Now seriously #stayclean, the info page" } ] },
         { kind: "break" },
-        { kind: "pair", ratio: "4/3", items: [
+        { kind: "ooh", items: [
           { src: "assets/img/ooh-citylight.jpg", alt: "Ambient OOH: a citylight asks Do you know where your drugs come from? Look here, a peephole." },
-          { src: "assets/img/ooh-peephole-eye.jpg", alt: "Through the peephole: a hairy behind. #stayclean" } ] },
-        { kind: "pair", ratio: "16/9", items: [
-          { src: "assets/img/toilet.jpg", alt: "Ambient: the question printed inside a toilet bowl" },
-          { src: "assets/img/magazine.jpg", alt: "Print: a magazine spread with a ribbon bookmark" } ] },
+          { src: "assets/img/ooh-peephole-eye.jpg", alt: "Through the peephole: a hairy behind. #stayclean" },
+          { src: "assets/img/magazine-mockup.jpg", alt: "Print: a magazine with dirty briefs and a ribbon bookmark: Do you know where your drugs come from? #stayclean" } ] },
+        // TODO: toilet.jpg ("the question printed inside a toilet bowl") is out of the layout for now
         { kind: "screen", items: [
           { src: "assets/img/tongues.jpg", alt: "Social posts: briefs, a sneaker, poop and a dark stain on tongues" } ] },
         { kind: "full", ratio: "1440/808", items: [
