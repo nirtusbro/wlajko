@@ -125,9 +125,9 @@ window.SITE = {
       // The materials, row by row, like the Work page: full = one wide,
       // pair / trio = side by side at the same height (ratio = their shape),
       // panel = small pieces (posts) side by side on a grey panel,
-      // phones = phone screens side by side on a dark panel; a phone with
-      // `text` gets a white screen (label, big line, the picture below),
-      // without it the picture fills the screen,
+      // phones = social posts as cards side by side on a dark panel; a card
+      // with `text` is white (label, big line, the picture below), without
+      // it the picture alone; pictures always show whole,
       // video = the case video, break = a little extra space.
       media: [
         { kind: "pair", ratio: "4/3", items: [
