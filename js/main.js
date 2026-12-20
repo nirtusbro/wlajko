@@ -5,6 +5,12 @@
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
+  // 1% of the page's width without the scrollbar: 100vw counts the scrollbar
+  // on systems that show one, and full-width blocks would lose their edges
+  const setVw = () => document.documentElement.style.setProperty("--vw", document.documentElement.clientWidth / 100 + "px");
+  setVw();
+  // the scrollbar appears once the page is long, which fires no resize
+  new ResizeObserver(setVw).observe(document.documentElement);
 
   const S = window.SITE;
   const $ = (sel, root = document) => root.querySelector(sel);
