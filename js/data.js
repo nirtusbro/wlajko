@@ -207,8 +207,9 @@ window.SITE = {
         { kind: "video" },
         // one screen in four: the device on the campaign's orange and a still
         // from the film; two visuals (without the call to action) on black
-        // and a pattern of heads; framed on the frizer's blue and joined to it
-        { kind: "quad", band: "#82C6F8", join: true, items: [
+        // and a pattern of heads; each picture bordered like the posts are, the
+        // block joined to the frizer
+        { kind: "quad", framed: true, join: true, items: [
           { src: "assets/img/sp-sticker.png", bg: "#F27025", alt: "Ne žali se frizeru na šefa. Potraži novi posao na poslovi.infostud.com" },
           { src: "assets/img/sp-still-lepa.jpg", alt: "A still from the film: Lepa at the hairdresser's, Sutra dajem otkaz, ne mogu više!" },
           { bg: "#0A0A0A", phones: true, pair: [
@@ -221,10 +222,10 @@ window.SITE = {
         { kind: "screen", cover: true, items: [
           { src: "assets/img/sp-stickers.jpg", alt: "Two stickers: Ako ti je na poslu kao na robiji, Ako ti je više muka od praznih obećanja" } ] },
         // one screen in four again: two scenes from the film, the other two
-        // visuals on black, and a poster in the street; framed like the first
-        { kind: "quad", band: "#82C6F8", items: [
+        // visuals on black, and a poster in the street; bordered like the first
+        { kind: "quad", framed: true, items: [
           { src: "assets/img/sp-still-konj.jpg", alt: "A still from the film, the horse: Žena konj, radim ko konj, vučem ko konj!" },
-          { src: "assets/img/sp-street-poster.jpg", alt: "A campaign poster pasted on a window covered in graffiti" },
+          { src: "assets/img/sp-street-petao.jpg", alt: "The rooster poster pasted on a window covered in graffiti" },
           { bg: "#0A0A0A", pair: [
             { src: "assets/img/sp-otkaz.jpg", alt: "Ako se namunjavaš da daš otkaz već neko vreme" },
             { src: "assets/img/sp-penzija.jpg", alt: "Ako ne želiš da dočekaš penziju na istom mestu" } ] },
