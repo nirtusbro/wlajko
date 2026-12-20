@@ -556,20 +556,18 @@
     const rows = (p.media || []).map((r) => {
       if (r.kind === "video") { videoUsed = true; return video; }
       if (r.kind === "break") return `<div class="pc-break" aria-hidden="true"></div>`;
-      // heroes: a character select. The chosen head big on the left, the
-      // four in one row on the right with the chosen name under them. The
-      // heads sit on one wheel that turns like an old phone's dial (its hub
-      // off the screen on the left): the chosen one swings in over the top
-      // edge, the last one swings out at the bottom. `start` = the one chosen first
+      // heroes: a slider, one hero a slide (the head big in the middle, the
+      // name under it), quiet arrows left and right
       if (r.kind === "heroes") {
-        const on = r.start || 0;
+        const pad = (n) => String(n).padStart(2, "0");
         return `<div class="pc-band pc-heroes" style="background:${r.band}" data-reveal>
-          <div class="pc-heroes__stage"><div class="pc-heroes__wheel">${r.items.map((m, i) => `<img class="pc-heroes__head${i === on ? " is-on" : ""}" src="${m.src}" alt="${esc(m.alt)}"${i === on ? "" : ' aria-hidden="true"'}>`).join("")}</div></div>
-          <div class="pc-heroes__pick">
-            <p class="label pc-heroes__hint">Choose your hero</p>
-            <div class="pc-heroes__icons">${r.items.map((m, i) => `<button class="pc-heroes__icon${i === on ? " is-on" : ""}" type="button" aria-pressed="${i === on}" aria-label="${esc(m.name)}"><img src="${m.src}" alt=""></button>`).join("")}</div>
-            <div class="pc-heroes__names">${r.items.map((m, i) => `<img class="pc-heroes__name${i === on ? " is-on" : ""}" src="${m.nameImg}" alt="${esc(m.name)}"${i === on ? "" : ' aria-hidden="true"'}>`).join("")}</div>
-          </div>
+          <div class="pc-heroes__track">${r.items.map((m, i) => `<div class="pc-heroes__slide"${i ? ' aria-hidden="true"' : ""}>
+            <img class="pc-heroes__name" src="${m.nameImg}" alt="${esc(m.name)}">
+            <img class="pc-heroes__head" src="${m.src}" alt="${esc(m.alt)}" loading="lazy">
+          </div>`).join("")}</div>
+          <button class="label pc-heroes__nav pc-heroes__nav--prev" type="button" aria-label="Previous hero">← Prev</button>
+          <button class="label pc-heroes__nav pc-heroes__nav--next" type="button" aria-label="Next hero">Next →</button>
+          <p class="label pc-heroes__count"><span>01</span> / ${pad(r.items.length)}</p>
         </div>`;
       }
       if (r.kind === "screen") return `<figure class="pc-screen" data-reveal><img src="${r.items[0].src}" alt="${esc(r.items[0].alt)}" loading="lazy"></figure>`;
@@ -611,43 +609,23 @@
         <span class="wk-small">Next project <i>•</i> ${esc(next.client)}</span>
         <span class="pc-next__title">${esc(next.title)} <b aria-hidden="true">→</b></span>
       </a>`;
-    document.querySelectorAll(".pc-heroes").forEach(heroSelect);
+    document.querySelectorAll(".pc-heroes").forEach(heroSlider);
   }
 
-  // the character select: the heads sit on one wheel, like a phone's dial.
-  // The chosen head is put on the spoke just above the front, then the wheel
-  // turns a quarter: it swings in over the top edge while the last one swings
-  // out at the bottom.
-  function heroSelect(el) {
-    const wheel = el.querySelector(".pc-heroes__wheel");
-    const heads = [...el.querySelectorAll(".pc-heroes__head")];
-    const icons = [...el.querySelectorAll(".pc-heroes__icon")];
-    const names = [...el.querySelectorAll(".pc-heroes__name")];
-    let cur = Math.max(0, icons.findIndex((b) => b.classList.contains("is-on")));
-    let turn = 0; // the wheel's angle, in degrees
-    const spoke = (h, deg) => h.style.setProperty("--f", `${deg}deg`);
-    spoke(heads[cur], 0);
-    icons.forEach((btn, i) => btn.addEventListener("click", () => {
-      if (i === cur) return;
-      heads.forEach((h, k) => { if (k !== cur) h.classList.remove("is-on", "is-in"); });
-      spoke(heads[i], -90 - turn); // the spoke above the front
-      heads[i].classList.add("is-in"); heads[i].removeAttribute("aria-hidden");
-      void wheel.offsetWidth;
-      turn += 90;
-      wheel.style.setProperty("--turn", `${turn}deg`);
-      const old = heads[cur];
-      old.classList.remove("is-on"); old.classList.add("is-in"); old.setAttribute("aria-hidden", "true");
-      heads[i].classList.add("is-on");
-      clearTimeout(el._t);
-      el._t = setTimeout(() => heads.forEach((h) => { if (!h.classList.contains("is-on")) h.classList.remove("is-in"); }), 1400);
-      icons.forEach((b, k) => { b.classList.toggle("is-on", k === i); b.setAttribute("aria-pressed", String(k === i)); });
-      names.forEach((n, k) => { n.classList.toggle("is-on", k === i); n.toggleAttribute("aria-hidden", k !== i); });
-      cur = i;
-    }));
+  // one hero a slide; the arrows go round (after the last comes the first)
+  function heroSlider(el) {
+    const track = el.querySelector(".pc-heroes__track"), slides = [...track.children];
+    const count = el.querySelector(".pc-heroes__count span");
+    let i = 0;
+    const go = (d) => {
+      i = (i + d + slides.length) % slides.length;
+      track.style.transform = `translateX(${-100 * i}%)`;
+      slides.forEach((s, k) => s.setAttribute("aria-hidden", k === i ? "false" : "true"));
+      count.textContent = String(i + 1).padStart(2, "0");
+    };
+    el.querySelector(".pc-heroes__nav--prev").addEventListener("click", () => go(-1));
+    el.querySelector(".pc-heroes__nav--next").addEventListener("click", () => go(1));
   }
-
-
-
 
   function isDark(hex) {
     const n = parseInt(hex.slice(1), 16);

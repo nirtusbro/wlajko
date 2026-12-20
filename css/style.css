@@ -458,32 +458,19 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 
 /* an empty slot, until its picture arrives */
 .pc-media--empty { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, rgba(10,10,10,.06) 0 12px, transparent 12px 24px); border: 1px dashed rgba(10,10,10,.3); color: rgba(10,10,10,.55); }
-/* heroes: a character select on a flat band one screen high. The chosen
-   head as a close-up in a window on the left (near twice the screen high: the face fills it, the rest
-   runs off the edges), each a little tilted in perspective; the four in one
-   row on the right, the chosen name under them. The heads sit on one wheel
-   that turns like an old phone's dial, its hub off the screen on the left. */
-.pc-heroes { --h: 175svh; --w: calc(var(--h) * 1495 / 1481); --r: calc(var(--h) * .72); --x: 50%; position: relative; height: 100svh; padding: 0 var(--pad); overflow: hidden; display: grid; grid-template-columns: 3fr 2fr; align-items: center; column-gap: 3vw; }
-/* the close-up stays in its window on the left; the right is the picker's */
-.pc-heroes__stage { position: absolute; top: 0; bottom: 0; left: 0; width: 64%; overflow: hidden; perspective: 1500px; perspective-origin: var(--x) 50%; }
-/* the hub: the wheel's radius left of where the face sits; the face sits
-   a sixth of the picture below its middle */
-.pc-heroes__wheel { --turn: 0deg; position: absolute; left: calc(var(--x) - var(--r)); top: calc(50% - var(--h) * .16); width: 0; height: 0; transform: rotate(var(--turn)); transform-style: preserve-3d; transition: transform 1.15s cubic-bezier(.62, 0, .22, 1.1); }
-.pc-heroes__head { --f: 0deg; position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); max-width: none; visibility: hidden; transform: rotate(var(--f)) translateX(var(--r)) rotateY(-11deg) rotateX(5deg) rotate(-3deg); }
-.pc-heroes__head.is-on, .pc-heroes__head.is-in { visibility: visible; }
-.pc-heroes__pick { position: relative; z-index: 2; grid-column: 2; justify-self: end !important; }
-.pc-heroes { grid-template-columns: 64fr 36fr; padding-left: 0; }
-.pc-heroes__pick { justify-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(16px, 2.4vh, 28px); }
-.pc-heroes__hint { color: var(--paper); opacity: .7; }
-.pc-heroes__icons { display: grid; grid-template-columns: repeat(4, clamp(72px, 6.4vw, 116px)); gap: clamp(8px, .8vw, 14px); }
-.pc-heroes__icon { aspect-ratio: 1; padding: 8%; border: 2px solid transparent; border-radius: 4px; background: rgba(10,10,10,.14); cursor: pointer; transition: background .3s, border-color .3s; }
-.pc-heroes__icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.pc-heroes__icon:hover { background: rgba(10,10,10,.24); }
-.pc-heroes__icon.is-on { border-color: var(--paper); background: rgba(10,10,10,.28); }
-.pc-heroes__icon:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-.pc-heroes__names { position: relative; height: clamp(44px, 6.5svh, 72px); width: 100%; }
-.pc-heroes__name { position: absolute; left: 0; top: 0; height: 100%; width: auto; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s var(--ease); }
-.pc-heroes__name.is-on { opacity: 1; transform: none; transition-delay: .25s; }
+/* heroes: a slider on a flat band one screen high, one hero a slide;
+   the head in the middle, the name under it, quiet arrows like "Scroll ↓" */
+.pc-heroes { position: relative; height: 100svh; padding: 0; overflow: hidden; }
+.pc-heroes__track { display: flex; height: 100%; transition: transform .9s var(--ease); }
+.pc-heroes__slide { flex: 0 0 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5svh; }
+/* the head big in the middle, the name smaller under it */
+.pc-heroes__head { order: -1; display: block; height: 72svh; width: auto; }
+.pc-heroes__name { display: block; height: 6.5svh; width: auto; }
+.pc-heroes__nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; padding: 16px 0; border: 0; background: none; color: var(--paper); opacity: .7; cursor: pointer; transition: opacity .3s; }
+.pc-heroes__nav:hover, .pc-heroes__nav:focus-visible { opacity: 1; }
+.pc-heroes__nav--prev { left: var(--pad); }
+.pc-heroes__nav--next { right: var(--pad); }
+.pc-heroes__count { position: absolute; left: 0; right: 0; bottom: 24px; text-align: center; color: var(--paper); opacity: .7; }
 /* 9:16 visuals as phone screens on a dark band one screen high */
 .pc-band:has(> .pc-row--phones) { height: 100svh; display: flex; align-items: center; justify-content: center; }
 .pc-row--phones { --ph: min(calc(72svh * 9 / 16), calc((100vw - 2 * var(--pad) - 3 * clamp(24px, 3vw, 56px)) / 4)); grid-template-columns: repeat(4, var(--ph)); column-gap: clamp(24px, 3vw, 56px); justify-content: center; }
