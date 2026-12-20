@@ -564,7 +564,7 @@
         const pic = `<figure class="pc-media${m.src ? "" : " pc-media--empty"}"${r.ratio ? ` style="aspect-ratio:${r.ratio}"` : ""}${card ? "" : " data-reveal"}>${m.src
           ? `<img src="${m.src}" alt="${esc(m.alt)}" loading="lazy">`
           : `<span class="wk-small">${esc(m.name || m.alt)}</span>`}</figure>`;
-        return card ? `<div class="pc-hero-card" data-reveal>${pic}<p class="pc-hero-card__name">${esc(m.name)}</p></div>` : pic;
+        return card ? `<div class="pc-hero-card" data-reveal>${pic}${m.nameImg ? `<img class="pc-hero-card__name pc-hero-card__name--img" src="${m.nameImg}" alt="${esc(m.name)}" loading="lazy">` : `<p class="pc-hero-card__name">${esc(m.name)}</p>`}</div>` : pic;
       };
       const row = `<div class="wk-row pc-row pc-row--${r.kind}" style="--n:${r.items.length}">${r.items.map(fig).join("")}</div>`;
       // a colour band behind the row sets the segment apart

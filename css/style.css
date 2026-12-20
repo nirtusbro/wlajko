@@ -407,7 +407,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-side { grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 44px; }
 .pc-label { color: var(--pink); margin-bottom: 14px; }
 .pc-list { margin: 0; padding: 0; list-style: none; font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .02em; }
-.pc-list li { font-size: clamp(16px, 1.3vw, 20px); line-height: 1.25; padding: 9px 0; border-top: 1px solid rgba(244,242,238,.18); }
+.pc-list li { white-space: nowrap; font-size: clamp(14px, 1.15vw, 20px); line-height: 1.25; padding: 9px 0; border-top: 1px solid rgba(244,242,238,.18); }
 .pc-list li span { color: var(--pink); padding-right: .35em; }
 .pc-list li em { font-style: normal; display: inline-block; vertical-align: 1px; margin-left: 6px; padding: 2px 7px 1px; border-radius: 3px; background: var(--pink); color: var(--ink); font-size: .72em; }
 
@@ -458,11 +458,15 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 
 /* an empty slot, until its picture arrives */
 .pc-media--empty { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, rgba(10,10,10,.06) 0 12px, transparent 12px 24px); border: 1px dashed rgba(10,10,10,.3); color: rgba(10,10,10,.55); }
-/* heroes: four pictures (1:1) with a name under each, the band on one screen */
-.pc-band:has(> .pc-row--heroes) { padding-block: clamp(40px, 5vw, 80px); }
-.pc-row--heroes { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, calc((100svh - 2 * clamp(40px, 5vw, 80px) - 56px) * 4 + 3 * var(--gap))); margin: 0 auto; }
-.pc-row--heroes .pc-media { aspect-ratio: 1; }
+/* heroes: four heads on a flat band one screen high, a name under each */
+.pc-band:has(> .pc-row--heroes) { height: 100svh; display: flex; align-items: center; justify-content: center; }
+.pc-row--heroes { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, calc((100svh - 220px) * 4 + 3 * var(--gap))); margin: 0 auto; }
+.pc-row--heroes .pc-media { aspect-ratio: 1; background: none; border-radius: 0; overflow: visible; }
+.pc-row--heroes .pc-media:hover img { transform: none; }
+.pc-hero-card { container-type: inline-size; text-align: center; }
 .pc-hero-card__name { margin-top: 14px; font-family: var(--f-cond); text-transform: uppercase; font-size: clamp(20px, 1.8vw, 28px); line-height: 1; color: var(--ink); }
+/* the name as set on the visuals: same cap height for all four */
+.pc-hero-card__name--img { display: block; height: 17cqi; width: auto; margin: 4px auto 0; }
 /* 9:16 visuals in one row, the band fits one screen */
 .pc-band:has(> .pc-row--tall) { --tall-pad: clamp(24px, 3vw, 48px); padding-block: var(--tall-pad); }
 .pc-row--tall { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, calc((100svh - 2 * clamp(24px, 3vw, 48px)) * 9 / 16 * 4 + 3 * var(--gap))); margin: 0 auto; }

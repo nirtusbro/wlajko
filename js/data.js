@@ -186,18 +186,19 @@ window.SITE = {
         "Based on this insight, we created a campaign Skrati priču / Cut the Talk featuring 4 inspiring characters & stories based on true events for the leading employment website in Serbia.",
         "In each one of them, every person could recognize themselves. Because the frustrations of our heroes were also their own!"
       ],
-      contribution: ["Creative Idea & Key Message", "Digital Video Scripts Co-Creation w/ Vladimir Simić", "Social Media Content"],
-      // heroes = four pictures with a name under each (an item with no src
+      contribution: ["Creative Idea & Key Message", "Scripts Co-Creation w/ Vladimir Simić", "Social Media Content"],
+      // heroes = four heads on a flat band one screen high, a name under each
+      // (nameImg = the name as set on the visuals; an item with no src
       // is an empty slot until its picture arrives); sign = the device, a
       // cut-out (transparent PNG) centred on one screen; tall = 9:16 visuals
       // in one row; bleed = one picture the width of the screen;
       // squares = 2 + 2. Each fits one screen.
       media: [
-        { kind: "heroes", band: "#F6EADF", items: [
-          { src: "assets/img/sp-hero-baksuz.jpg", name: "Baksuz", alt: "Baksuz: blue curls, crossed-out eyes" },
-          { src: "assets/img/sp-hero-putnik.jpg", name: "Putnik", alt: "Putnik: a safari hat and a moustache" },
-          { src: "assets/img/sp-hero-koleginica.jpg", name: "Koleginica", alt: "Koleginica: red hair, spiral eyes" },
-          { src: "assets/img/sp-hero-lepa.jpg", name: "Lepa", alt: "Lepa: big black curls and earrings" } ] },
+        { kind: "heroes", band: "#F27025", items: [
+          { src: "assets/img/sp-head-baksuz.png", name: "Baksuz", nameImg: "assets/img/sp-name-baksuz.png", alt: "Baksuz: blue curls, crossed-out eyes" },
+          { src: "assets/img/sp-head-putnik.png", name: "Putnik", nameImg: "assets/img/sp-name-putnik.png", alt: "Putnik: a safari hat and a moustache" },
+          { src: "assets/img/sp-head-koleginica.png", name: "Koleginica", nameImg: "assets/img/sp-name-koleginica.png", alt: "Koleginica: red hair, spiral eyes" },
+          { src: "assets/img/sp-head-lepa.png", name: "Lepa", nameImg: "assets/img/sp-name-lepa.png", alt: "Lepa: big black curls and earrings" } ] },
         { kind: "video" },
         { kind: "sign", band: "#DCEAF5", items: [
           { src: "assets/img/sp-sticker.png", alt: "Ne žali se frizeru na šefa. Potraži novi posao na poslovi.infostud.com" } ] },
