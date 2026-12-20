@@ -570,6 +570,13 @@
           <p class="label pc-heroes__count"><span>01</span> / ${pad(r.items.length)}</p>
         </div>`;
       }
+      // one screen in four: a cut-out on its colour, pictures filling their
+      // quarter, a pair of visuals side by side on a colour
+      if (r.kind === "quad") return `<div class="pc-quad">${r.items.map((m) => {
+        const bg = m.bg ? ` style="background:${m.bg}"` : "";
+        if (m.pair) return `<div class="pc-quad__cell pc-quad__cell--pair"${bg} data-reveal>${m.pair.map((x) => `<img src="${x.src}" alt="${esc(x.alt)}" loading="lazy">`).join("")}</div>`;
+        return `<figure class="pc-quad__cell${m.bg ? " pc-quad__cell--sign" : ""}"${bg} data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`;
+      }).join("")}</div>`;
       if (r.kind === "screen") return `<figure class="pc-screen" data-reveal><img src="${r.items[0].src}" alt="${esc(r.items[0].alt)}" loading="lazy"></figure>`;
       // a phone's status bar and home indicator over a 9:16 visual
       const PHONE_BAR = `<span class="pc-phone__bar" aria-hidden="true"><b>9:45</b><svg viewBox="0 0 54 12"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="6" width="3" height="6" rx=".6"/><rect x="10" y="3.5" width="3" height="8.5" rx=".6"/><rect x="15" y="1" width="3" height="11" rx=".6"/><path d="M28 4.2a8 8 0 0 1 10 0l-1.3 1.4a6 6 0 0 0-7.4 0zM30.3 6.8a4.6 4.6 0 0 1 5.4 0L33 9.6z"/><rect x="41.5" y=".8" width="11" height="10.4" rx="2.6"/></svg></span><span class="pc-phone__home" aria-hidden="true"></span>`;

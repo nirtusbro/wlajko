@@ -488,13 +488,14 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* one picture the width of the screen */
 .pc-row--bleed { grid-template-columns: 1fr; width: 100vw; margin-left: calc(50% - 50vw); }
 .pc-row--bleed .pc-media { border-radius: 0; max-height: 100svh; }
-/* the device: the screen's width in two halves, the cut-out centred on its
-   colour on the left, a picture on the right */
-.pc-row--device { grid-template-columns: 1fr 1fr; gap: 0; width: 100vw; margin-left: calc(50% - 50vw); }
-.pc-row--device .pc-media { aspect-ratio: 776 / 528; max-height: 100svh; border-radius: 0; }
-.pc-row--device .pc-media:first-child { display: flex; align-items: center; justify-content: center; }
-.pc-row--device .pc-media:first-child img { width: 62%; height: auto; object-fit: contain; }
-.pc-row--device .pc-media:first-child:hover img { transform: none; }
+/* one screen in four (2 + 2), edge to edge: a cut-out centred on its colour,
+   pictures filling their quarter, a pair of visuals side by side on a colour */
+.pc-quad { display: grid; grid-template: 1fr 1fr / 1fr 1fr; width: 100vw; height: 100svh; margin-left: calc(50% - 50vw); }
+.pc-quad__cell { position: relative; margin: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.pc-quad__cell > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pc-quad__cell--sign > img { position: static; width: 54%; height: 82%; object-fit: contain; }
+.pc-quad__cell--pair { gap: clamp(16px, 2vw, 36px); padding: clamp(20px, 3.4svh, 40px); }
+.pc-quad__cell--pair > img { position: static; width: auto; height: 100%; max-width: calc(50% - 1vw); object-fit: contain; border-radius: 4px; }
 /* the closing line, set like the text under "About project" */
 .pc-punch {
   padding: 0 var(--pad) clamp(100px, 10vw, 150px); text-align: center;

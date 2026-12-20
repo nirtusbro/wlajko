@@ -189,9 +189,9 @@ window.SITE = {
       contribution: ["Creative Idea & Key Message", "Scripts Co-Creation w/ Vladimir Simić", "Social Media Content"],
       // heroes = a slider on a flat band one screen high, one hero a slide,
       // the head big in the middle, the name under it
-      // (nameImg = the name as set on the visuals); device = the screen's
-      // width in two halves: the device (a cut-out) on its colour (bg), a
-      // picture; phones = 9:16 visuals
+      // (nameImg = the name as set on the visuals); quad = one screen in four
+      // (2 + 2): a cut-out on its colour (bg), pictures filling their quarter,
+      // a pair of visuals side by side on a colour; phones = 9:16 visuals
       // as phone screens on a dark band one screen high; frame = how wide the even band's frame is;
       // squares = 2 + 2. Each fits one screen.
       media: [
@@ -201,16 +201,16 @@ window.SITE = {
           { src: "assets/img/sp-head-koleginica.png", name: "Koleginica", nameImg: "assets/img/sp-name-koleginica.png", alt: "Koleginica: red hair, spiral eyes" },
           { src: "assets/img/sp-head-lepa.png", name: "Lepa", nameImg: "assets/img/sp-name-lepa.png", alt: "Lepa: big black curls and earrings" } ] },
         { kind: "video" },
-        // the device on the campaign's orange, beside a still from the film
-        // TODO: the still is a stand-in for now
-        { kind: "device", items: [
+        // one screen in four: the device on the campaign's orange and a still
+        // from the film; two visuals (without the call to action) on black
+        // and a pattern of heads
+        { kind: "quad", items: [
           { src: "assets/img/sp-sticker.png", bg: "#F27025", alt: "Ne žali se frizeru na šefa. Potraži novi posao na poslovi.infostud.com" },
-          { src: "assets/img/sp-still-lepa.jpg", alt: "A still from the film: Lepa at the hairdresser's, Sutra dajem otkaz, ne mogu više!" } ] },
-        { kind: "phones", band: "#0A0A0A", items: [
-          { src: "assets/img/sp-veze.jpg", alt: "Ako su ti veze poznanika prekardašile. Potraži novi posao na poslovi.infostud.com" },
-          { src: "assets/img/sp-konj.jpg", alt: "Ako ne želiš da radiš kao konj" },
-          { src: "assets/img/sp-petlovi.jpg", alt: "Ako ne želiš da ustaješ sa petlovima" },
-          { src: "assets/img/sp-mirises.jpg", alt: "Ako ne „mirišeš“ kolege u kancelariji" } ] },
+          { src: "assets/img/sp-still-lepa.jpg", alt: "A still from the film: Lepa at the hairdresser's, Sutra dajem otkaz, ne mogu više!" },
+          { bg: "#0A0A0A", pair: [
+            { src: "assets/img/sp-konj-nocta.jpg", alt: "Ako ne želiš da radiš kao konj" },
+            { src: "assets/img/sp-petlovi-nocta.jpg", alt: "Ako ne želiš da ustaješ sa petlovima" } ] },
+          { src: "assets/img/sp-putnik-pattern.jpg", alt: "Putnik's head again and again on blue" } ] },
         { kind: "full", ratio: "1673/940", band: "#82C6F8", even: true, frame: "clamp(40px, 5vw, 96px)", items: [
           { src: "assets/img/sp-frizer.jpg", alt: "The hairdresser in his salon, leaning on the chair" } ] },
         { kind: "squares", band: "#F27025", items: [
