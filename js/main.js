@@ -551,10 +551,17 @@
     </aside>`;
     const misc = p.items ? `<div class="pc-misc">${p.items.map((it) => `<div class="pc-misc__item" data-reveal><p class="wk-small">${esc(it.client)}</p><h3>${esc(it.title)}</h3></div>`).join("")}</div>` : "";
 
+    // a phone screen: status bar, then the picture alone or under a line of text
+    const bar = `<div class="pc-phone__bar" aria-hidden="true"><span>9:45</span><i></i></div>`;
+    const phone = (m) => m.text
+      ? `<figure class="pc-phone pc-phone--text" data-reveal>${bar}<p class="pc-phone__label">${esc(m.label || "")}</p><p class="pc-phone__line">${esc(m.text)}</p><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`
+      : `<figure class="pc-phone" data-reveal>${bar}<img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`;
+
     let videoUsed = false;
     const rows = (p.media || []).map((r) => {
       if (r.kind === "video") { videoUsed = true; return video; }
       if (r.kind === "break") return `<div class="pc-break" aria-hidden="true"></div>`;
+      if (r.kind === "phones") return `<div class="pc-phones">${r.items.map(phone).join("")}</div>`;
       return `<div class="wk-row pc-row pc-row--${r.kind}" style="--n:${r.items.length}">${r.items.map((m) =>
         `<figure class="pc-media" style="aspect-ratio:${r.ratio}" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`).join("")}</div>`;
     }).join("");
