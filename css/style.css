@@ -504,6 +504,17 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-quad__tile { margin: 0; height: 62%; aspect-ratio: 1; overflow: hidden; border-radius: 4px; }
 .pc-quad__tile > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* a quarter left empty for now */
+/* the halves and the film under them are one piece */
+.pc-quad--halves + .pc-video { margin-top: calc(-1 * var(--gap)); }
+/* a quad framed on a colour band (the frame as wide as the frizer's); each
+   picture keeps 16:9, so nothing in the stills (the subtitles) is cut; joined
+   (join) to the band under it, which brings its own frame */
+.pc-band--quad { --even: clamp(40px, 5vw, 96px); padding: var(--even); }
+.pc-band--quad > .pc-quad { --w: min(calc((100vw - 3 * var(--even)) / 2), calc((100svh - 3 * var(--even)) / 2 * 16 / 9));
+  width: auto; height: auto; margin: 0; grid-template: auto auto / repeat(2, var(--w)); justify-content: center; gap: var(--even); }
+.pc-band--quad .pc-quad__cell { aspect-ratio: 16 / 9; border-radius: 4px; }
+.pc-band--join { padding-bottom: 0; }
+.pc-band--join + .pc-band { margin-top: calc(-1 * var(--gap)); }
 .pc-quad__cell--empty { background: #141414; color: rgba(244,242,238,.35); }
 /* the closing line, set like the text under "About project" */
 .pc-punch {

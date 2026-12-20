@@ -574,7 +574,7 @@
       }
       // one screen in four: a cut-out on its colour, pictures filling their
       // quarter, a pair of visuals side by side on a colour
-      if (r.kind === "quad") return `<div class="pc-quad${r.halves ? " pc-quad--halves" : ""}">${r.items.map((m) => {
+      if (r.kind === "quad") return `${r.band ? `<div class="pc-band pc-band--quad${r.join ? " pc-band--join" : ""}" style="background:${r.band}">` : ""}<div class="pc-quad${r.halves ? " pc-quad--halves" : ""}">${r.items.map((m) => {
         const bg = m.bg ? ` style="background:${m.bg}"` : "";
         if (m.empty) return `<div class="pc-quad__cell pc-quad__cell--empty" aria-hidden="true"><span class="label">Coming soon</span></div>`;
         if (m.video) return `<figure class="pc-quad__cell"${bg}><video src="${m.video}" autoplay muted loop playsinline preload="auto" aria-label="${esc(m.alt)}"></video></figure>`;
@@ -582,7 +582,7 @@
           ? `<figure class="pc-quad__phone"><img src="${x.src}" alt="${esc(x.alt)}" loading="lazy">${PHONE_BAR}</figure>`
           : `<figure class="pc-quad__tile"><img src="${x.src}" alt="${esc(x.alt)}" loading="lazy"></figure>`).join("")}</div>`;
         return `<figure class="pc-quad__cell${m.bg ? " pc-quad__cell--sign" : ""}"${bg} data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`;
-      }).join("")}</div>`;
+      }).join("")}</div>${r.band ? "</div>" : ""}`;
       if (r.kind === "screen") return `<figure class="pc-screen${r.cover ? " pc-screen--cover" : ""}" data-reveal><img src="${r.items[0].src}" alt="${esc(r.items[0].alt)}" loading="lazy"></figure>`;
       // an item with no src is an empty slot until its picture arrives
       const fig = (m) => {
