@@ -455,6 +455,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* one picture on a dark band the width and height of the screen */
 .pc-screen { width: 100vw; height: 100svh; margin: 0 0 0 calc(50% - 50vw); background: #0a0a0a; }
 .pc-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pc-screen--cover img { object-fit: cover; }
 
 /* an empty slot, until its picture arrives */
 .pc-media--empty { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, rgba(10,10,10,.06) 0 12px, transparent 12px 24px); border: 1px dashed rgba(10,10,10,.3); color: rgba(10,10,10,.55); }
@@ -498,6 +499,11 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-quad__cell--pair { gap: 3.6%; }
 .pc-quad__phone { position: relative; margin: 0; height: 72%; aspect-ratio: 9 / 16; overflow: hidden; container-type: inline-size; border-radius: 11% / 6.2%; }
 .pc-quad__phone > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* a pair of square visuals, small in the dark */
+.pc-quad__tile { margin: 0; height: 62%; aspect-ratio: 1; overflow: hidden; border-radius: 4px; }
+.pc-quad__tile > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* a quarter left empty for now */
+.pc-quad__cell--empty { background: #141414; color: rgba(244,242,238,.35); }
 /* the closing line, set like the text under "About project" */
 .pc-punch {
   padding: 0 var(--pad) clamp(100px, 10vw, 150px); text-align: center;

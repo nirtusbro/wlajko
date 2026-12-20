@@ -191,7 +191,9 @@ window.SITE = {
       // the head big in the middle, the name under it
       // (nameImg = the name as set on the visuals); quad = one screen in four
       // (2 + 2): a cut-out on its colour (bg), pictures filling their quarter,
-      // a pair of visuals side by side on a colour; phones = 9:16 visuals
+      // a pair of visuals side by side on a colour (phones: true = as phone
+      // screens), an empty quarter (empty: true); screen + cover: true = one
+      // picture filling the whole screen; phones = 9:16 visuals
       // as phone screens on a dark band one screen high; frame = how wide the even band's frame is;
       // squares = 2 + 2. Each fits one screen.
       media: [
@@ -207,17 +209,25 @@ window.SITE = {
         { kind: "quad", items: [
           { src: "assets/img/sp-sticker.png", bg: "#F27025", alt: "Ne žali se frizeru na šefa. Potraži novi posao na poslovi.infostud.com" },
           { src: "assets/img/sp-still-lepa.jpg", alt: "A still from the film: Lepa at the hairdresser's, Sutra dajem otkaz, ne mogu više!" },
-          { bg: "#0A0A0A", pair: [
+          { bg: "#0A0A0A", phones: true, pair: [
             { src: "assets/img/sp-konj-nocta.jpg", alt: "Ako ne želiš da radiš kao konj" },
             { src: "assets/img/sp-petlovi-nocta.jpg", alt: "Ako ne želiš da ustaješ sa petlovima" } ] },
           { src: "assets/img/sp-putnik-pattern.jpg", alt: "Putnik's head again and again on blue" } ] },
         { kind: "full", ratio: "1673/940", band: "#82C6F8", even: true, frame: "clamp(40px, 5vw, 96px)", items: [
           { src: "assets/img/sp-frizer.jpg", alt: "The hairdresser in his salon, leaning on the chair" } ] },
-        { kind: "squares", band: "#F27025", items: [
-          { src: "assets/img/sp-robija.jpg", alt: "Ako ti je na poslu kao na robiji" },
-          { src: "assets/img/sp-obecanja.jpg", alt: "Ako ti je više muka od praznih obećanja" },
-          { src: "assets/img/sp-otkaz.jpg", alt: "Ako se namunjavaš da daš otkaz već neko vreme" },
-          { src: "assets/img/sp-penzija.jpg", alt: "Ako ne želiš da dočekaš penziju na istom mestu" } ] }
+        // the stickers, the whole screen
+        { kind: "screen", cover: true, items: [
+          { src: "assets/img/sp-stickers.jpg", alt: "Two stickers: Ako ti je na poslu kao na robiji, Ako ti je više muka od praznih obećanja" } ] },
+        // one screen in four again: two scenes from the film, the other two
+        // visuals on black, and a quarter left empty for now
+        // TODO: something for the empty quarter
+        { kind: "quad", items: [
+          { src: "assets/img/sp-still-konj.jpg", alt: "A still from the film, the horse: Žena konj, radim ko konj, vučem ko konj!" },
+          { bg: "#0A0A0A", pair: [
+            { src: "assets/img/sp-otkaz.jpg", alt: "Ako se namunjavaš da daš otkaz već neko vreme" },
+            { src: "assets/img/sp-penzija.jpg", alt: "Ako ne želiš da dočekaš penziju na istom mestu" } ] },
+          { empty: true, alt: "Coming soon" },
+          { src: "assets/img/sp-still-mozak.jpg", alt: "A still from the film, the hairdresser: meni dođe da se bacim kroz prozor..." } ] }
       ]
     },
     {
