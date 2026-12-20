@@ -125,8 +125,8 @@ window.SITE = {
       // The materials, row by row, like the Work page: full = one wide,
       // pair / trio = side by side at the same height (ratio = their shape),
       // panel = small pieces (posts) side by side on a grey panel,
-      // phones = social posts side by side on a dark panel, rounded,
-      // pictures always whole,
+      // phones = social posts two by two on a dark band the width of the
+      // screen, rounded, pictures always whole,
       // video = the case video, break = a little extra space.
       media: [
         { kind: "pair", ratio: "4/3", items: [

@@ -421,9 +421,9 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-row--panel { display: flex; justify-content: center; gap: clamp(16px, 2vw, 32px); padding: clamp(40px, 5vw, 80px) 0; border-radius: 4px; background: #1a1a1a; }
 .pc-row--panel .pc-media { width: clamp(240px, 24vw, 360px); }
 .pc-row--panel .pc-media:hover img { transform: none; }
-/* social posts side by side on a dark panel, rounded, pictures whole */
-.pc-phones { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 2vw, 32px); padding: clamp(64px, 8vw, 128px) clamp(20px, 3vw, 48px); border-radius: 4px; background: #0b0b0b; }
-.pc-phone { flex: 1 1 0; max-width: 340px; margin: 0; overflow: hidden; border-radius: clamp(14px, 1.6vw, 24px); }
+/* social posts: a dark band the width of the screen, two by two in the middle */
+.pc-phones { width: 100vw; margin-left: calc(50% - 50vw); display: grid; grid-template-columns: repeat(2, minmax(0, 560px)); justify-content: center; gap: clamp(16px, 2vw, 32px); padding: clamp(64px, 8vw, 128px) var(--pad); background: #0b0b0b; }
+.pc-phone { margin: 0; overflow: hidden; border-radius: clamp(14px, 1.6vw, 24px); }
 .pc-phone img { display: block; width: 100%; height: auto; }
 
 .pc-punch {
