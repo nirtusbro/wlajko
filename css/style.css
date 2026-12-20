@@ -456,6 +456,29 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-screen { width: 100vw; height: 100svh; margin: 0 0 0 calc(50% - 50vw); background: #0a0a0a; }
 .pc-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
+/* an empty slot, until its picture arrives */
+.pc-media--empty { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, rgba(10,10,10,.06) 0 12px, transparent 12px 24px); border: 1px dashed rgba(10,10,10,.3); color: rgba(10,10,10,.55); }
+/* heroes: four pictures (4:5) with a name under each, the band on one screen */
+.pc-band:has(> .pc-row--heroes) { padding-block: clamp(40px, 5vw, 80px); }
+.pc-row--heroes { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, calc((100svh - 2 * clamp(40px, 5vw, 80px) - 56px) * .8 * 4 + 3 * var(--gap))); margin: 0 auto; }
+.pc-row--heroes .pc-media { aspect-ratio: 4 / 5; }
+.pc-hero-card__name { margin-top: 14px; font-family: var(--f-cond); text-transform: uppercase; font-size: clamp(20px, 1.8vw, 28px); line-height: 1; color: var(--ink); }
+/* 9:16 visuals in one row, the band fits one screen */
+.pc-band:has(> .pc-row--tall) { --tall-pad: clamp(24px, 3vw, 48px); padding-block: var(--tall-pad); }
+.pc-row--tall { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, calc((100svh - 2 * clamp(24px, 3vw, 48px)) * 9 / 16 * 4 + 3 * var(--gap))); margin: 0 auto; }
+.pc-row--tall .pc-media { aspect-ratio: 9 / 16; }
+/* square visuals in one row */
+.pc-row--squares { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pc-row--squares .pc-media { aspect-ratio: 1; }
+/* one picture the width of the screen */
+.pc-row--bleed { grid-template-columns: 1fr; width: 100vw; margin-left: calc(50% - 50vw); }
+.pc-row--bleed .pc-media { border-radius: 0; }
+/* a cut-out, centred, no tile behind it */
+.pc-row--sign { grid-template-columns: 1fr; }
+.pc-row--sign .pc-media { width: min(100%, 520px); margin: 0 auto; background: none; overflow: visible; }
+.pc-row--sign .pc-media:hover img { transform: none; }
+.pc-band:has(> .pc-row--squares) { padding-bottom: 0; }
+
 /* the closing line, set like the text under "About project" */
 .pc-punch {
   padding: 0 var(--pad) clamp(100px, 10vw, 150px); text-align: center;
@@ -549,3 +572,5 @@ body[data-page="accolades"] { background: var(--ink); color: var(--paper); }
   .js [data-reveal], .js .acc__table tbody tr { opacity: 1; transform: none; }
   .intro { display: none; }
 }
+/* the sign closes the band above it: one band, no seam */
+.pc-band:has(> .pc-row--squares) + .pc-band:has(> .pc-row--sign) { margin-top: calc(-1 * var(--gap)); }

@@ -557,8 +557,16 @@
       if (r.kind === "video") { videoUsed = true; return video; }
       if (r.kind === "break") return `<div class="pc-break" aria-hidden="true"></div>`;
       if (r.kind === "screen") return `<figure class="pc-screen" data-reveal><img src="${r.items[0].src}" alt="${esc(r.items[0].alt)}" loading="lazy"></figure>`;
-      const row = `<div class="wk-row pc-row pc-row--${r.kind}" style="--n:${r.items.length}">${r.items.map((m) =>
-        `<figure class="pc-media"${r.ratio ? ` style="aspect-ratio:${r.ratio}"` : ""} data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`).join("")}</div>`;
+      // an item with no src is an empty slot until its picture arrives;
+      // `name` sets a caption under the picture (heroes)
+      const fig = (m) => {
+        const card = m.name && r.kind === "heroes";
+        const pic = `<figure class="pc-media${m.src ? "" : " pc-media--empty"}"${r.ratio ? ` style="aspect-ratio:${r.ratio}"` : ""}${card ? "" : " data-reveal"}>${m.src
+          ? `<img src="${m.src}" alt="${esc(m.alt)}" loading="lazy">`
+          : `<span class="wk-small">${esc(m.name || m.alt)}</span>`}</figure>`;
+        return card ? `<div class="pc-hero-card" data-reveal>${pic}<p class="pc-hero-card__name">${esc(m.name)}</p></div>` : pic;
+      };
+      const row = `<div class="wk-row pc-row pc-row--${r.kind}" style="--n:${r.items.length}">${r.items.map(fig).join("")}</div>`;
       // a colour band behind the row sets the segment apart
       // `closing: true` sets the punchline inside this row's band, under it
       const close = r.closing && punch ? ((punchUsed = true), punch) : "";

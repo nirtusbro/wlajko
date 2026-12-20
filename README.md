@@ -123,3 +123,8 @@ image must be referenced with the exact name it has in `assets/img/`.
 **Share previews:** the `og:image` tag in each `.html` file must be a full
 URL, so it points at `https://nirtusbro.github.io/wlajko/…`. If the site
 moves to a custom domain, update that URL in all five pages.
+
+Skrati priču adds more kinds: `heroes` (four pictures with a `name` under each),
+`tall` (9:16 visuals in one row, on one screen), `squares`, `bleed` (one picture
+the width of the screen) and `sign` (a transparent cut-out, centred). An item
+with no `src` is an empty slot until its picture arrives.
