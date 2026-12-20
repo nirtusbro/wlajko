@@ -556,14 +556,15 @@
     const rows = (p.media || []).map((r) => {
       if (r.kind === "video") { videoUsed = true; return video; }
       if (r.kind === "break") return `<div class="pc-break" aria-hidden="true"></div>`;
-      // heroes: a character select. The chosen head big on the left, four
-      // icons on the right with the chosen name under them; a click sends the
-      // head out at the bottom edge and the new one in from the top.
-      // `start` = the one chosen first (its index)
+      // heroes: a character select. The chosen head big on the left, the
+      // four in one row on the right with the chosen name under them. The
+      // heads sit on one drum that turns (like a revolver's cylinder): the
+      // chosen one comes in over the top edge, the last one goes out at the
+      // bottom, never over each other. `start` = the one chosen first
       if (r.kind === "heroes") {
         const on = r.start || 0;
         return `<div class="pc-band pc-heroes" style="background:${r.band}" data-reveal>
-          <div class="pc-heroes__stage">${r.items.map((m, i) => `<img class="pc-heroes__head${i === on ? " is-on" : ""}" src="${m.src}" alt="${esc(m.alt)}"${i === on ? "" : ' aria-hidden="true"'}>`).join("")}</div>
+          <div class="pc-heroes__stage"><div class="pc-heroes__drum">${r.items.map((m, i) => `<img class="pc-heroes__head${i === on ? " is-on" : ""}" src="${m.src}" alt="${esc(m.alt)}"${i === on ? "" : ' aria-hidden="true"'}>`).join("")}</div></div>
           <div class="pc-heroes__pick">
             <p class="label pc-heroes__hint">Choose your hero</p>
             <div class="pc-heroes__icons">${r.items.map((m, i) => `<button class="pc-heroes__icon${i === on ? " is-on" : ""}" type="button" aria-pressed="${i === on}" aria-label="${esc(m.name)}"><img src="${m.src}" alt=""></button>`).join("")}</div>
@@ -613,25 +614,37 @@
     document.querySelectorAll(".pc-heroes").forEach(heroSelect);
   }
 
-  // the character select: the head going out drops through the bottom
-  // edge, the chosen one drops in from the top edge
+  // the character select: the heads are faces of one drum. The chosen head
+  // is put on the face just above the front, then the drum turns a quarter:
+  // it comes in over the top edge while the last one goes out at the bottom.
   function heroSelect(el) {
+    const drum = el.querySelector(".pc-heroes__drum");
     const heads = [...el.querySelectorAll(".pc-heroes__head")];
     const icons = [...el.querySelectorAll(".pc-heroes__icon")];
     const names = [...el.querySelectorAll(".pc-heroes__name")];
     let cur = Math.max(0, icons.findIndex((b) => b.classList.contains("is-on")));
+    let turn = 0; // the drum's angle, in degrees
+    const face = (h, deg) => h.style.setProperty("--f", `${deg}deg`);
+    face(heads[cur], 0);
     icons.forEach((btn, i) => btn.addEventListener("click", () => {
       if (i === cur) return;
-      const out = heads[cur], inn = heads[i];
-      out.classList.remove("is-on", "is-in"); out.classList.add("is-out"); out.setAttribute("aria-hidden", "true");
-      inn.classList.remove("is-out"); inn.classList.add("is-above");
-      void inn.offsetWidth; // start the new head above the top edge
-      inn.classList.remove("is-above"); inn.classList.add("is-on"); inn.removeAttribute("aria-hidden");
+      heads.forEach((h, k) => { if (k !== cur) h.classList.remove("is-on", "is-in"); });
+      face(heads[i], 90 - turn); // the face above the front
+      heads[i].classList.add("is-in"); heads[i].removeAttribute("aria-hidden");
+      void drum.offsetWidth;
+      turn -= 90;
+      drum.style.setProperty("--turn", `${turn}deg`);
+      const old = heads[cur];
+      old.classList.remove("is-on"); old.classList.add("is-in"); old.setAttribute("aria-hidden", "true");
+      heads[i].classList.add("is-on");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => heads.forEach((h) => { if (!h.classList.contains("is-on")) h.classList.remove("is-in"); }), 1100);
       icons.forEach((b, k) => { b.classList.toggle("is-on", k === i); b.setAttribute("aria-pressed", String(k === i)); });
       names.forEach((n, k) => { n.classList.toggle("is-on", k === i); n.toggleAttribute("aria-hidden", k !== i); });
       cur = i;
     }));
   }
+
 
 
   function isDark(hex) {

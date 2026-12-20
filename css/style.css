@@ -459,17 +459,18 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* an empty slot, until its picture arrives */
 .pc-media--empty { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, rgba(10,10,10,.06) 0 12px, transparent 12px 24px); border: 1px dashed rgba(10,10,10,.3); color: rgba(10,10,10,.55); }
 /* heroes: a character select on a flat band one screen high. The chosen
-   head big on the left; four icons on the right, the chosen name under them.
-   A new head drops in from the top edge, the old one drops out at the bottom. */
-.pc-heroes { position: relative; height: 100svh; padding: 0 var(--pad); overflow: hidden; display: grid; grid-template-columns: 3fr 2fr; align-items: center; column-gap: 4vw; }
-.pc-heroes__stage { position: relative; height: 100%; }
-.pc-heroes__head { position: absolute; left: 50%; top: 50%; height: 80svh; width: auto; transform: translate(-50%, -150svh); transition: transform .8s var(--ease); }
-.pc-heroes__head.is-on { z-index: 1; transform: translate(-50%, -50%); }
-.pc-heroes__head.is-out { transform: translate(-50%, 100svh); transition-duration: .6s; transition-timing-function: cubic-bezier(.5, 0, .9, .4); }
-.pc-heroes__head.is-above { transform: translate(-50%, -150svh); transition: none; }
+   head big on the left; the four in one row on the right, the chosen name
+   under them. The heads are the faces of one drum (--h high, a square
+   prism) that turns about its horizontal axis: one comes in over the top
+   edge as the last goes out at the bottom, never over each other. */
+.pc-heroes { --h: 92svh; position: relative; height: 100svh; padding: 0 var(--pad); overflow: hidden; display: grid; grid-template-columns: 3fr 2fr; align-items: center; column-gap: 3vw; }
+.pc-heroes__stage { position: relative; height: 100%; perspective: 260svh; }
+.pc-heroes__drum { --turn: 0deg; position: absolute; left: 50%; top: 50%; width: calc(var(--h) * 1495 / 1481); height: var(--h); transform: translate(-50%, -50%) translateZ(calc(var(--h) / -2)) rotateX(var(--turn)); transform-style: preserve-3d; transition: transform 1s cubic-bezier(.55, 0, .2, 1); }
+.pc-heroes__head { --f: 0deg; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; visibility: hidden; backface-visibility: hidden; transform: rotateX(var(--f)) translateZ(calc(var(--h) / 2)); }
+.pc-heroes__head.is-on, .pc-heroes__head.is-in { visibility: visible; }
 .pc-heroes__pick { justify-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(16px, 2.4vh, 28px); }
 .pc-heroes__hint { color: var(--paper); opacity: .7; }
-.pc-heroes__icons { display: grid; grid-template-columns: repeat(2, clamp(96px, 9vw, 160px)); gap: clamp(10px, 1vw, 16px); }
+.pc-heroes__icons { display: grid; grid-template-columns: repeat(4, clamp(72px, 6.4vw, 116px)); gap: clamp(8px, .8vw, 14px); }
 .pc-heroes__icon { aspect-ratio: 1; padding: 8%; border: 2px solid transparent; border-radius: 4px; background: rgba(10,10,10,.14); cursor: pointer; transition: background .3s, border-color .3s; }
 .pc-heroes__icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .pc-heroes__icon:hover { background: rgba(10,10,10,.24); }
