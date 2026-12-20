@@ -222,11 +222,11 @@ window.SITE = {
         // visuals on black, and a quarter left empty for now
         // TODO: something for the empty quarter
         { kind: "quad", items: [
-          { src: "assets/img/sp-still-konj.jpg", alt: "A still from the film, the horse: Žena konj, radim ko konj, vučem ko konj!" },
+          { empty: true, alt: "Coming soon" },
           { bg: "#0A0A0A", pair: [
             { src: "assets/img/sp-otkaz.jpg", alt: "Ako se namunjavaš da daš otkaz već neko vreme" },
             { src: "assets/img/sp-penzija.jpg", alt: "Ako ne želiš da dočekaš penziju na istom mestu" } ] },
-          { empty: true, alt: "Coming soon" },
+          { src: "assets/img/sp-still-konj.jpg", alt: "A still from the film, the horse: Žena konj, radim ko konj, vučem ko konj!" },
           { src: "assets/img/sp-still-mozak.jpg", alt: "A still from the film, the hairdresser: meni dođe da se bacim kroz prozor..." } ] }
       ]
     },
