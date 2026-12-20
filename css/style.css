@@ -427,11 +427,18 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* social posts: a dark band the width of the screen, two by two in the
    middle; the tile shows the top of the picture and the tongue, cut out,
    shows its tip just over the tile's lower edge */
-.pc-phones { --hang: clamp(32px, 3.4vw, 52px); width: 100vw; margin-left: calc(50% - 50vw); display: grid; grid-template-columns: repeat(2, minmax(0, 560px)); justify-content: center; column-gap: clamp(16px, 2vw, 32px); row-gap: calc(var(--hang) + clamp(16px, 2vw, 32px)); padding: clamp(64px, 8vw, 128px) var(--pad) calc(clamp(64px, 8vw, 128px) + var(--hang)); background: #0b0b0b; }
+.pc-phones {
+  /* the whole band fits one screen: tile width from the screen's height */
+  --gap: clamp(16px, 2vw, 32px);
+  --w: min(560px, calc((88svh - 16px) * .6), calc((100vw - 2 * var(--pad) - var(--gap)) / 2));
+  --hang: calc(var(--w) / 1.35 * .12);
+  width: 100vw; margin-left: calc(50% - 50vw); display: grid; grid-template-columns: repeat(2, var(--w)); justify-content: center; align-content: center;
+  column-gap: var(--gap); row-gap: calc(var(--hang) + 16px); min-height: 100svh; padding: 6svh var(--pad) calc(6svh + var(--hang)); background: #0b0b0b;
+}
 .pc-phone { position: relative; margin: 0; }
 .pc-phone__clip { overflow: hidden; border-radius: clamp(14px, 1.6vw, 24px); }
 .pc-phone img { display: block; width: 100%; height: auto; }
-.pc-phone__clip { aspect-ratio: 6 / 5; }
+.pc-phone__clip { aspect-ratio: 27 / 20; }
 .pc-phone__clip img { height: 100%; object-fit: cover; }
 .pc-phone__cut { position: absolute; top: 0; left: 0; pointer-events: none; filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .6)); -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--at) - .5%), #000 var(--at)); mask-image: linear-gradient(to bottom, transparent calc(var(--at) - .5%), #000 var(--at)); }
 
