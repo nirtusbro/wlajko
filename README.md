@@ -126,6 +126,6 @@ moves to a custom domain, update that URL in all five pages.
 
 Skrati priču adds more kinds: `heroes` (a slider, one head a slide with its `name` / `nameImg` beside it),
 `phones` (9:16 visuals as phone screens, on one screen), `squares` (2 + 2), `bleed` (one picture
-the width of the screen) and `quad` (one screen in four, 2 + 2: a cut-out on its `bg` colour, pictures, a `pair` of visuals on a colour, as phones with `phones: true`, an `empty` quarter; with `halves: true` it is one screen in two, and `fill: true` lets a picture on its `bg` cover its half); `screen` with `cover: true` fills the whole screen.
+the width of the screen) and `quad` (one screen in four, 2 + 2: a cut-out on its `bg` colour, pictures, a `pair` of visuals on a colour, as phones with `phones: true`, an `empty` quarter; with `halves: true` it is one screen in two, and a `video` (muted, looping) covers its cell on its `bg`); `screen` with `cover: true` fills the whole screen.
 Each of them fits one screen. An item
 with no `src` is an empty slot until its picture arrives.

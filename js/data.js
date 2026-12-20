@@ -197,10 +197,10 @@ window.SITE = {
       // as phone screens on a dark band one screen high; frame = how wide the even band's frame is;
       // squares = 2 + 2. Each fits one screen.
       media: [
-        // one screen in two: a character on the campaign's orange, the
+        // one screen in two: the characters looping on the campaign's orange, the
         // other half waits for content
         { kind: "quad", halves: true, items: [
-          { src: "assets/img/sp-koleginica.jpg", bg: "#F27025", fill: true, alt: "Koleginica: red hair, spiral eyes" },
+          { video: "assets/img/sp-heroes.mp4", bg: "#F27025", alt: "The four characters in a loop: Koleginica, Lepa, Putnik, Baksuz" },
           { empty: true, alt: "Coming soon" } // TODO: something for the empty half
         ] },
         { kind: "video" },
