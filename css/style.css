@@ -375,13 +375,14 @@ body[data-page="work"] { background: var(--ink); color: var(--paper); }
    materials as a tight mosaic of rows like the Work page (the case video
    among them), the punchline small at the bottom, then the next project. */
 body[data-page="project"] { background: var(--ink); color: var(--paper); }
-.pc-hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; text-align: center; }
+.pc-hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; }
 .pc-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: pcZoom 2.2s var(--ease) both; }
-.pc-hero--image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(1,1,1,.45) 0, transparent 22%, transparent 45%, rgba(1,1,1,.85) 100%); }
+.pc-hero--image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(1,1,1,.5) 0, rgba(1,1,1,.25) 30%, rgba(1,1,1,.25) 70%, rgba(1,1,1,.6) 100%); }
 @keyframes pcZoom { from { transform: scale(1.12); } }
-.pc-hero__text { position: relative; z-index: 1; padding: 0 var(--pad) clamp(36px, 6vh, 64px); }
+/* title and client sit in the middle of the hero */
+.pc-hero__text { position: relative; z-index: 1; padding: 0 var(--pad); }
 .pc-title { font-family: var(--f-cond); font-weight: 400; text-transform: uppercase; font-size: min(18vw, 40vh); line-height: .84; letter-spacing: -.005em; }
-.pc-hero__sub { margin-top: 14px; color: var(--paper); }
+.pc-hero__sub { margin-top: clamp(22px, 3.4vh, 40px); color: var(--paper); }
 .pc-hero:not(.pc-hero--image) .pc-hero__sub { color: inherit; }
 .pc-hero__sub i { font-style: normal; color: var(--pink); padding: 0 .3em; }
 .pc-hero:not(.pc-hero--image) .pc-hero__sub i { color: inherit; }
@@ -459,7 +460,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* inside a band: the hero's caps font, ink on the band's colour */
 .pc-band--closing .pc-punch {
   padding: clamp(40px, 4vw, 64px) 0 0; color: var(--ink);
-  font-family: var(--f-cond); text-transform: uppercase; font-size: clamp(32px, 3.4vw, 56px); line-height: 1; letter-spacing: .005em;
+  font-family: var(--f-cond); text-transform: uppercase; font-size: clamp(22px, 2vw, 32px); line-height: 1.1; letter-spacing: .01em;
 }
 .pc-band--closing .pc-punch span { color: inherit; }
 

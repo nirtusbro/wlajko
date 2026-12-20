@@ -112,7 +112,7 @@ window.SITE = {
       partner: "EXIT Festival × Ministry of Health",
       // Case video: an embed URL (Vimeo: https://player.vimeo.com/video/<id>)
       video: { label: "CASE VIDEO", embed: "https://player.vimeo.com/video/749079505?title=0&byline=0&portrait=0&dnt=1" },
-      hero: "assets/img/exit-stage.jpg",
+      hero: "assets/img/stayclean-hero.jpg",
       // The story under the hero, under "About project". A line can also be { label, text }.
       text: [
         "Drug misuse had been tackled by numerous campaigns in Serbia, with little to no success. Pop culture makes drugs look cool, the police are inefficient, government institutions have no prevention protocols and the law doesn’t allow any kind of substance testing.",
