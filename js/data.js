@@ -177,29 +177,30 @@ window.SITE = {
       text: [], contribution: [], media: []
     },
     {
-      slug: "skrati-pricu", client: "Poslovi Infostud", title: "Skrati priču", local: "Skrati priču",
+      slug: "skrati-pricu", client: "poslovi.infostud", title: "Skrati priču", local: "Skrati priču",
       size: "mid", shape: "rect", bg: "#0A0A0A", fg: "#D1FF00",
-      video: { label: "VIDEO", embed: "https://www.youtube-nocookie.com/embed/52K5DzW8d0U?rel=0" },
-      // TODO: the real hero picture; the hairdresser stands in for now
-      hero: "assets/img/sp-frizer.jpg",
+      video: { label: "VIDEO", embed: "https://www.youtube.com/embed/52K5DzW8d0U?rel=0" },
+      // no hero picture: the hero is the project's colours
       text: [
         "We often choose not to bother our family and friends with problems at work. But, there are people around whom we feel free to talk about anything, even jobs – our hairdressers.",
         "Based on this insight, we created a campaign Skrati priču / Cut the Talk featuring 4 inspiring characters & stories based on true events for the leading employment website in Serbia.",
         "In each one of them, every person could recognize themselves. Because the frustrations of our heroes were also their own!"
       ],
       contribution: ["Creative Idea & Key Message", "Digital Video Scripts Co-Creation w/ Vladimir Simić", "Social Media Content"],
-      // heroes = four pictures with a name under each; an item with no src
-      // is an empty slot (placeholder) until the picture arrives;
-      // tall = 9:16 visuals in one row, the band fits one screen;
-      // bleed = one picture the width of the screen;
-      // sign = a cut-out (transparent PNG) centred, no tile behind it.
+      // heroes = four pictures with a name under each (an item with no src
+      // is an empty slot until its picture arrives); sign = the device, a
+      // cut-out (transparent PNG) centred on one screen; tall = 9:16 visuals
+      // in one row; bleed = one picture the width of the screen;
+      // squares = 2 + 2. Each fits one screen.
       media: [
         { kind: "heroes", band: "#F6EADF", items: [
-          { name: "Heroj 1", alt: "Hero 1" }, { name: "Heroj 2", alt: "Hero 2" },
-          { name: "Heroj 3", alt: "Hero 3" }, { name: "Heroj 4", alt: "Hero 4" } ] },
+          { src: "assets/img/sp-hero-baksuz.jpg", name: "Baksuz", alt: "Baksuz: blue curls, crossed-out eyes" },
+          { src: "assets/img/sp-hero-putnik.jpg", name: "Putnik", alt: "Putnik: a safari hat and a moustache" },
+          { src: "assets/img/sp-hero-koleginica.jpg", name: "Koleginica", alt: "Koleginica: red hair, spiral eyes" },
+          { src: "assets/img/sp-hero-lepa.jpg", name: "Lepa", alt: "Lepa: big black curls and earrings" } ] },
         { kind: "video" },
-        { kind: "full", ratio: "16/9", band: "#DCEAF5", items: [
-          { alt: "Device campaign", name: "Device kampanja" } ] },
+        { kind: "sign", band: "#DCEAF5", items: [
+          { src: "assets/img/sp-sticker.png", alt: "Ne žali se frizeru na šefa. Potraži novi posao na poslovi.infostud.com" } ] },
         { kind: "tall", band: "#F6EADF", items: [
           { src: "assets/img/sp-veze.jpg", alt: "Ako su ti veze poznanika prekardašile. Potraži novi posao na poslovi.infostud.com" },
           { src: "assets/img/sp-konj.jpg", alt: "Ako ne želiš da radiš kao konj" },
@@ -211,9 +212,7 @@ window.SITE = {
           { src: "assets/img/sp-robija.jpg", alt: "Ako ti je na poslu kao na robiji" },
           { src: "assets/img/sp-obecanja.jpg", alt: "Ako ti je više muka od praznih obećanja" },
           { src: "assets/img/sp-otkaz.jpg", alt: "Ako se namunjavaš da daš otkaz već neko vreme" },
-          { src: "assets/img/sp-penzija.jpg", alt: "Ako ne želiš da dočekaš penziju na istom mestu" } ] },
-        { kind: "sign", band: "#DCEAF5", items: [
-          { src: "assets/img/sp-sticker.png", alt: "Ne žali se frizeru na šefa. Potraži novi posao na poslovi.infostud.com" } ] }
+          { src: "assets/img/sp-penzija.jpg", alt: "Ako ne želiš da dočekaš penziju na istom mestu" } ] }
       ]
     },
     {

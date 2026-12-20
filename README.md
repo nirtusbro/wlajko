@@ -125,6 +125,7 @@ URL, so it points at `https://nirtusbro.github.io/wlajko/…`. If the site
 moves to a custom domain, update that URL in all five pages.
 
 Skrati priču adds more kinds: `heroes` (four pictures with a `name` under each),
-`tall` (9:16 visuals in one row, on one screen), `squares`, `bleed` (one picture
-the width of the screen) and `sign` (a transparent cut-out, centred). An item
+`tall` (9:16 visuals in one row, on one screen), `squares` (2 + 2), `bleed` (one picture
+the width of the screen) and `sign` (a transparent cut-out, centred on one screen).
+Each of them fits one screen. An item
 with no `src` is an empty slot until its picture arrives.
