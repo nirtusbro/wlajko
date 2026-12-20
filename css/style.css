@@ -494,11 +494,13 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-quad--halves { grid-template: 1fr / 1fr 1fr; }
 /* "VS." on the line between the halves */
 .pc-quad--halves { position: relative; }
-.pc-quad__vs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg); z-index: 2;
+.pc-quad__vs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg); text-align: center; letter-spacing: .02em; z-index: 2;
   font-family: var(--f-cond); font-size: clamp(80px, 11vw, 200px); line-height: .9; color: #E5FF6A;
   -webkit-text-stroke: clamp(3px, .3vw, 6px) var(--ink); paint-order: stroke fill; pointer-events: none; }
-/* a photo filling its cell, framed like the posts */
-.pc-quad__cell--photo { box-sizing: border-box; border: 12px solid #E5FF6A; }
+/* the halves framed like the quads below: each its own 12px frame, lime
+   and orange, touching in the middle */
+.pc-quad--halves > .pc-quad__cell { box-sizing: border-box; border: 12px solid #E5FF6A; }
+.pc-quad--halves > .pc-quad__cell:nth-child(2) { border-color: #F27025; }
 .pc-quad__cell { position: relative; margin: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .pc-quad__cell > img, .pc-quad__cell > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pc-quad__cell--sign > img { position: static; width: 54%; height: 82%; object-fit: contain; }
