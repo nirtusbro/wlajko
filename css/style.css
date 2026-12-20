@@ -459,14 +459,13 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* an empty slot, until its picture arrives */
 .pc-media--empty { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, rgba(10,10,10,.06) 0 12px, transparent 12px 24px); border: 1px dashed rgba(10,10,10,.3); color: rgba(10,10,10,.55); }
 /* heroes: a slider on a flat band one screen high, one hero a slide;
-   the name beside the head as on the visuals, quiet arrows like "Scroll ↓" */
+   the head in the middle, the name under it, quiet arrows like "Scroll ↓" */
 .pc-heroes { position: relative; height: 100svh; padding: 0; overflow: hidden; }
 .pc-heroes__track { display: flex; height: 100%; transition: transform .9s var(--ease); }
-.pc-heroes__slide { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; gap: 6vw; }
-.pc-heroes__slide--flip .pc-heroes__head { order: -1; }
-.pc-heroes__head { display: block; height: 64svh; width: auto; }
-/* level with the face (the head picture has its hair above) */
-.pc-heroes__name { display: block; height: 10.5svh; width: auto; margin-top: 17svh; }
+.pc-heroes__slide { flex: 0 0 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5svh; }
+/* the head big in the middle, the name smaller under it */
+.pc-heroes__head { order: -1; display: block; height: 72svh; width: auto; }
+.pc-heroes__name { display: block; height: 6.5svh; width: auto; }
 .pc-heroes__nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; padding: 16px 0; border: 0; background: none; color: var(--paper); opacity: .7; cursor: pointer; transition: opacity .3s; }
 .pc-heroes__nav:hover, .pc-heroes__nav:focus-visible { opacity: 1; }
 .pc-heroes__nav--prev { left: var(--pad); }
@@ -489,12 +488,13 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* one picture the width of the screen */
 .pc-row--bleed { grid-template-columns: 1fr; width: 100vw; margin-left: calc(50% - 50vw); }
 .pc-row--bleed .pc-media { border-radius: 0; max-height: 100svh; }
-/* the device: a cut-out, centred on a band one screen high, no tile behind it */
-.pc-band:has(> .pc-row--sign) { height: 100svh; display: flex; align-items: center; justify-content: center; }
-.pc-row--sign { grid-template-columns: 1fr; width: min(100%, 75svh * 1.25); }
-.pc-row--sign .pc-media { background: none; overflow: visible; }
-.pc-row--sign .pc-media:hover img { transform: none; }
-
+/* the device: the screen's width in two halves, the cut-out centred on its
+   colour on the left, a picture on the right */
+.pc-row--device { grid-template-columns: 1fr 1fr; gap: 0; width: 100vw; margin-left: calc(50% - 50vw); }
+.pc-row--device .pc-media { aspect-ratio: 776 / 528; max-height: 100svh; border-radius: 0; }
+.pc-row--device .pc-media:first-child { display: flex; align-items: center; justify-content: center; }
+.pc-row--device .pc-media:first-child img { width: 62%; height: auto; object-fit: contain; }
+.pc-row--device .pc-media:first-child:hover img { transform: none; }
 /* the closing line, set like the text under "About project" */
 .pc-punch {
   padding: 0 var(--pad) clamp(100px, 10vw, 150px); text-align: center;

@@ -188,21 +188,24 @@ window.SITE = {
       ],
       contribution: ["Creative Idea & Key Message", "Scripts Co-Creation w/ Vladimir Simić", "Social Media Content"],
       // heroes = a slider on a flat band one screen high, one hero a slide,
-      // the name beside the head like on the visuals (flip: true = head first)
-      // (nameImg = the name as set on the visuals; an item with no src
-      // is an empty slot until its picture arrives); sign = the device, a
-      // cut-out (transparent PNG) centred on one screen; phones = 9:16 visuals
+      // the head big in the middle, the name under it
+      // (nameImg = the name as set on the visuals); device = the screen's
+      // width in two halves: the device (a cut-out) on its colour (bg), a
+      // picture; phones = 9:16 visuals
       // as phone screens on a dark band one screen high; frame = how wide the even band's frame is;
       // squares = 2 + 2. Each fits one screen.
       media: [
         { kind: "heroes", band: "#F27025", items: [
           { src: "assets/img/sp-head-baksuz.png", name: "Baksuz", nameImg: "assets/img/sp-name-baksuz.png", alt: "Baksuz: blue curls, crossed-out eyes" },
           { src: "assets/img/sp-head-putnik.png", name: "Putnik", nameImg: "assets/img/sp-name-putnik.png", alt: "Putnik: a safari hat and a moustache" },
-          { src: "assets/img/sp-head-koleginica.png", name: "Koleginica", nameImg: "assets/img/sp-name-koleginica.png", flip: true, alt: "Koleginica: red hair, spiral eyes" },
-          { src: "assets/img/sp-head-lepa.png", name: "Lepa", nameImg: "assets/img/sp-name-lepa.png", flip: true, alt: "Lepa: big black curls and earrings" } ] },
+          { src: "assets/img/sp-head-koleginica.png", name: "Koleginica", nameImg: "assets/img/sp-name-koleginica.png", alt: "Koleginica: red hair, spiral eyes" },
+          { src: "assets/img/sp-head-lepa.png", name: "Lepa", nameImg: "assets/img/sp-name-lepa.png", alt: "Lepa: big black curls and earrings" } ] },
         { kind: "video" },
-        { kind: "sign", band: "#528AB0", items: [
-          { src: "assets/img/sp-sticker.png", alt: "Ne žali se frizeru na šefa. Potraži novi posao na poslovi.infostud.com" } ] },
+        // the device on the campaign's orange, beside a still from the film
+        // TODO: the still is a stand-in for now
+        { kind: "device", items: [
+          { src: "assets/img/sp-sticker.png", bg: "#F27025", alt: "Ne žali se frizeru na šefa. Potraži novi posao na poslovi.infostud.com" },
+          { src: "assets/img/sp-still-lepa.jpg", alt: "A still from the film: Lepa at the hairdresser's, Sutra dajem otkaz, ne mogu više!" } ] },
         { kind: "phones", band: "#0A0A0A", items: [
           { src: "assets/img/sp-veze.jpg", alt: "Ako su ti veze poznanika prekardašile. Potraži novi posao na poslovi.infostud.com" },
           { src: "assets/img/sp-konj.jpg", alt: "Ako ne želiš da radiš kao konj" },
