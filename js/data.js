@@ -187,15 +187,16 @@ window.SITE = {
         "In each one of them, every person could recognize themselves. Because the frustrations of our heroes were also their own!"
       ],
       contribution: ["Creative Idea & Key Message", "Scripts Co-Creation w/ Vladimir Simić", "Social Media Content"],
-      // heroes = a slider on a flat band one screen high, one hero a slide,
-      // the head big in the middle, the name under it
+      // heroes = a character select on a flat band one screen high: the head
+      // big on the left, four icons on the right, the name under them
+      // (start = the one chosen first: 3 = Lepa)
       // (nameImg = the name as set on the visuals); device = the screen's
       // width in two halves: the device (a cut-out) on its colour (bg), a
       // picture; phones = 9:16 visuals
       // as phone screens on a dark band one screen high; frame = how wide the even band's frame is;
       // squares = 2 + 2. Each fits one screen.
       media: [
-        { kind: "heroes", band: "#F27025", items: [
+        { kind: "heroes", band: "#F27025", start: 3, items: [
           { src: "assets/img/sp-head-baksuz.png", name: "Baksuz", nameImg: "assets/img/sp-name-baksuz.png", alt: "Baksuz: blue curls, crossed-out eyes" },
           { src: "assets/img/sp-head-putnik.png", name: "Putnik", nameImg: "assets/img/sp-name-putnik.png", alt: "Putnik: a safari hat and a moustache" },
           { src: "assets/img/sp-head-koleginica.png", name: "Koleginica", nameImg: "assets/img/sp-name-koleginica.png", alt: "Koleginica: red hair, spiral eyes" },

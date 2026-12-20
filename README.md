@@ -124,7 +124,7 @@ image must be referenced with the exact name it has in `assets/img/`.
 URL, so it points at `https://nirtusbro.github.io/wlajko/…`. If the site
 moves to a custom domain, update that URL in all five pages.
 
-Skrati priču adds more kinds: `heroes` (a slider, one head a slide with its `name` / `nameImg` beside it),
+Skrati priču adds more kinds: `heroes` (a character select: the head big on the left, four icons and the `nameImg` on the right; `start` = the one chosen first),
 `phones` (9:16 visuals as phone screens, on one screen), `squares` (2 + 2), `bleed` (one picture
 the width of the screen) and `device` (two halves the width of the screen: a cut-out on its `bg` colour, a picture).
 Each of them fits one screen. An item
