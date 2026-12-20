@@ -16,7 +16,7 @@ the 15 work cards, project cases and the accolades list.
   `hero` image with the title on it (no `hero` = the project's colours),
   the story under "About project" (`text`), then `media` as rows
   like the Work page (`full`, `pair`, `trio` at one `ratio`; `panel` for
-  small posts on a grey panel; `split` for 2/3 + 1/3 side by side; `phones` for social posts, two by two on a dark band the width of the
+  small posts on a grey panel; `split` for 2/3 + 1/3 side by side; `phones` for social posts in one row on a dark band the width of the
   screen (a `cut` picture, the tongue alone, hangs over the tile's edge); `video` places the case video; `break` adds
   a little space), and `punchline` small at the bottom.
 - **Work page:** projects show as a tight mosaic. The rows are listed in
