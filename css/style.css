@@ -459,15 +459,17 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* an empty slot, until its picture arrives */
 .pc-media--empty { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, rgba(10,10,10,.06) 0 12px, transparent 12px 24px); border: 1px dashed rgba(10,10,10,.3); color: rgba(10,10,10,.55); }
 /* heroes: a character select on a flat band one screen high. The chosen
-   head big on the left; the four in one row on the right, the chosen name
-   under them. The heads are the faces of one drum (--h high, a square
-   prism) that turns about its horizontal axis: one comes in over the top
-   edge as the last goes out at the bottom, never over each other. */
-.pc-heroes { --h: 92svh; position: relative; height: 100svh; padding: 0 var(--pad); overflow: hidden; display: grid; grid-template-columns: 3fr 2fr; align-items: center; column-gap: 3vw; }
-.pc-heroes__stage { position: relative; height: 100%; perspective: 260svh; }
-.pc-heroes__drum { --turn: 0deg; position: absolute; left: 50%; top: 50%; width: calc(var(--h) * 1495 / 1481); height: var(--h); transform: translate(-50%, -50%) translateZ(calc(var(--h) / -2)) rotateX(var(--turn)); transform-style: preserve-3d; transition: transform 1s cubic-bezier(.55, 0, .2, 1); }
-.pc-heroes__head { --f: 0deg; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; visibility: hidden; backface-visibility: hidden; transform: rotateX(var(--f)) translateZ(calc(var(--h) / 2)); }
+   head fills the left (the face matters, the hair may run off the edges);
+   the four in one row on the right, the chosen name under them. The heads
+   sit on one wheel that turns like an old phone's dial: its hub off the
+   screen on the left, a quarter turn a hero, the wheel tilted a little. */
+.pc-heroes { --h: 112svh; --w: calc(var(--h) * 1495 / 1481); --r: calc(var(--h) * .74); position: relative; height: 100svh; padding: 0 var(--pad); overflow: hidden; display: grid; grid-template-columns: 3fr 2fr; align-items: center; column-gap: 3vw; }
+.pc-heroes__stage { position: relative; height: 100%; perspective: 1600px; perspective-origin: 40% 50%; }
+/* the hub: a head's width left of where the face sits, the face a bit above the middle of its picture */
+.pc-heroes__wheel { --turn: 0deg; position: absolute; left: calc(42% - var(--r)); top: calc(50% - var(--h) * .1); width: 0; height: 0; transform: rotateY(-9deg) rotateX(5deg) rotate(var(--turn)); transform-style: preserve-3d; transition: transform 1.15s cubic-bezier(.62, 0, .22, 1.12); }
+.pc-heroes__head { --f: 0deg; position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); max-width: none; visibility: hidden; transform: rotate(var(--f)) translateX(var(--r)); }
 .pc-heroes__head.is-on, .pc-heroes__head.is-in { visibility: visible; }
+.pc-heroes__pick { position: relative; z-index: 2; justify-self: end !important; }
 .pc-heroes__pick { justify-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(16px, 2.4vh, 28px); }
 .pc-heroes__hint { color: var(--paper); opacity: .7; }
 .pc-heroes__icons { display: grid; grid-template-columns: repeat(4, clamp(72px, 6.4vw, 116px)); gap: clamp(8px, .8vw, 14px); }

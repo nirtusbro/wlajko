@@ -558,13 +558,13 @@
       if (r.kind === "break") return `<div class="pc-break" aria-hidden="true"></div>`;
       // heroes: a character select. The chosen head big on the left, the
       // four in one row on the right with the chosen name under them. The
-      // heads sit on one drum that turns (like a revolver's cylinder): the
-      // chosen one comes in over the top edge, the last one goes out at the
-      // bottom, never over each other. `start` = the one chosen first
+      // heads sit on one wheel that turns like an old phone's dial (its hub
+      // off the screen on the left): the chosen one swings in over the top
+      // edge, the last one swings out at the bottom. `start` = the one chosen first
       if (r.kind === "heroes") {
         const on = r.start || 0;
         return `<div class="pc-band pc-heroes" style="background:${r.band}" data-reveal>
-          <div class="pc-heroes__stage"><div class="pc-heroes__drum">${r.items.map((m, i) => `<img class="pc-heroes__head${i === on ? " is-on" : ""}" src="${m.src}" alt="${esc(m.alt)}"${i === on ? "" : ' aria-hidden="true"'}>`).join("")}</div></div>
+          <div class="pc-heroes__stage"><div class="pc-heroes__wheel">${r.items.map((m, i) => `<img class="pc-heroes__head${i === on ? " is-on" : ""}" src="${m.src}" alt="${esc(m.alt)}"${i === on ? "" : ' aria-hidden="true"'}>`).join("")}</div></div>
           <div class="pc-heroes__pick">
             <p class="label pc-heroes__hint">Choose your hero</p>
             <div class="pc-heroes__icons">${r.items.map((m, i) => `<button class="pc-heroes__icon${i === on ? " is-on" : ""}" type="button" aria-pressed="${i === on}" aria-label="${esc(m.name)}"><img src="${m.src}" alt=""></button>`).join("")}</div>
@@ -614,36 +614,38 @@
     document.querySelectorAll(".pc-heroes").forEach(heroSelect);
   }
 
-  // the character select: the heads are faces of one drum. The chosen head
-  // is put on the face just above the front, then the drum turns a quarter:
-  // it comes in over the top edge while the last one goes out at the bottom.
+  // the character select: the heads sit on one wheel, like a phone's dial.
+  // The chosen head is put on the spoke just above the front, then the wheel
+  // turns a quarter: it swings in over the top edge while the last one swings
+  // out at the bottom.
   function heroSelect(el) {
-    const drum = el.querySelector(".pc-heroes__drum");
+    const wheel = el.querySelector(".pc-heroes__wheel");
     const heads = [...el.querySelectorAll(".pc-heroes__head")];
     const icons = [...el.querySelectorAll(".pc-heroes__icon")];
     const names = [...el.querySelectorAll(".pc-heroes__name")];
     let cur = Math.max(0, icons.findIndex((b) => b.classList.contains("is-on")));
-    let turn = 0; // the drum's angle, in degrees
-    const face = (h, deg) => h.style.setProperty("--f", `${deg}deg`);
-    face(heads[cur], 0);
+    let turn = 0; // the wheel's angle, in degrees
+    const spoke = (h, deg) => h.style.setProperty("--f", `${deg}deg`);
+    spoke(heads[cur], 0);
     icons.forEach((btn, i) => btn.addEventListener("click", () => {
       if (i === cur) return;
       heads.forEach((h, k) => { if (k !== cur) h.classList.remove("is-on", "is-in"); });
-      face(heads[i], 90 - turn); // the face above the front
+      spoke(heads[i], -90 - turn); // the spoke above the front
       heads[i].classList.add("is-in"); heads[i].removeAttribute("aria-hidden");
-      void drum.offsetWidth;
-      turn -= 90;
-      drum.style.setProperty("--turn", `${turn}deg`);
+      void wheel.offsetWidth;
+      turn += 90;
+      wheel.style.setProperty("--turn", `${turn}deg`);
       const old = heads[cur];
       old.classList.remove("is-on"); old.classList.add("is-in"); old.setAttribute("aria-hidden", "true");
       heads[i].classList.add("is-on");
       clearTimeout(el._t);
-      el._t = setTimeout(() => heads.forEach((h) => { if (!h.classList.contains("is-on")) h.classList.remove("is-in"); }), 1100);
+      el._t = setTimeout(() => heads.forEach((h) => { if (!h.classList.contains("is-on")) h.classList.remove("is-in"); }), 1400);
       icons.forEach((b, k) => { b.classList.toggle("is-on", k === i); b.setAttribute("aria-pressed", String(k === i)); });
       names.forEach((n, k) => { n.classList.toggle("is-on", k === i); n.toggleAttribute("aria-hidden", k !== i); });
       cur = i;
     }));
   }
+
 
 
 
