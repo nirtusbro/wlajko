@@ -125,9 +125,8 @@ window.SITE = {
       // The materials, row by row, like the Work page: full = one wide,
       // pair / trio = side by side at the same height (ratio = their shape),
       // panel = small pieces (posts) side by side on a grey panel,
-      // phones = social posts as cards side by side on a dark panel; a card
-      // with `text` is white (label, big line, the picture below), without
-      // it the picture alone; pictures always show whole,
+      // phones = social posts side by side on a dark panel, rounded,
+      // pictures always whole,
       // video = the case video, break = a little extra space.
       media: [
         { kind: "pair", ratio: "4/3", items: [
@@ -152,9 +151,9 @@ window.SITE = {
           { src: "assets/img/magazine.jpg", alt: "Print: a magazine spread with a ribbon bookmark" } ] },
         { kind: "phones", items: [
           { src: "assets/img/tongue-briefs.jpg", alt: "Social post: dirty briefs on a tongue" },
-          { src: "assets/img/tongue-sneakers.jpg", alt: "Social post: a dirty sneaker on a tongue", label: "EXIT Festival", text: "Da li znaš odakle dolazi tvoja roba?" },
+          { src: "assets/img/tongue-sneakers.jpg", alt: "Social post: a dirty sneaker on a tongue" },
           { src: "assets/img/tongue-poop.jpg", alt: "Social post: poop on a tongue" },
-          { src: "assets/img/tongue-stain.jpg", alt: "Social post: a dark stain on a tongue", label: "#stayclean", text: "Do you know where your drugs come from?" } ] },
+          { src: "assets/img/tongue-stain.jpg", alt: "Social post: a dark stain on a tongue" } ] },
         { kind: "full", ratio: "1440/808", items: [
           { src: "assets/img/case-board.jpg", alt: "Case board: the website and the buzz around the campaign" } ] }
       ]

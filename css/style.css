@@ -421,15 +421,10 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-row--panel { display: flex; justify-content: center; gap: clamp(16px, 2vw, 32px); padding: clamp(40px, 5vw, 80px) 0; border-radius: 4px; background: #1a1a1a; }
 .pc-row--panel .pc-media { width: clamp(240px, 24vw, 360px); }
 .pc-row--panel .pc-media:hover img { transform: none; }
-/* social posts as cards on a dark panel: a picture alone, or a white card
-   with a label and a big line over the picture; pictures always whole */
+/* social posts side by side on a dark panel, rounded, pictures whole */
 .pc-phones { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 2vw, 32px); padding: clamp(64px, 8vw, 128px) clamp(20px, 3vw, 48px); border-radius: 4px; background: #0b0b0b; }
-.pc-phone { flex: 1 1 0; max-width: 340px; margin: 0; overflow: hidden; border-radius: clamp(14px, 1.6vw, 24px); background: var(--paper); color: #0b0b0b; }
+.pc-phone { flex: 1 1 0; max-width: 340px; margin: 0; overflow: hidden; border-radius: clamp(14px, 1.6vw, 24px); }
 .pc-phone img { display: block; width: 100%; height: auto; }
-.pc-phone--text { padding: 0 0 clamp(10px, 1vw, 14px); }
-.pc-phone__label { margin: clamp(18px, 1.8vw, 26px) clamp(14px, 1.4vw, 20px) 0; font: 800 clamp(9px, .8vw, 12px)/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; }
-.pc-phone__line { margin: clamp(10px, 1vw, 14px) clamp(14px, 1.4vw, 20px) clamp(16px, 1.6vw, 24px); font: 500 clamp(17px, 1.75vw, 26px)/1.08 var(--f-body); letter-spacing: -.01em; }
-.pc-phone--text img { width: calc(100% - 2 * clamp(10px, 1vw, 14px)); margin: 0 auto; border-radius: clamp(8px, .9vw, 14px); }
 
 .pc-punch {
   padding: 0 var(--pad) clamp(100px, 10vw, 150px); text-align: center;

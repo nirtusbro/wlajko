@@ -551,10 +551,8 @@
     </aside>`;
     const misc = p.items ? `<div class="pc-misc">${p.items.map((it) => `<div class="pc-misc__item" data-reveal><p class="wk-small">${esc(it.client)}</p><h3>${esc(it.title)}</h3></div>`).join("")}</div>` : "";
 
-    // a social post card: the picture alone, or a white card with a line over the picture
-    const phone = (m) => m.text
-      ? `<figure class="pc-phone pc-phone--text" data-reveal><p class="pc-phone__label">${esc(m.label || "")}</p><p class="pc-phone__line">${esc(m.text)}</p><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`
-      : `<figure class="pc-phone" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`;
+    // a social post: the whole picture, rounded
+    const phone = (m) => `<figure class="pc-phone" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`;
 
     let videoUsed = false;
     const rows = (p.media || []).map((r) => {
