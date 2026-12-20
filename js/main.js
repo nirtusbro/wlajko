@@ -551,8 +551,8 @@
     </aside>`;
     const misc = p.items ? `<div class="pc-misc">${p.items.map((it) => `<div class="pc-misc__item" data-reveal><p class="wk-small">${esc(it.client)}</p><h3>${esc(it.title)}</h3></div>`).join("")}</div>` : "";
 
-    // a social post: the whole picture, rounded
-    const phone = (m) => `<figure class="pc-phone" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`;
+    // a social post: the tile shows the top of the picture, the tongue (cut out) hangs over its edge
+    const phone = (m) => `<figure class="pc-phone${m.cut ? " has-cut" : ""}" data-reveal><div class="pc-phone__clip"><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></div>${m.cut ? `<img class="pc-phone__cut" src="${m.cut}" alt="" loading="lazy">` : ""}</figure>`;
 
     let videoUsed = false;
     const rows = (p.media || []).map((r) => {

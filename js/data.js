@@ -126,7 +126,8 @@ window.SITE = {
       // pair / trio = side by side at the same height (ratio = their shape),
       // panel = small pieces (posts) side by side on a grey panel,
       // phones = social posts two by two on a dark band the width of the
-      // screen, rounded, pictures always whole,
+      // screen; the tile shows the top of the picture and `cut` (the tongue
+      // alone, transparent around it) hangs out over the tile's lower edge,
       // split = two side by side, 2/3 + 1/3 (ratio = the wide one's shape),
       // video = the case video, break = a little extra space.
       media: [
@@ -145,17 +146,17 @@ window.SITE = {
           { src: "assets/img/web-peach.jpg", alt: "stayclean.rs: an interactive screen" },
           { src: "assets/img/web-info.jpg", alt: "stayclean.rs: Now seriously #stayclean, the info page" } ] },
         { kind: "break" },
-        { kind: "split", ratio: "1672/941", items: [
+        { kind: "pair", ratio: "4/3", items: [
           { src: "assets/img/ooh-citylight.jpg", alt: "Ambient OOH: a citylight asks Do you know where your drugs come from? Look here, a peephole." },
           { src: "assets/img/ooh-peephole-eye.jpg", alt: "Through the peephole: a hairy behind. #stayclean" } ] },
         { kind: "pair", ratio: "16/9", items: [
           { src: "assets/img/toilet.jpg", alt: "Ambient: the question printed inside a toilet bowl" },
           { src: "assets/img/magazine.jpg", alt: "Print: a magazine spread with a ribbon bookmark" } ] },
         { kind: "phones", items: [
-          { src: "assets/img/tongue-briefs.jpg", alt: "Social post: dirty briefs on a tongue" },
-          { src: "assets/img/tongue-sneakers.jpg", alt: "Social post: a dirty sneaker on a tongue" },
-          { src: "assets/img/tongue-poop.jpg", alt: "Social post: poop on a tongue" },
-          { src: "assets/img/tongue-stain.jpg", alt: "Social post: a dark stain on a tongue" } ] },
+          { src: "assets/img/tongue-briefs.jpg", cut: "assets/img/tongue-briefs-cut.webp", alt: "Social post: dirty briefs on a tongue" },
+          { src: "assets/img/tongue-sneakers.jpg", cut: "assets/img/tongue-sneakers-cut.webp", alt: "Social post: a dirty sneaker on a tongue" },
+          { src: "assets/img/tongue-poop.jpg", cut: "assets/img/tongue-poop-cut.webp", alt: "Social post: poop on a tongue" },
+          { src: "assets/img/tongue-stain.jpg", cut: "assets/img/tongue-stain-cut.webp", alt: "Social post: a dark stain on a tongue" } ] },
         { kind: "full", ratio: "1440/808", items: [
           { src: "assets/img/case-board.jpg", alt: "Case board: the website and the buzz around the campaign" } ] }
       ]
