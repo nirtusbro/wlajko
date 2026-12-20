@@ -180,7 +180,7 @@ window.SITE = {
       slug: "skrati-pricu", client: "poslovi.infostud", title: "Skrati priču", local: "Skrati priču",
       size: "mid", shape: "rect", bg: "#0A0A0A", fg: "#D1FF00",
       video: { label: "VIDEO", embed: "https://www.youtube.com/embed/52K5DzW8d0U?rel=0" },
-      // no hero picture: the hero is the project's colours
+      hero: "assets/img/sp-hero.jpg",
       text: [
         "We often choose not to bother our family and friends with problems at work. But, there are people around whom we feel free to talk about anything, even jobs – our hairdressers.",
         "Based on this insight, we created a campaign Skrati priču / Cut the Talk featuring 4 inspiring characters & stories based on true events for the leading employment website in Serbia.",
