@@ -433,7 +433,9 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* a colour band behind a row, the width of the screen */
 .pc-band { width: 100vw; margin-left: calc(50% - 50vw); padding: clamp(48px, 6vw, 96px) var(--pad); }
 .pc-band--wide { padding-inline: clamp(16px, 2vw, 32px); }
-.pc-band--even { padding: clamp(16px, 2vw, 32px); }
+.pc-band--even { --even: clamp(16px, 2vw, 32px); padding: var(--even); }
+/* the whole band, frame included, fits one screen */
+.pc-band--even > .pc-row--full { width: min(100%, calc((100svh - 2 * var(--even)) * 16 / 9)); margin: 0 auto; }
 /* the site's screens: two, then three under them */
 .pc-row--web { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .pc-row--web .pc-media { grid-column: span 2; aspect-ratio: 16 / 9; }
