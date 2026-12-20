@@ -505,17 +505,14 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-quad__tile > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* the halves and the film under them are one piece */
 .pc-quad--halves + .pc-video { margin-top: calc(-1 * var(--gap)); }
-/* a quad whose pictures are bordered the way the posts are: a 12px edge in
-   the campaign's orange. The pictures overlap by one border, so a line
-   between two of them is one line, as thick as the outer edge. The picture inside the border
-   keeps 16:9, so the subtitles of the stills are never cut */
-.pc-quad--framed { --b: 12px;
-  --w: min(calc((100vw + var(--b)) / 2), calc(((100svh + var(--b)) / 2 - 2 * var(--b)) * 16 / 9 + 2 * var(--b)));
-  height: auto; grid-template: auto auto / var(--w) calc(var(--w) - var(--b)); justify-content: center; gap: 0; }
-.pc-quad--framed .pc-quad__cell { box-sizing: content-box; width: calc(var(--w) - 2 * var(--b)); aspect-ratio: 16 / 9;
-  border: var(--b) solid #F27025; border-radius: 0; }
-.pc-quad--framed .pc-quad__cell:nth-child(2n) { margin-left: calc(-1 * var(--b)); }
-.pc-quad--framed .pc-quad__cell:nth-child(n+3) { margin-top: calc(-1 * var(--b)); }
+/* a quad whose pictures are bordered the way the posts are: every picture
+   has its own 12px frame, the same on all four sides, lime and orange
+   crosswise; the frames touch in the middle. Edge to edge; the picture
+   keeps 16:9 unless that would be taller than half the screen */
+.pc-quad--framed { --b: 12px; height: auto; grid-template: auto auto / 1fr 1fr; gap: 0; }
+.pc-quad--framed .pc-quad__cell { box-sizing: border-box; height: min(calc((50vw - 2 * var(--b)) * 9 / 16 + 2 * var(--b)), 50svh);
+  border: var(--b) solid #E5FF6A; border-radius: 0; }
+.pc-quad--framed .pc-quad__cell:nth-child(2), .pc-quad--framed .pc-quad__cell:nth-child(3) { border-color: #F27025; }
 /* joined to the band under it */
 .pc-quad--join + .pc-band { margin-top: calc(-1 * var(--gap)); }
 /* a quarter left empty for now */
