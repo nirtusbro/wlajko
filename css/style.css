@@ -386,7 +386,8 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-hero__sub i { font-style: normal; color: var(--pink); padding: 0 .3em; }
 .pc-hero:not(.pc-hero--image) .pc-hero__sub i { color: inherit; }
 
-.pc-video { aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: #1a1a1a; }
+/* the case video: the width of the screen */
+.pc-video { width: 100vw; margin-left: calc(50% - 50vw); aspect-ratio: 16 / 9; overflow: hidden; background: #1a1a1a; }
 .pc-video iframe { display: block; width: 100%; height: 100%; border: 0; }
 .pc-break { height: clamp(40px, 5vw, 80px); }
 
@@ -433,7 +434,8 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-row--web .pc-media:nth-child(-n+2) { grid-column: span 3; }
 /* key visuals: two side by side (4:3) and a wide one under them (1920:840);
    the block and its band fit one screen */
-.pc-row--kvs { grid-template-columns: 1fr 1fr; width: min(100%, calc((100svh - 2 * clamp(48px, 6vw, 96px) - .625 * var(--gap)) / .8125)); margin: 0 auto; }
+.pc-band:has(> .pc-row--kvs) { --kv-pad: clamp(24px, 3vw, 48px); padding-block: var(--kv-pad); }
+.pc-row--kvs { --kv-pad: clamp(24px, 3vw, 48px); grid-template-columns: 1fr 1fr; width: min(100%, calc((100svh - 2 * var(--kv-pad) - .625 * var(--gap)) / .8125)); margin: 0 auto; }
 .pc-row--kvs .pc-media { aspect-ratio: 4 / 3; }
 .pc-row--kvs .pc-media:nth-child(3) { grid-column: 1 / -1; aspect-ratio: 1920 / 840; }
 /* OOH: the width of the screen; citylight over the peephole on the left

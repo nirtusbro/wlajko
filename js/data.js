@@ -134,7 +134,7 @@ window.SITE = {
       // band = a colour behind the row, the width of the screen, to set
       // segments apart (wide: true = the row almost to the screen's edges).
       media: [
-        { kind: "kvs", band: "var(--forest)", items: [
+        { kind: "kvs", band: "#FFFFFF", items: [
           { src: "assets/img/kv-briefs.jpg", alt: "Key visual with dirty briefs: Do you know where your drugs come from?" },
           { src: "assets/img/kv-butt.jpg", alt: "Key visual: Da li znaš odakle dolazi tvoja roba?" },
           { src: "assets/img/kv-sneakers.jpg", alt: "Key visual with dirty sneakers: Da li znaš odakle dolazi tvoja roba?" } ] },
@@ -152,7 +152,7 @@ window.SITE = {
         // TODO: toilet.jpg ("the question printed inside a toilet bowl") is out of the layout for now
         { kind: "screen", items: [
           { src: "assets/img/tongues.jpg", alt: "Social posts: briefs, a sneaker, poop and a dark stain on tongues" } ] },
-        { kind: "full", ratio: "1440/808", band: "var(--paper)", items: [
+        { kind: "full", ratio: "16/9", band: "var(--paper)", items: [
           { src: "assets/img/case-board.jpg", alt: "Case board: the website and the buzz around the campaign" } ] }
       ]
     },
