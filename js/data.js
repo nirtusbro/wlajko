@@ -210,8 +210,8 @@ window.SITE = {
           { src: "assets/img/sp-sticker.png", bg: "#F27025", alt: "Ne žali se frizeru na šefa. Potraži novi posao na poslovi.infostud.com" },
           { src: "assets/img/sp-still-lepa.jpg", alt: "A still from the film: Lepa at the hairdresser's, Sutra dajem otkaz, ne mogu više!" },
           { bg: "#0A0A0A", phones: true, pair: [
-            { src: "assets/img/sp-konj-nocta.jpg", alt: "Ako ne želiš da radiš kao konj" },
-            { src: "assets/img/sp-petlovi-nocta.jpg", alt: "Ako ne želiš da ustaješ sa petlovima" } ] },
+            { src: "assets/img/sp-veze-nocta.jpg", alt: "Ako su ti veze poznanika prekardašile" },
+            { src: "assets/img/sp-mirises-nocta.jpg", alt: "Ako ne „mirišeš“ kolege u kancelariji" } ] },
           { src: "assets/img/sp-putnik-pattern.jpg", alt: "Putnik's head again and again on blue" } ] },
         { kind: "full", ratio: "1673/940", band: "#82C6F8", even: true, frame: "clamp(40px, 5vw, 96px)", items: [
           { src: "assets/img/sp-frizer.jpg", alt: "The hairdresser in his salon, leaning on the chair" } ] },
