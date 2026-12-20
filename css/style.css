@@ -479,7 +479,6 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-phone__bar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 4.2cqi 8cqi 0 9cqi; color: #fff; font: 600 4.4cqi/1 -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: .01em; }
 .pc-phone__bar svg { width: 15cqi; height: auto; fill: currentColor; }
 .pc-phone__bar svg rect:last-child { fill: currentColor; }
-.pc-phone__home { background: var(--ink); }
 .pc-phone__home { position: absolute; left: 50%; bottom: 2.4cqi; width: 36cqi; height: 1.3cqi; margin-left: -18cqi; border-radius: 1cqi; background: #fff; }
 /* square visuals, 2 + 2, the band fits one screen */
 .pc-band:has(> .pc-row--squares) { padding-block: clamp(24px, 3vw, 48px); }
@@ -494,9 +493,11 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-quad__cell { position: relative; margin: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .pc-quad__cell > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pc-quad__cell--sign > img { position: static; width: 54%; height: 82%; object-fit: contain; }
-/* the pair as on a phone mock-up board: two 9:16 tiles, small in the dark */
+/* the pair as on a phone mock-up board: two 9:16 phone screens (round
+   corners, status bar, home bar), small in the dark */
 .pc-quad__cell--pair { gap: 3.6%; }
-.pc-quad__cell--pair > img { position: static; width: auto; height: 72%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 4px; }
+.pc-quad__phone { position: relative; margin: 0; height: 72%; aspect-ratio: 9 / 16; overflow: hidden; container-type: inline-size; border-radius: 11% / 6.2%; }
+.pc-quad__phone > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* the closing line, set like the text under "About project" */
 .pc-punch {
   padding: 0 var(--pad) clamp(100px, 10vw, 150px); text-align: center;
