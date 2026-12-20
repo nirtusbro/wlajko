@@ -132,14 +132,15 @@ window.SITE = {
       // screen = one picture on a dark band the width and height of the screen,
       // video = the case video, break = a little extra space.
       // band = a colour behind the row, the width of the screen, to set
-      // segments apart (wide: true = the row almost to the screen's edges).
+      // segments apart (wide: true = the row almost to the screen's edges;
+      // closing: true = the punchline sits in this band, under the row).
       media: [
         { kind: "kvs", band: "#FFFFFF", items: [
           { src: "assets/img/kv-briefs.jpg", alt: "Key visual with dirty briefs: Do you know where your drugs come from?" },
           { src: "assets/img/kv-butt.jpg", alt: "Key visual: Da li znaš odakle dolazi tvoja roba?" },
           { src: "assets/img/kv-sneakers.jpg", alt: "Key visual with dirty sneakers: Da li znaš odakle dolazi tvoja roba?" } ] },
         { kind: "video" },
-        { kind: "web", band: "var(--pink)", wide: true, items: [
+        { kind: "web", band: "var(--lime)", wide: true, items: [
           { src: "assets/img/web-pills.jpg", alt: "stayclean.rs: a cartoon body drops pills" },
           { src: "assets/img/web-sneakers.jpg", alt: "stayclean.rs: sneakers with tongues" },
           { src: "assets/img/web-comb.jpg", alt: "stayclean.rs: combing through briefs" },
@@ -152,7 +153,7 @@ window.SITE = {
         // TODO: toilet.jpg ("the question printed inside a toilet bowl") is out of the layout for now
         { kind: "screen", items: [
           { src: "assets/img/tongues.jpg", alt: "Social posts: briefs, a sneaker, poop and a dark stain on tongues" } ] },
-        { kind: "full", ratio: "16/9", band: "var(--paper)", items: [
+        { kind: "full", ratio: "16/9", band: "var(--lime)", closing: true, items: [
           { src: "assets/img/case-board.jpg", alt: "Case board: the website and the buzz around the campaign" } ] }
       ]
     },

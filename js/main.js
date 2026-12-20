@@ -551,7 +551,8 @@
     </aside>`;
     const misc = p.items ? `<div class="pc-misc">${p.items.map((it) => `<div class="pc-misc__item" data-reveal><p class="wk-small">${esc(it.client)}</p><h3>${esc(it.title)}</h3></div>`).join("")}</div>` : "";
 
-    let videoUsed = false;
+    const punch = p.punchline ? `<p class="pc-punch" data-reveal>${esc(p.punchline[0])} <span>${esc(p.punchline[1])}</span></p>` : "";
+    let videoUsed = false, punchUsed = false;
     const rows = (p.media || []).map((r) => {
       if (r.kind === "video") { videoUsed = true; return video; }
       if (r.kind === "break") return `<div class="pc-break" aria-hidden="true"></div>`;
@@ -559,12 +560,13 @@
       const row = `<div class="wk-row pc-row pc-row--${r.kind}" style="--n:${r.items.length}">${r.items.map((m) =>
         `<figure class="pc-media"${r.ratio ? ` style="aspect-ratio:${r.ratio}"` : ""} data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`).join("")}</div>`;
       // a colour band behind the row sets the segment apart
-      return r.band ? `<div class="pc-band${r.wide ? " pc-band--wide" : ""}" style="background:${r.band}">${row}</div>` : row;
+      // `closing: true` sets the punchline inside this row's band, under it
+      const close = r.closing && punch ? ((punchUsed = true), punch) : "";
+      return r.band ? `<div class="pc-band${r.wide ? " pc-band--wide" : ""}${close ? " pc-band--closing" : ""}" style="background:${r.band}">${row}${close}</div>` : row + close;
     }).join("");
     // a video the media rows don't place goes first
     const media = (videoUsed || !video ? "" : video) + rows;
 
-    const punch = p.punchline ? `<p class="pc-punch" data-reveal>${esc(p.punchline[0])} <span>${esc(p.punchline[1])}</span></p>` : "";
 
     $("#app").innerHTML = `
       ${nav(heroDark ? "light" : "")}
@@ -579,7 +581,7 @@
         <section class="pc-body">${story}${side}</section>
         ${misc}
         ${media ? `<div class="wk-grid pc-grid">${media}</div>` : ""}
-        ${punch}
+        ${punchUsed ? "" : punch}
       </main>
       <a class="pc-next" href="${projectUrl(next.slug)}">
         <span class="wk-small">Next project <i>•</i> ${esc(next.client)}</span>
