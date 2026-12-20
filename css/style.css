@@ -334,6 +334,8 @@ body[data-page="work"] { background: var(--ink); color: var(--paper); }
   transition: transform .6s var(--ease);
 }
 .tile__label i { font-style: normal; font-size: .7em; color: var(--pink); }
+/* the name in Serbian after the English one, split by a lime slash */
+.tile__label b { font-weight: inherit; color: var(--lime); }
 
 /* hover: zoom in, lift the label, dim the rest */
 .tile:hover .tile__media img, .tile:hover .tile__media span,

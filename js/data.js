@@ -177,7 +177,8 @@ window.SITE = {
       text: [], contribution: [], media: []
     },
     {
-      slug: "skrati-pricu", client: "poslovi.infostud", title: "Cut the Talk", local: "Skrati priču", localAbove: true,
+      slug: "skrati-pricu", client: "poslovi.infostud", title: "Cut the Talk", local: "Skrati priču", localAbove: true, labelLocal: true,
+      cover: "assets/img/sp-cover.jpg",
       size: "mid", shape: "rect", bg: "#0A0A0A", fg: "#D1FF00",
       video: { label: "VIDEO", embed: "https://www.youtube.com/embed/52K5DzW8d0U?rel=0" },
       hero: "assets/img/sp-hero.jpg",

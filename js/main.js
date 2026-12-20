@@ -449,7 +449,7 @@
     // a black card would vanish on the black page: it gets a dark grey
     return `<a class="tile tile--${kind}" href="${projectUrl(p.slug)}" data-reveal>
       <div class="tile__media" style="background:${/^#0a0a0a$/i.test(p.bg) ? "#1a1a1a" : p.bg};color:${p.fg}">${face}</div>
-      <p class="tile__label">${esc(p.client)}<i>•</i>${esc(p.title)}</p>
+      <p class="tile__label">${esc(p.client)}<i>•</i>${esc(p.title)}${p.labelLocal ? `<b>/</b>${esc(p.local)}` : ""}</p>
     </a>`;
   }
 
