@@ -458,20 +458,20 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 
 /* an empty slot, until its picture arrives */
 .pc-media--empty { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, rgba(10,10,10,.06) 0 12px, transparent 12px 24px); border: 1px dashed rgba(10,10,10,.3); color: rgba(10,10,10,.55); }
-/* heroes: four heads, 2 + 2, on a flat band one screen high; each name
-   beside its head like on the visuals (names out, heads in), the chins on one line */
-.pc-band:has(> .pc-row--heroes) { --hp: clamp(32px, 4vw, 64px); height: 100svh; padding: var(--hp); display: flex; align-items: center; justify-content: center; }
-.pc-row--heroes { grid-template-columns: 1fr 1fr; column-gap: clamp(24px, 3vw, 56px); row-gap: clamp(12px, 2vh, 28px); width: min(100%, calc((100svh - 2 * var(--hp) - 2vh) / 1.16 * 2 + 3vw)); margin: 0 auto; }
-.pc-hero-card { container-type: inline-size; display: grid; grid-template-columns: 42fr 58fr; align-items: center; column-gap: 4cqi; }
-.pc-row--heroes .pc-media { aspect-ratio: 623 / 617; background: none; border-radius: 0; overflow: visible; }
-.pc-row--heroes .pc-media:hover img { transform: none; }
-.pc-hero-card:nth-child(odd) .pc-media { order: 2; }
-.pc-hero-card:nth-child(odd) { grid-template-columns: 42fr 58fr; }
-.pc-hero-card:nth-child(even) { grid-template-columns: 58fr 42fr; }
-.pc-hero-card:nth-child(odd) .pc-hero-card__name--img { justify-self: end; }
-.pc-hero-card__name { font-family: var(--f-cond); text-transform: uppercase; font-size: clamp(20px, 1.8vw, 28px); line-height: 1; color: var(--ink); }
-/* the name as set on the visuals: same cap height for all four, level with the face */
-.pc-hero-card__name--img { display: block; height: 7cqi; width: auto; margin-top: 14cqi; }
+/* heroes: a slider on a flat band one screen high, one hero a slide;
+   the name beside the head as on the visuals, quiet arrows like "Scroll ↓" */
+.pc-heroes { position: relative; height: 100svh; padding: 0; overflow: hidden; }
+.pc-heroes__track { display: flex; height: 100%; transition: transform .9s var(--ease); }
+.pc-heroes__slide { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; gap: 6vw; }
+.pc-heroes__slide--flip .pc-heroes__head { order: -1; }
+.pc-heroes__head { display: block; height: 64svh; width: auto; }
+/* level with the face (the head picture has its hair above) */
+.pc-heroes__name { display: block; height: 10.5svh; width: auto; margin-top: 17svh; }
+.pc-heroes__nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; padding: 16px 0; border: 0; background: none; color: var(--paper); opacity: .7; cursor: pointer; transition: opacity .3s; }
+.pc-heroes__nav:hover, .pc-heroes__nav:focus-visible { opacity: 1; }
+.pc-heroes__nav--prev { left: var(--pad); }
+.pc-heroes__nav--next { right: var(--pad); }
+.pc-heroes__count { position: absolute; left: 0; right: 0; bottom: 24px; text-align: center; color: var(--paper); opacity: .7; }
 /* 9:16 visuals as phone screens on a dark band one screen high */
 .pc-band:has(> .pc-row--phones) { height: 100svh; display: flex; align-items: center; justify-content: center; }
 .pc-row--phones { --ph: min(calc(72svh * 9 / 16), calc((100vw - 2 * var(--pad) - 3 * clamp(24px, 3vw, 56px)) / 4)); grid-template-columns: repeat(4, var(--ph)); column-gap: clamp(24px, 3vw, 56px); justify-content: center; }
@@ -480,8 +480,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-phone__bar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 4.2cqi 8cqi 0 9cqi; color: #fff; font: 600 4.4cqi/1 -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: .01em; }
 .pc-phone__bar svg { width: 15cqi; height: auto; fill: currentColor; }
 .pc-phone__bar svg rect:last-child { fill: currentColor; }
-.pc-phone--light .pc-phone__bar { color: var(--ink); }
-.pc-phone--light .pc-phone__home { background: var(--ink); }
+.pc-phone__home { background: var(--ink); }
 .pc-phone__home { position: absolute; left: 50%; bottom: 2.4cqi; width: 36cqi; height: 1.3cqi; margin-left: -18cqi; border-radius: 1cqi; background: #fff; }
 /* square visuals, 2 + 2, the band fits one screen */
 .pc-band:has(> .pc-row--squares) { padding-block: clamp(24px, 3vw, 48px); }

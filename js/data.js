@@ -187,27 +187,26 @@ window.SITE = {
         "In each one of them, every person could recognize themselves. Because the frustrations of our heroes were also their own!"
       ],
       contribution: ["Creative Idea & Key Message", "Scripts Co-Creation w/ Vladimir Simić", "Social Media Content"],
-      // heroes = four heads, 2 + 2, on a flat band one screen high, each name
-      // beside its head like on the visuals
+      // heroes = a slider on a flat band one screen high, one hero a slide,
+      // the name beside the head like on the visuals (flip: true = head first)
       // (nameImg = the name as set on the visuals; an item with no src
       // is an empty slot until its picture arrives); sign = the device, a
       // cut-out (transparent PNG) centred on one screen; phones = 9:16 visuals
-      // as phone screens on a dark band one screen high (light: true = a
-      // dark status bar, for a light frame); frame = how wide the even band's frame is;
+      // as phone screens on a dark band one screen high; frame = how wide the even band's frame is;
       // squares = 2 + 2. Each fits one screen.
       media: [
         { kind: "heroes", band: "#F27025", items: [
           { src: "assets/img/sp-head-baksuz.png", name: "Baksuz", nameImg: "assets/img/sp-name-baksuz.png", alt: "Baksuz: blue curls, crossed-out eyes" },
-          { src: "assets/img/sp-head-koleginica.png", name: "Koleginica", nameImg: "assets/img/sp-name-koleginica.png", alt: "Koleginica: red hair, spiral eyes" },
           { src: "assets/img/sp-head-putnik.png", name: "Putnik", nameImg: "assets/img/sp-name-putnik.png", alt: "Putnik: a safari hat and a moustache" },
-          { src: "assets/img/sp-head-lepa.png", name: "Lepa", nameImg: "assets/img/sp-name-lepa.png", alt: "Lepa: big black curls and earrings" } ] },
+          { src: "assets/img/sp-head-koleginica.png", name: "Koleginica", nameImg: "assets/img/sp-name-koleginica.png", flip: true, alt: "Koleginica: red hair, spiral eyes" },
+          { src: "assets/img/sp-head-lepa.png", name: "Lepa", nameImg: "assets/img/sp-name-lepa.png", flip: true, alt: "Lepa: big black curls and earrings" } ] },
         { kind: "video" },
-        { kind: "sign", band: "#E6FF6B", items: [
+        { kind: "sign", band: "#528AB0", items: [
           { src: "assets/img/sp-sticker.png", alt: "Ne žali se frizeru na šefa. Potraži novi posao na poslovi.infostud.com" } ] },
         { kind: "phones", band: "#0A0A0A", items: [
           { src: "assets/img/sp-veze.jpg", alt: "Ako su ti veze poznanika prekardašile. Potraži novi posao na poslovi.infostud.com" },
-          { src: "assets/img/sp-konj.jpg", light: true, alt: "Ako ne želiš da radiš kao konj" },
-          { src: "assets/img/sp-petlovi.jpg", light: true, alt: "Ako ne želiš da ustaješ sa petlovima" },
+          { src: "assets/img/sp-konj.jpg", alt: "Ako ne želiš da radiš kao konj" },
+          { src: "assets/img/sp-petlovi.jpg", alt: "Ako ne želiš da ustaješ sa petlovima" },
           { src: "assets/img/sp-mirises.jpg", alt: "Ako ne „mirišeš“ kolege u kancelariji" } ] },
         { kind: "full", ratio: "1673/940", band: "#82C6F8", even: true, frame: "clamp(40px, 5vw, 96px)", items: [
           { src: "assets/img/sp-frizer.jpg", alt: "The hairdresser in his salon, leaning on the chair" } ] },

@@ -556,18 +556,27 @@
     const rows = (p.media || []).map((r) => {
       if (r.kind === "video") { videoUsed = true; return video; }
       if (r.kind === "break") return `<div class="pc-break" aria-hidden="true"></div>`;
+      // heroes: a slider, one hero a slide (head and name side by side, as on
+      // the visuals; flip = the head first), quiet arrows left and right
+      if (r.kind === "heroes") {
+        const pad = (n) => String(n).padStart(2, "0");
+        return `<div class="pc-band pc-heroes" style="background:${r.band}" data-reveal>
+          <div class="pc-heroes__track">${r.items.map((m, i) => `<div class="pc-heroes__slide${m.flip ? " pc-heroes__slide--flip" : ""}"${i ? ' aria-hidden="true"' : ""}>
+            <img class="pc-heroes__name" src="${m.nameImg}" alt="${esc(m.name)}">
+            <img class="pc-heroes__head" src="${m.src}" alt="${esc(m.alt)}" loading="lazy">
+          </div>`).join("")}</div>
+          <button class="label pc-heroes__nav pc-heroes__nav--prev" type="button" aria-label="Previous hero">← Prev</button>
+          <button class="label pc-heroes__nav pc-heroes__nav--next" type="button" aria-label="Next hero">Next →</button>
+          <p class="label pc-heroes__count"><span>01</span> / ${pad(r.items.length)}</p>
+        </div>`;
+      }
       if (r.kind === "screen") return `<figure class="pc-screen" data-reveal><img src="${r.items[0].src}" alt="${esc(r.items[0].alt)}" loading="lazy"></figure>`;
-      // an item with no src is an empty slot until its picture arrives;
-      // `name` sets a caption under the picture (heroes)
       // a phone's status bar and home indicator over a 9:16 visual
       const PHONE_BAR = `<span class="pc-phone__bar" aria-hidden="true"><b>9:45</b><svg viewBox="0 0 54 12"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="6" width="3" height="6" rx=".6"/><rect x="10" y="3.5" width="3" height="8.5" rx=".6"/><rect x="15" y="1" width="3" height="11" rx=".6"/><path d="M28 4.2a8 8 0 0 1 10 0l-1.3 1.4a6 6 0 0 0-7.4 0zM30.3 6.8a4.6 4.6 0 0 1 5.4 0L33 9.6z"/><rect x="41.5" y=".8" width="11" height="10.4" rx="2.6"/></svg></span><span class="pc-phone__home" aria-hidden="true"></span>`;
-      const fig = (m) => {
-        const card = m.name && r.kind === "heroes";
-        const pic = `<figure class="pc-media${m.src ? "" : " pc-media--empty"}${m.light ? " pc-phone--light" : ""}"${r.ratio ? ` style="aspect-ratio:${r.ratio}"` : ""}${card ? "" : " data-reveal"}>${m.src
-          ? `<img src="${m.src}" alt="${esc(m.alt)}" loading="lazy">${r.kind === "phones" ? PHONE_BAR : ""}`
-          : `<span class="wk-small">${esc(m.name || m.alt)}</span>`}</figure>`;
-        return card ? `<div class="pc-hero-card" data-reveal>${pic}${m.nameImg ? `<img class="pc-hero-card__name pc-hero-card__name--img" src="${m.nameImg}" alt="${esc(m.name)}" loading="lazy">` : `<p class="pc-hero-card__name">${esc(m.name)}</p>`}</div>` : pic;
-      };
+      // an item with no src is an empty slot until its picture arrives
+      const fig = (m) => `<figure class="pc-media${m.src ? "" : " pc-media--empty"}"${r.ratio ? ` style="aspect-ratio:${r.ratio}"` : ""} data-reveal>${m.src
+        ? `<img src="${m.src}" alt="${esc(m.alt)}" loading="lazy">${r.kind === "phones" ? PHONE_BAR : ""}`
+        : `<span class="wk-small">${esc(m.name || m.alt)}</span>`}</figure>`;
       const row = `<div class="wk-row pc-row pc-row--${r.kind}" style="--n:${r.items.length}">${r.items.map(fig).join("")}</div>`;
       // a colour band behind the row sets the segment apart
       // `closing: true` sets the punchline inside this row's band, under it
@@ -597,6 +606,22 @@
         <span class="wk-small">Next project <i>•</i> ${esc(next.client)}</span>
         <span class="pc-next__title">${esc(next.title)} <b aria-hidden="true">→</b></span>
       </a>`;
+    document.querySelectorAll(".pc-heroes").forEach(heroSlider);
+  }
+
+  // one hero a slide; the arrows go round (after the last comes the first)
+  function heroSlider(el) {
+    const track = el.querySelector(".pc-heroes__track"), slides = [...track.children];
+    const count = el.querySelector(".pc-heroes__count span");
+    let i = 0;
+    const go = (d) => {
+      i = (i + d + slides.length) % slides.length;
+      track.style.transform = `translateX(${-100 * i}%)`;
+      slides.forEach((s, k) => s.setAttribute("aria-hidden", k === i ? "false" : "true"));
+      count.textContent = String(i + 1).padStart(2, "0");
+    };
+    el.querySelector(".pc-heroes__nav--prev").addEventListener("click", () => go(-1));
+    el.querySelector(".pc-heroes__nav--next").addEventListener("click", () => go(1));
   }
 
   function isDark(hex) {
