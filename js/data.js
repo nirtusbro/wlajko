@@ -126,8 +126,8 @@ window.SITE = {
       // pair / trio = side by side at the same height (ratio = their shape),
       // panel = small pieces (posts) side by side on a grey panel,
       // phones = social posts two by two on a dark band the width of the
-      // screen; the tile shows the top of the picture and `cut` (the tongue
-      // alone, transparent around it) hangs out over the tile's lower edge,
+      // screen; `cut` (the tongue alone, transparent around it, as wide as
+      // the tile) shows its tip over the tile's lower edge from `at` down,
       // split = two side by side, 2/3 + 1/3 (ratio = the wide one's shape),
       // video = the case video, break = a little extra space.
       media: [
@@ -153,10 +153,10 @@ window.SITE = {
           { src: "assets/img/toilet.jpg", alt: "Ambient: the question printed inside a toilet bowl" },
           { src: "assets/img/magazine.jpg", alt: "Print: a magazine spread with a ribbon bookmark" } ] },
         { kind: "phones", items: [
-          { src: "assets/img/tongue-briefs.jpg", cut: "assets/img/tongue-briefs-cut.webp", alt: "Social post: dirty briefs on a tongue" },
-          { src: "assets/img/tongue-sneakers.jpg", cut: "assets/img/tongue-sneakers-cut.webp", alt: "Social post: a dirty sneaker on a tongue" },
-          { src: "assets/img/tongue-poop.jpg", cut: "assets/img/tongue-poop-cut.webp", alt: "Social post: poop on a tongue" },
-          { src: "assets/img/tongue-stain.jpg", cut: "assets/img/tongue-stain-cut.webp", alt: "Social post: a dark stain on a tongue" } ] },
+          { src: "assets/img/tongue-briefs-tile.jpg", cut: "assets/img/tongue-briefs-cut.webp", at: "91.45%", alt: "Social post: dirty briefs on a tongue" },
+          { src: "assets/img/tongue-sneakers-tile.jpg", cut: "assets/img/tongue-sneakers-cut.webp", at: "92.29%", alt: "Social post: a dirty sneaker on a tongue" },
+          { src: "assets/img/tongue-poop-tile.jpg", cut: "assets/img/tongue-poop-cut.webp", at: "90.65%", alt: "Social post: poop on a tongue" },
+          { src: "assets/img/tongue-stain-tile.jpg", alt: "Social post: a dark stain on a tongue" } ] },
         { kind: "full", ratio: "1440/808", items: [
           { src: "assets/img/case-board.jpg", alt: "Case board: the website and the buzz around the campaign" } ] }
       ]
