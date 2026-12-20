@@ -562,7 +562,7 @@
       // a colour band behind the row sets the segment apart
       // `closing: true` sets the punchline inside this row's band, under it
       const close = r.closing && punch ? ((punchUsed = true), punch) : "";
-      return r.band ? `<div class="pc-band${r.wide ? " pc-band--wide" : ""}${close ? " pc-band--closing" : ""}" style="background:${r.band}">${row}${close}</div>` : row + close;
+      return r.band ? `<div class="pc-band${r.wide ? " pc-band--wide" : ""}${r.even ? " pc-band--even" : ""}${close ? " pc-band--closing" : ""}" style="background:${r.band}">${row}${close}</div>` : row + close;
     }).join("");
     // a video the media rows don't place goes first
     const media = (videoUsed || !video ? "" : video) + rows;

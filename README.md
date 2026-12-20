@@ -20,8 +20,9 @@ the 15 work cards, project cases and the accolades list.
   for two pictures stacked left and a tall one right, the width of the screen;
   `screen` for one picture on a dark band the size of the screen; `video` places the case video; `break` adds
   a little space), and `punchline` at the bottom, set like the text. A row can take `band` (a colour
-  behind it, the width of the screen), `wide: true` (almost edge to edge) and
-  `closing: true` (the punchline, in caps, inside that band).
+  behind it, the width of the screen), `wide: true` (almost edge to edge),
+  `closing: true` (the punchline, in caps, inside that band) and `even: true`
+  (the same narrow frame of colour on every side).
 - **Work page:** projects show as a tight mosaic. The rows are listed in
   `work.layout` in `data.js`, top to bottom, by slug: `big` (two tall
   tiles), `full` (one wide), `pair` (two, a little lower), `split` (wide +

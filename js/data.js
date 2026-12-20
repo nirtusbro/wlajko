@@ -119,8 +119,6 @@ window.SITE = {
         "To prevent drug use and educate potential first-time users, we launched a campaign before the start of the EXIT Festival. It revolved around one question: <strong>Da li znaš odakle dolazi tvoja roba? / Do you know where your drugs come from?</strong> Explicit key visuals showed the naked truth – literally: the body parts that could be used for drug smuggling. A brutal truth about the origin of drugs, told in a graphic, disgusting, yet honest way.",
         "The campaign was both praised and hated, but literally no one could ignore it. It reached everyone and brought them to <strong>stayclean.rs</strong>, where the Ministry of Health provided educational material on the subject. The debate was on, and drug misuse became the number one topic in Serbia during the festival."
       ],
-      // closes the page, small
-      punchline: ["My first campaign to feature an ass on OOH.", "Not the last."],
       contribution: ["Creative Idea & Key Message", "Website Concept", "Social Media Content"],
       // The materials, row by row, like the Work page: full = one wide,
       // pair / trio = side by side at the same height (ratio = their shape),
@@ -133,7 +131,8 @@ window.SITE = {
       // video = the case video, break = a little extra space.
       // band = a colour behind the row, the width of the screen, to set
       // segments apart (wide: true = the row almost to the screen's edges;
-      // closing: true = the punchline sits in this band, under the row).
+      // closing: true = the punchline sits in this band, under the row;
+      // even: true = the same narrow frame of colour on every side).
       media: [
         { kind: "kvs", band: "#FFFFFF", items: [
           { src: "assets/img/kv-briefs.jpg", alt: "Key visual with dirty briefs: Do you know where your drugs come from?" },
@@ -153,7 +152,7 @@ window.SITE = {
         // TODO: toilet.jpg ("the question printed inside a toilet bowl") is out of the layout for now
         { kind: "screen", items: [
           { src: "assets/img/tongues.jpg", alt: "Social posts: briefs, a sneaker, poop and a dark stain on tongues" } ] },
-        { kind: "full", ratio: "16/9", band: "var(--lime)", closing: true, items: [
+        { kind: "full", ratio: "16/9", band: "var(--lime)", even: true, items: [
           { src: "assets/img/case-board.jpg", alt: "Case board: the website and the buzz around the campaign" } ] }
       ]
     },
