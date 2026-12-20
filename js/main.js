@@ -559,10 +559,12 @@
       if (r.kind === "screen") return `<figure class="pc-screen" data-reveal><img src="${r.items[0].src}" alt="${esc(r.items[0].alt)}" loading="lazy"></figure>`;
       // an item with no src is an empty slot until its picture arrives;
       // `name` sets a caption under the picture (heroes)
+      // a phone's status bar and home indicator over a 9:16 visual
+      const PHONE_BAR = `<span class="pc-phone__bar" aria-hidden="true"><b>9:45</b><svg viewBox="0 0 54 12"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="6" width="3" height="6" rx=".6"/><rect x="10" y="3.5" width="3" height="8.5" rx=".6"/><rect x="15" y="1" width="3" height="11" rx=".6"/><path d="M28 4.2a8 8 0 0 1 10 0l-1.3 1.4a6 6 0 0 0-7.4 0zM30.3 6.8a4.6 4.6 0 0 1 5.4 0L33 9.6z"/><rect x="41.5" y=".8" width="11" height="10.4" rx="2.6"/></svg></span><span class="pc-phone__home" aria-hidden="true"></span>`;
       const fig = (m) => {
         const card = m.name && r.kind === "heroes";
-        const pic = `<figure class="pc-media${m.src ? "" : " pc-media--empty"}"${r.ratio ? ` style="aspect-ratio:${r.ratio}"` : ""}${card ? "" : " data-reveal"}>${m.src
-          ? `<img src="${m.src}" alt="${esc(m.alt)}" loading="lazy">`
+        const pic = `<figure class="pc-media${m.src ? "" : " pc-media--empty"}${m.light ? " pc-phone--light" : ""}"${r.ratio ? ` style="aspect-ratio:${r.ratio}"` : ""}${card ? "" : " data-reveal"}>${m.src
+          ? `<img src="${m.src}" alt="${esc(m.alt)}" loading="lazy">${r.kind === "phones" ? PHONE_BAR : ""}`
           : `<span class="wk-small">${esc(m.name || m.alt)}</span>`}</figure>`;
         return card ? `<div class="pc-hero-card" data-reveal>${pic}${m.nameImg ? `<img class="pc-hero-card__name pc-hero-card__name--img" src="${m.nameImg}" alt="${esc(m.name)}" loading="lazy">` : `<p class="pc-hero-card__name">${esc(m.name)}</p>`}</div>` : pic;
       };
