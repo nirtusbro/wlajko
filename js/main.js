@@ -607,7 +607,7 @@
         ${onImage ? `<img src="${p.hero}" alt="${esc(p.client)} — ${esc(p.title)}">` : ""}
         <div class="pc-hero__text">
           <h1 class="pc-title">${esc(p.title)}</h1>
-          <p class="wk-small pc-hero__sub">${esc(p.partner || p.client)}${p.local && p.local !== p.title && p.slug !== "misc" ? ` <i>•</i> ${esc(p.local)}` : ""}</p>
+          <p class="wk-small pc-hero__sub">${p.localAbove ? `${esc(p.local)}<br>${esc(p.partner || p.client)}` : `${esc(p.partner || p.client)}${p.local && p.local !== p.title && p.slug !== "misc" ? ` <i>•</i> ${esc(p.local)}` : ""}`}</p>
         </div>
       </header>
       <main class="pc">
