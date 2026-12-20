@@ -125,10 +125,7 @@ window.SITE = {
       // The materials, row by row, like the Work page: full = one wide,
       // pair / trio = side by side at the same height (ratio = their shape),
       // panel = small pieces (posts) side by side on a grey panel,
-      // phones = social posts in one row on a dark band the width of the
-      // screen; `cut` (the tongue alone, transparent around it, as wide as
-      // the tile) shows its tip over the tile's lower edge from `at` down,
-      // split = two side by side, 2/3 + 1/3 (ratio = the wide one's shape),
+      // screen = one picture on a dark band the width and height of the screen,
       // video = the case video, break = a little extra space.
       media: [
         { kind: "pair", ratio: "4/3", items: [
@@ -152,11 +149,8 @@ window.SITE = {
         { kind: "pair", ratio: "16/9", items: [
           { src: "assets/img/toilet.jpg", alt: "Ambient: the question printed inside a toilet bowl" },
           { src: "assets/img/magazine.jpg", alt: "Print: a magazine spread with a ribbon bookmark" } ] },
-        { kind: "phones", items: [
-          { src: "assets/img/tongue-briefs-tile.jpg", cut: "assets/img/tongue-briefs-cut.webp", at: "84.77%", alt: "Social post: dirty briefs on a tongue" },
-          { src: "assets/img/tongue-sneakers-tile.jpg", cut: "assets/img/tongue-sneakers-cut.webp", at: "84.77%", alt: "Social post: a dirty sneaker on a tongue" },
-          { src: "assets/img/tongue-poop-tile.jpg", cut: "assets/img/tongue-poop-cut.webp", at: "84.77%", alt: "Social post: poop on a tongue" },
-          { src: "assets/img/tongue-stain-tile.jpg", cut: "assets/img/tongue-stain-cut.webp", at: "84.77%", alt: "Social post: a dark stain on a tongue" } ] },
+        { kind: "screen", items: [
+          { src: "assets/img/tongues.jpg", alt: "Social posts: briefs, a sneaker, poop and a dark stain on tongues" } ] },
         { kind: "full", ratio: "1440/808", items: [
           { src: "assets/img/case-board.jpg", alt: "Case board: the website and the buzz around the campaign" } ] }
       ]

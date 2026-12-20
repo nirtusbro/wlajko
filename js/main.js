@@ -551,14 +551,11 @@
     </aside>`;
     const misc = p.items ? `<div class="pc-misc">${p.items.map((it) => `<div class="pc-misc__item" data-reveal><p class="wk-small">${esc(it.client)}</p><h3>${esc(it.title)}</h3></div>`).join("")}</div>` : "";
 
-    // a social post: the tile shows the top of the picture, the tip of the tongue (cut out) shows over its lower edge
-    const phone = (m) => `<figure class="pc-phone${m.cut ? " has-cut" : ""}" data-reveal><div class="pc-phone__clip"><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></div>${m.cut ? `<img class="pc-phone__cut" src="${m.cut}" alt="" loading="lazy" style="--at:${m.at || "90%"}">` : ""}</figure>`;
-
     let videoUsed = false;
     const rows = (p.media || []).map((r) => {
       if (r.kind === "video") { videoUsed = true; return video; }
       if (r.kind === "break") return `<div class="pc-break" aria-hidden="true"></div>`;
-      if (r.kind === "phones") return `<div class="pc-phones">${r.items.map(phone).join("")}</div>`;
+      if (r.kind === "screen") return `<figure class="pc-screen" data-reveal><img src="${r.items[0].src}" alt="${esc(r.items[0].alt)}" loading="lazy"></figure>`;
       return `<div class="wk-row pc-row pc-row--${r.kind}" style="--n:${r.items.length}">${r.items.map((m) =>
         `<figure class="pc-media" style="aspect-ratio:${r.ratio}" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`).join("")}</div>`;
     }).join("");
