@@ -240,6 +240,7 @@ window.SITE = {
     },
     {
       slug: "delulu", client: "Guarana", title: "Delulu", local: "Delulu",
+      cover: "assets/img/dl-cover.jpg", coverVideo: "assets/img/dl-cover.mp4",
       size: "mid", shape: "rect", bg: "#D20001", fg: "#F4F2EE",
       hero: "assets/img/dl-hero.jpg",
       // the hero is a looping film (the owl blinking); hero is its still

@@ -445,7 +445,9 @@
   // The projects as a mosaic of rows, after the reference. The rows are
   // listed in data.js: work.layout for the Work page, work.teaser for home.
   function workTile(p, kind) {
-    const face = p.cover ? `<img src="${p.cover}" alt="" loading="lazy">` : `<span>${esc(p.local)}</span>`;
+    // a film for a cover (coverVideo) loops on its own, its first frame (cover) until it plays
+    const face = p.coverVideo ? `<video src="${p.coverVideo}" poster="${p.cover}" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`
+      : p.cover ? `<img src="${p.cover}" alt="" loading="lazy">` : `<span>${esc(p.local)}</span>`;
     // a black card would vanish on the black page: it gets a dark grey
     return `<a class="tile tile--${kind}" href="${projectUrl(p.slug)}" data-reveal>
       <div class="tile__media" style="background:${/^#0a0a0a$/i.test(p.bg) ? "#1a1a1a" : p.bg};color:${p.fg}">${face}</div>
