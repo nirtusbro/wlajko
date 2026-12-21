@@ -665,8 +665,10 @@
     // w: width in svh, v: speed in svh a second
     small: { w: [10, 13], v: [0.8, 1.2] },
     medium: { w: [15, 19], v: [1.1, 1.5] },
-    large: { w: [21, 26], v: [1.4, 1.9] }
+    large: { w: [21, 26], v: [1.4, 1.9] },
+    giant: { w: [42, 60], v: [1.9, 2.5] }
   };
+  const CLOUD_ORDER = ["small", "medium", "large", "giant"];
   function skyRow(r) {
     return `<div class="pc-sky" style="background:${r.bg}" data-clouds="${esc(JSON.stringify(r.clouds))}">${r.items.map((m) => m.empty
       ? `<div class="pc-sky__open" aria-hidden="true"></div>`
@@ -688,38 +690,56 @@
         return [b.top - top - 2 * u, b.bottom - top + 2 * u];
       });
       const level = (y0, y1) => busy.some(([a, b]) => y1 > a && y0 < b);
-      let html = "", y = rnd(1.5, 6) * u, i = 0;
-      const over = [];
-      const end = H - 1.5 * u;
-      while (y < end) {
-        // the cloud this strip takes: in the open sky mostly a middle one;
-        // level with a segment a small one, now and then (1 in 20) a big one
-        const roll = Math.random();
-        let size = roll < 0.3 ? "small" : roll < 0.75 ? "medium" : "large";
-        const c = Math.floor(Math.random() * 3);
-        let w = rnd(...CLOUD_SIZES[size].w) * u, h = w * CLOUD_RATIO[c];
-        if (level(y, y + h)) {
-          size = Math.random() < 0.05 ? "large" : "small";
-          w = rnd(...CLOUD_SIZES[size].w) * u; h = w * CLOUD_RATIO[c];
+      const start = rnd(1.5, 6) * u, end = H - 1.5 * u, air = 2.5 * u;
+      let html = "", i = 0;
+      const lane = (y, w, c, size, card, n = 1) => {
+        const h = w * CLOUD_RATIO[c], v = rnd(...CLOUD_SIZES[size].v) * u, t = (W + w) / v;
+        const from = Math.random(), lag = rnd(0.33, 0.67), dir = Math.random() < 0.5 ? "ltr" : "rtl";
+        for (let k = 0; k < n; k++) {
+          html += `<span class="pc-sky__lane${card >= 0 ? " pc-sky__lane--over" : ""}" style="top:${y.toFixed(1)}px;height:${h.toFixed(1)}px">
+            <span class="pc-sky__cloud pc-sky__cloud--${dir}" style="width:${w.toFixed(1)}px;animation-duration:${t.toFixed(1)}s;animation-delay:${(-((from + k * lag) % 1) * t).toFixed(1)}s">
+            <img src="${clouds[c]}" alt="" style="animation-delay:${(-i * 1.7).toFixed(1)}s"></span></span>`;
         }
+        i++;
+      };
+      // First the giants: one in each stretch of open sky big enough for
+      // one (most of the time), anywhere in it
+      const giants = [], edges = [start, ...busy.flat(), end];
+      for (let g = 0; g < edges.length; g += 2) {
+        const [a, b] = [edges[g], edges[g + 1]], c = Math.floor(Math.random() * 3);
+        const wMax = Math.min(CLOUD_SIZES.giant.w[1] * u, (b - a) / CLOUD_RATIO[c]);
+        if (wMax < CLOUD_SIZES.giant.w[0] * u || Math.random() < 0.15) continue;
+        const w = rnd(CLOUD_SIZES.giant.w[0] * u, wMax), h = w * CLOUD_RATIO[c], y = rnd(a, b - h);
+        giants.push([y - air, y + h + air]);
+        lane(y, w, c, "giant", -1);
+      }
+      const clash = (y0, y1) => giants.find(([a, b]) => y1 > a && y0 < b);
+      // then the rest, strip under strip, round the giants
+      const over = [];
+      let y = start;
+      while (y < end) {
+        // the cloud this strip takes: in the open sky small to big, a size
+        // down, and another, till it fits where it is. Level with a segment
+        // a small one, now and then (1 in 20) a big one
+        const roll = Math.random(), c = Math.floor(Math.random() * 3);
+        let size, w, h;
+        const pick = (k) => { size = k; w = rnd(...CLOUD_SIZES[k].w) * u; h = w * CLOUD_RATIO[c]; };
+        pick(roll < 0.3 ? "small" : roll < 0.7 ? "medium" : "large");
+        while ((level(y, y + h) || clash(y, y + h) || y + h > end) && size !== "small") pick(CLOUD_ORDER[CLOUD_ORDER.indexOf(size) - 1]);
+        if (level(y, y + h) && !clash(y, y + h)) pick(Math.random() < 0.05 ? "large" : "small");
+        // no room left before a giant: go on under it
+        const g = clash(y, y + h);
+        if (g) { y = g[1]; continue; }
         if (y + h > end) break;
         // some strips stay empty, so the sky breathes; level with a segment
         // a cloud now and then, two at the most
         const card = busy.findIndex(([a, b]) => y + h > a && y < b);
         const skip = card >= 0 ? (over[card] || 0) >= 2 || Math.random() < 0.55 : Math.random() < 0.15;
         if (!skip) {
-          const v = rnd(...CLOUD_SIZES[size].v) * u, t = (W + w) / v;
+          if (card >= 0) over[card] = (over[card] || 0) + 1;
           // a second cloud follows the first, a third to two thirds of a
           // crossing behind, so they never come as a matching pair
-          const n = size === "large" || card >= 0 || Math.random() < 0.5 ? 1 : 2, start = Math.random(), lag = rnd(0.33, 0.67);
-          const dir = Math.random() < 0.5 ? "ltr" : "rtl";
-          if (card >= 0) over[card] = (over[card] || 0) + 1;
-          for (let k = 0; k < n; k++) {
-            html += `<span class="pc-sky__lane${card >= 0 ? " pc-sky__lane--over" : ""}" style="top:${y.toFixed(1)}px;height:${h.toFixed(1)}px">
-              <span class="pc-sky__cloud pc-sky__cloud--${dir}" style="width:${w.toFixed(1)}px;animation-duration:${t.toFixed(1)}s;animation-delay:${(-((start + k * lag) % 1) * t).toFixed(1)}s">
-              <img src="${clouds[c]}" alt="" style="animation-delay:${(-i * 1.7).toFixed(1)}s"></span></span>`;
-          }
-          i++;
+          lane(y, w, c, size, card, size === "large" || card >= 0 || Math.random() < 0.5 ? 1 : 2);
         }
         // air before the next strip: always more than the clouds' rise and fall
         y += (skip ? 0 : h) + rnd(2.5, card >= 0 ? 14 : 9) * u;

@@ -524,7 +524,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
    enough below that when it is in the middle of the screen, the one
    before has gone out at the top */
 .pc-sky__screen + .pc-sky__screen { margin-top: calc(50svh - min(var(--vw, 1vw) * 58.5 / (var(--r)), 60svh) / 2 + 4svh); }
-.pc-sky__open { height: 60svh; margin-top: 14svh; }
+.pc-sky__open { height: 70svh; margin-top: 14svh; }
 /* the segments fade in where they stand */
 .js .pc-sky__screen[data-reveal] { transform: none; }
 .pc-sky__clouds { position: absolute; inset: 0; pointer-events: none; }
