@@ -776,7 +776,8 @@
   // A field of grass under the sky (twice as long as it), the pattern the
   // width of the page in the same scale as the ground above it. On it,
   // places kept for the work to come: see-through, so the grass shows
-  // through them and round them. At the foot, a film.
+  // through them and round them. At the foot, a film, and over the grass
+  // above it a shade we walk into.
   // ph: wide (one 16:9), halves (two side by side), quad (four, two by
   // two), phones (two phone screens)
   function grassRow(r) {
@@ -790,6 +791,7 @@
     const v = r.video;
     return `<div class="pc-grass" style="background-color:${r.bg};background-image:url(${r.tile});--tile:${r.tileScale}">
       <div class="pc-grass__body">${r.items.map(ph).join("")}</div>
+      ${v ? `<div class="pc-grass__shade" aria-hidden="true"></div>` : ""}
       ${v ? `<video class="pc-grass__film${v.flip ? " is-flipped" : ""}" src="${v.src}" autoplay muted loop playsinline aria-label="${esc(v.alt)}"></video>` : ""}
     </div>`;
   }
