@@ -670,12 +670,13 @@
   };
   const CLOUD_ORDER = ["small", "medium", "large", "giant"];
   function skyRow(r) {
-    return `<div class="pc-sky" style="background:${r.bg}" data-clouds="${esc(JSON.stringify(r.clouds))}">${r.items.map((m) => m.empty
+    return `<div class="pc-sky" style="background:${r.bg}" data-clouds="${esc(JSON.stringify(r.clouds))}"${r.plane ? ` data-plane="${esc(JSON.stringify(r.plane))}"` : ""}>${r.items.map((m) => m.empty
       ? `<div class="pc-sky__open" aria-hidden="true"></div>`
       : `<figure class="pc-sky__screen" style="--r:${m.ratio}" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio};--r:${m.ratio}"></figure>`).join("")}</div>`;
   }
   function sky(el) {
     const clouds = JSON.parse(el.dataset.clouds);
+    const plane = el.dataset.plane && JSON.parse(el.dataset.plane);
     const layer = document.createElement("div");
     layer.className = "pc-sky__clouds";
     layer.setAttribute("aria-hidden", "true");
@@ -696,7 +697,7 @@
         const h = w * CLOUD_RATIO[c], v = rnd(...CLOUD_SIZES[size].v) * u, t = (W + w) / v;
         const from = Math.random(), lag = rnd(0.33, 0.67), dir = Math.random() < 0.5 ? "ltr" : "rtl";
         for (let k = 0; k < n; k++) {
-          html += `<span class="pc-sky__lane${card >= 0 ? " pc-sky__lane--over" : ""}" style="top:${y.toFixed(1)}px;height:${h.toFixed(1)}px">
+          html += `<span class="pc-sky__lane${card >= 0 ? " pc-sky__lane--over" : size === "giant" ? " pc-sky__lane--giant" : ""}" style="top:${y.toFixed(1)}px;height:${h.toFixed(1)}px">
             <span class="pc-sky__cloud pc-sky__cloud--${dir}" style="width:${w.toFixed(1)}px;animation-duration:${t.toFixed(1)}s;animation-delay:${(-((from + k * lag) % 1) * t).toFixed(1)}s">
             <img src="${clouds[c]}" alt="" style="animation-delay:${(-i * 1.7).toFixed(1)}s"></span></span>`;
         }
@@ -714,6 +715,16 @@
         lane(y, w, c, "giant", -1);
       }
       const clash = (y0, y1) => giants.find(([a, b]) => y1 > a && y0 < b);
+      // a little plane, half way between the first two segments, on its own
+      // line left to right, faster than the clouds and in front of them
+      // (all but the giants); out on the right, it comes in again on the left
+      if (plane && busy.length > 1) {
+        const [a, b] = [busy[0][1], busy[1][0]];
+        const h = Math.min(11 * u, (b - a) * 0.8), w = h * plane.ratio, t = (W + w) / (9 * u);
+        html += `<span class="pc-sky__lane pc-sky__lane--plane" style="top:${((a + b - h) / 2).toFixed(1)}px;height:${h.toFixed(1)}px">
+          <span class="pc-sky__plane" style="width:${w.toFixed(1)}px;animation-duration:${t.toFixed(1)}s;animation-delay:${(-Math.random() * t).toFixed(1)}s">
+          <img src="${plane.src}" alt="${esc(plane.alt)}"></span></span>`;
+      }
       // then the rest, strip under strip, round the giants
       const over = [];
       let y = start;

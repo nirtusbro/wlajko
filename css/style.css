@@ -531,6 +531,11 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-sky__lane { position: absolute; left: 0; right: 0; z-index: 1; }
 /* the clouds level with a segment float over it */
 .pc-sky__lane--over { z-index: 3; }
+/* the plane flies in front of the clouds, the giants in front of it */
+.pc-sky__lane--plane { z-index: 4; }
+.pc-sky__lane--giant { z-index: 5; }
+.pc-sky__plane { position: absolute; top: 0; left: 0; animation: skyLtr linear infinite; }
+.pc-sky__plane img { display: block; width: 100%; height: auto; animation: skyBob 2.6s ease-in-out infinite alternate; }
 .pc-sky__cloud { position: absolute; top: 0; left: 0; animation: skyLtr linear infinite; }
 .pc-sky__cloud--rtl { animation-name: skyRtl; }
 .pc-sky__cloud img { display: block; width: 100%; height: auto; animation: skyBob 7s ease-in-out infinite alternate; }
@@ -538,7 +543,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 @keyframes skyRtl { from { transform: translateX(calc(var(--vw, 1vw) * 100)); } to { transform: translateX(-100%); } }
 /* a little rise and fall, well inside the air between the strips */
 @keyframes skyBob { from { transform: translateY(-.6svh); } to { transform: translateY(.6svh); } }
-@media (prefers-reduced-motion: reduce) { .pc-sky__cloud, .pc-sky__cloud img { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pc-sky__cloud, .pc-sky__cloud img, .pc-sky__plane, .pc-sky__plane img { animation: none; } }
 /* the halves and the film under them are one piece */
 .pc-quad--halves + .pc-video { margin-top: calc(-1 * var(--gap)); }
 /* a quad whose pictures are bordered the way the posts are: every picture
