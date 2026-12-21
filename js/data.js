@@ -263,7 +263,13 @@ window.SITE = {
           { src: "assets/img/dl-definicija.webp", ratio: "1672/941", alt: "Delulu (dih-LOO-loo), adjective, slang. Short for delusional. Believing something is true just because you want it to be. “He liked my story, so obviously we’re getting married. I’m so delulu.”" },
           { src: "assets/img/dl-manifesto.webp", ratio: "964/533", alt: "Manifesto. Ako misliš da kidaš – kidaš. Ako misliš da je realno – jeste. Ako misliš da uvek ima šanse – veruj. Ako si ti ubeđen, ko može da kaže drugačije? Being delulu je skroz okej, dokle god radiš ono što istinski voliš i želiš!" },
           // and down to the ground
-          { src: "assets/img/dl-zemlja.webp", ratio: "1672/940", ground: true, alt: "Samo uvereno! Novi ukus: Guarana No Sleep Delulubenica, a can on a green hill under a rainbow" } ] }
+          { src: "assets/img/dl-zemlja.webp", ratio: "1672/940", ground: true, alt: "Samo uvereno! Novi ukus: Guarana No Sleep Delulubenica, a can on a green hill under a rainbow" } ] },
+        // grass = the grass of the ground, twice as long as the sky, with
+        // see-through places for the work to come (ph: wide, halves, quad,
+        // phones); a film at the foot (flip: upside down)
+        { kind: "grass", bg: "#A5E35E", tile: "assets/img/dl-trava.png", tileScale: 600 / 1672,
+          items: [ { ph: "halves" }, { ph: "wide" }, { ph: "quad" }, { ph: "phones" }, { ph: "wide" } ],
+          video: { src: "assets/img/dl-hero.mp4", flip: true, alt: "Guarana — the owl, upside down" } }
       ]
     },
     {

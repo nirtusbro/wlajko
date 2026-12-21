@@ -582,6 +582,8 @@
       // quarter, a pair of visuals side by side on a colour
       // a sky one screen a segment, the clouds drifting across it
       if (r.kind === "sky") return skyRow(r);
+      // grass under the sky, with room for the work to come
+      if (r.kind === "grass") return grassRow(r);
       if (r.kind === "quad") return `<div class="pc-quad${r.halves ? " pc-quad--halves" : ""}${r.framed ? " pc-quad--framed" : ""}${r.join ? " pc-quad--join" : ""}">${r.items.map((m) => {
         const bg = m.bg ? ` style="background:${m.bg}"` : "";
         if (m.empty) return `<div class="pc-quad__cell pc-quad__cell--empty" aria-hidden="true"><span class="label">Coming soon</span></div>`;
@@ -632,6 +634,7 @@
     document.querySelectorAll(".pc-heroes").forEach(heroSlider);
     if (p.heroAnchor) heroAnchor(p.heroAnchor);
     document.querySelectorAll(".pc-sky").forEach(sky);
+    document.querySelectorAll(".pc-grass").forEach(grass);
   }
 
   // A hero film placed by one point of its frame (a: x, y on its w x h grid):
@@ -768,6 +771,33 @@
       w0 = el.clientWidth; h0 = el.clientHeight;
       clearTimeout(timer); timer = setTimeout(lay, 150);
     }).observe(el);
+  }
+
+  // A field of grass under the sky (twice as long as it), the pattern the
+  // width of the page in the same scale as the ground above it. On it,
+  // places kept for the work to come: see-through, so the grass shows
+  // through them and round them. At the foot, a film.
+  // ph: wide (one 16:9), halves (two side by side), quad (four, two by
+  // two), phones (two phone screens)
+  function grassRow(r) {
+    const box = (cls = "") => `<div class="pc-grass__ph${cls}"><span class="label">Coming soon</span></div>`;
+    const ph = (m) => {
+      if (m.ph === "halves") return `<div class="pc-grass__set pc-grass__set--halves" data-reveal>${box()}${box()}</div>`;
+      if (m.ph === "quad") return `<div class="pc-grass__set pc-grass__set--quad" data-reveal>${box()}${box()}${box()}${box()}</div>`;
+      if (m.ph === "phones") return `<div class="pc-grass__set pc-grass__set--phones" data-reveal>${box(" pc-grass__ph--phone")}${box(" pc-grass__ph--phone")}</div>`;
+      return `<div class="pc-grass__set pc-grass__set--wide" data-reveal>${box()}</div>`;
+    };
+    const v = r.video;
+    return `<div class="pc-grass" style="background-color:${r.bg};background-image:url(${r.tile});--tile:${r.tileScale}">
+      <div class="pc-grass__body">${r.items.map(ph).join("")}</div>
+      ${v ? `<video class="pc-grass__film${v.flip ? " is-flipped" : ""}" src="${v.src}" autoplay muted loop playsinline aria-label="${esc(v.alt)}"></video>` : ""}
+    </div>`;
+  }
+  // the grass runs twice as long as the sky over it
+  function grass(el) {
+    const sky = el.previousElementSibling;
+    if (!sky || !sky.classList.contains("pc-sky")) return;
+    new ResizeObserver(() => { el.style.minHeight = `${2 * sky.offsetHeight}px`; }).observe(sky);
   }
 
   // one hero a slide; the arrows go round (after the last comes the first)
