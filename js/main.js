@@ -705,7 +705,7 @@
       : m.tiles
       ? `<figure class="pc-sky__screen pc-sky__tiles" style="--r:0.5;--rp:${r.items[i - 1].ratio}" data-reveal><div class="pc-sky__grid">${m.tiles.map((t) => `<span class="pc-sky__tile">${t.video
         ? `<video src="${t.video}" poster="${t.poster}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(t.alt)}"></video>`
-        : `<img src="${t.src}" alt="${esc(t.alt)}" loading="lazy">`}</span>`).join("")}<span class="pc-sky__plus" aria-hidden="true"></span></div></figure>`
+        : `<img src="${t.src}" alt="${esc(t.alt)}" loading="lazy">`}</span>`).join("")}<span class="pc-sky__plus" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 14V86M14 50H86" fill="none" stroke="#0A0A0A" stroke-width="40" stroke-linecap="round"/><path d="M50 14V86M14 50H86" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/></svg></span></div></figure>`
       : m.ground
       ? `<figure class="pc-sky__ground" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio}"></figure>`
       : `<figure class="pc-sky__screen" style="--r:${m.ratio};--rp:${(r.items[i - 1] || m).ratio}" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio};--r:${m.ratio}"></figure>`).join("")}</div>`;

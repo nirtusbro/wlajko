@@ -524,16 +524,15 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
    enough below that when either is in the middle of the screen, the other
    is out of it */
 .pc-sky__screen + .pc-sky__screen { margin-top: calc(50svh - min(var(--vw, 1vw) * 58.5 / (var(--r)), var(--vw, 1vw) * 58.5 / (var(--rp)), 60svh) / 2 + 4svh); }
-/* four tiles, two by two, outlined like the cards, a white + where they
-   meet. --r (set in main.js) is low on purpose: the gap rule then goes by
+/* four tiles, two by two, outlined like the cards, a white + outlined
+   in black where they meet, like the lettering on the cards. --r (set in main.js) is low on purpose: the gap rule then goes by
    the manifesto alone, which keeps it off the screen while these are centred */
-.pc-sky__grid { --g: 1.2svh; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); width: min(calc(var(--vw, 1vw) * 92), calc((96svh - var(--g)) * 4 / 3 + var(--g))); }
-.pc-sky__tile { aspect-ratio: 4 / 3; overflow: hidden; border: 3px solid #0A0A0A; border-radius: 12px; background: #000; }
+.pc-sky__grid { --g: 1.2svh; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); width: min(calc(var(--vw, 1vw) * 94), calc((96svh - var(--g)) * 1.6 + var(--g))); }
+.pc-sky__tile { aspect-ratio: 16 / 10; overflow: hidden; border: 3px solid #0A0A0A; border-radius: 12px; background: #000; }
 .pc-sky__tile > img, .pc-sky__tile > video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.pc-sky__tile > video { object-fit: contain; transform: scale(1.1); }
-.pc-sky__plus { position: absolute; z-index: 1; left: 50%; top: 50%; width: 7svh; height: 7svh; transform: translate(-50%, -50%); }
-.pc-sky__plus::before, .pc-sky__plus::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1.6svh; border-radius: .8svh; background: #fff; transform: translateY(-50%); }
-.pc-sky__plus::after { transform: translateY(-50%) rotate(90deg); }
+.pc-sky__tile > video { object-fit: contain; }
+.pc-sky__plus { position: absolute; z-index: 1; left: 50%; top: 50%; width: 9svh; height: 9svh; transform: translate(-50%, -50%); }
+.pc-sky__plus svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .pc-sky__open { height: 70svh; margin-top: 14svh; }
 /* coming out of the dark at the top of the sky: the shade lifts at the
    edges first and, like a sickle, last of all in the middle (the shade at
