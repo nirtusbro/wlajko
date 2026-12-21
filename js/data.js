@@ -241,7 +241,20 @@ window.SITE = {
     {
       slug: "delulu", client: "Guarana", title: "Delulu", local: "Delulu",
       size: "mid", shape: "rect", bg: "#D20001", fg: "#F4F2EE",
-      text: [], contribution: [], media: []
+      hero: "assets/img/dl-hero.jpg",
+      // the hero's owl blinks: once, a pause, then twice quickly. base = the
+      // picture without the eyes; eyes = each eye cut out, placed on the
+      // picture's own grid (w x h)
+      heroBlink: { w: 2000, h: 1125, base: "assets/img/dl-hero-base.png", eyes: [
+        { src: "assets/img/dl-eye-l.png", x: 176, y: 98, w: 752, h: 574 },
+        { src: "assets/img/dl-eye-r.png", x: 1052, y: 98, w: 752, h: 574 } ] },
+      text: [
+        "The most popular energy drink in Serbia, Guarana, traditionally launches a Limited Edition flavor every year. For the needs of the pitch presentation, our task was to develop a creative idea behind the flavor for the upcoming year.",
+        "As Gen Z was the core TG, we found the solulu in delulu – the coping mechanism, a way the Gen Zers boost their self-confidence, and fulfill desires, dreams and passions, regardless of what others think about it. Carpe Diem of the new generation.",
+        "The flavor was named <strong>Delulubenica</strong> /meaning delusional watermelon in Serbian/, although the flavor was meant to be nothing like a watermelon.",
+        "Unfortunately, the proposal was rejected."
+      ],
+      contribution: ["Creative Idea, Key Message & LE Brand Name"], media: []
     },
     {
       slug: "ovo-sve-znas", client: "Erste Bank", title: "Ovo sve znaš", local: "Ovo sve znaš",
