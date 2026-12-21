@@ -649,33 +649,46 @@
     addEventListener("resize", fit);
   }
 
-  // The clouds on a sky, a screen at a time. Each cloud has a lane of its own
-  // (top and height in svh, so the lanes hold on any screen): the lanes never
-  // overlap, so the clouds never touch. c = which cloud, w = its width in svh,
-  // dir = 1 left to right, -1 right to left, t = seconds to cross the screen
-  // (the big ones nearer, so faster), front = in front of the segment, else
-  // behind it. A front lane only grazes the segment's top or bottom edge, so the
-  // clouds never cover its words. Every other screen takes the lanes mirrored.
-  const SKY_LANES = [
-    { top: 3, c: 1, w: 46, dir: 1, t: 62, front: true },
-    { top: 25, c: 0, w: 17, dir: -1, t: 96, front: false },
-    { top: 38, c: 2, w: 26, dir: 1, t: 84, front: false },
-    { top: 53, c: 0, w: 15, dir: -1, t: 104, front: false },
-    { top: 76, c: 2, w: 40, dir: -1, t: 56, front: true }
-  ];
+  // The clouds on a sky, a screen at a time. Each lane is a strip of the
+  // screen (top and height in svh, so it holds on any screen) and the lanes
+  // never overlap, so the clouds never touch; the clouds of one lane are the
+  // same size and speed, half a crossing apart. Every cloud is always seen
+  // whole: the lanes stay inside the sky, and on a screen with a segment they
+  // keep to the strips above and below it, never crossing it.
+  // c = which cloud, w = its width in svh, dir = 1 left to right, -1 right to
+  // left, t = seconds to cross (the big ones nearer, so faster), n = clouds in
+  // the lane. Every other screen takes the lanes mirrored.
+  const SKY_LANES = {
+    // the segment fills 22–78svh (see .pc-sky__screen)
+    segment: [
+      { top: 2.5, c: 1, w: 36, dir: 1, t: 60, n: 2 },
+      { top: 81, c: 2, w: 34, dir: -1, t: 66, n: 2 }
+    ],
+    open: [
+      { top: 4, c: 1, w: 40, dir: 1, t: 64, n: 2 },
+      { top: 27, c: 0, w: 18, dir: -1, t: 96, n: 1 },
+      { top: 42, c: 2, w: 28, dir: 1, t: 80, n: 2 },
+      { top: 60, c: 0, w: 15, dir: -1, t: 104, n: 1 },
+      { top: 74, c: 2, w: 44, dir: -1, t: 56, n: 2 }
+    ]
+  };
   const CLOUD_RATIO = [199 / 362, 239 / 534, 256 / 572];
   function skyRow(r) {
-    const n = r.items.length;
     let clouds = "";
-    for (let k = 0; k < n; k++) SKY_LANES.forEach((l, i) => {
+    r.items.forEach((m, k) => (m.empty ? SKY_LANES.open : SKY_LANES.segment).forEach((l, i) => {
       const dir = k % 2 ? -l.dir : l.dir;
-      // spread the clouds along their crossing so the sky is never empty
-      const delay = -((i * 37 + k * 53) % 100) / 100 * l.t;
-      clouds += `<span class="pc-sky__lane${l.front ? " pc-sky__lane--front" : ""}" style="top:calc(${k * 100 + l.top} * 1svh);height:calc(${l.w * CLOUD_RATIO[l.c]} * 1svh)">
+      // spread the lanes along their crossing so the sky is never empty
+      const start = ((i * 37 + k * 53) % 100) / 100;
+      for (let c = 0; c < l.n; c++) {
+        const delay = -((start + c / l.n) % 1) * l.t;
+        clouds += `<span class="pc-sky__lane" style="top:calc(${k * 100 + l.top} * 1svh);height:calc(${(l.w * CLOUD_RATIO[l.c]).toFixed(2)} * 1svh)">
         <span class="pc-sky__cloud pc-sky__cloud--${dir > 0 ? "ltr" : "rtl"}" style="width:calc(${l.w} * 1svh);animation-duration:${l.t}s;animation-delay:${delay.toFixed(1)}s">
           <img src="${r.clouds[l.c]}" alt="" style="animation-delay:${(-i * 1.7).toFixed(1)}s"></span></span>`;
-    });
-    return `<div class="pc-sky" style="background:${r.bg}">${clouds}${r.items.map((m) => `<figure class="pc-sky__screen" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio}" loading="lazy"></figure>`).join("")}</div>`;
+      }
+    }));
+    return `<div class="pc-sky" style="background:${r.bg}">${clouds}${r.items.map((m) => m.empty
+      ? `<div class="pc-sky__screen" aria-hidden="true"></div>`
+      : `<figure class="pc-sky__screen" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio};--r:${m.ratio}" loading="lazy"></figure>`).join("")}</div>`;
   }
 
   // one hero a slide; the arrows go round (after the last comes the first)
