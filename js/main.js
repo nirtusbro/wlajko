@@ -679,9 +679,10 @@
   //   the plane, between the middle and the small ones
   //   far    (plane 4) the small ones, the only ones over the ground
   // The farther a plane, the slower its clouds drift, the slower it moves
-  // as we scroll (f: how much it holds back, 0 = with the page) and the more
-  // it fades into the sky. The clouds are laid out once the sky has its size
-  // (and again when the window changes), each time a little differently:
+  // as we scroll (f: how much it holds back, 0 = with the page); the far
+  // ones, behind the plane, fade into the sky, the rest are solid. The
+  // clouds are laid out once the sky has its size (and again when the
+  // window changes), each time a little differently:
   // within a plane they keep to strips, one over another with air between,
   // so two clouds of a plane never touch; clouds of different planes pass
   // in front of and behind each other. No cloud ever reaches past the top
@@ -693,7 +694,7 @@
     // how often a strip stays empty, o: how much it shows through the sky
     near: { f: -0.1, w: [9, 12], v: [2.4, 3.2], o: 1 },
     giant: { f: 0.08, w: [40, 56], v: [1.6, 2.2], air: [45, 90], skip: 0.1, o: 1 },
-    mid: { f: 0.18, w: [15, 21], v: [1.0, 1.5], air: [4, 14], skip: 0.2, o: 0.9 },
+    mid: { f: 0.18, w: [15, 21], v: [1.0, 1.5], air: [4, 14], skip: 0.2, o: 1 },
     plane: { f: 0.24 },
     far: { f: 0.3, w: [7, 10.5], v: [0.45, 0.85], air: [3, 10], ground: [1.5, 4], skip: 0.15, o: 0.72 }
   };
@@ -775,7 +776,7 @@
       // comes in again on the left
       if (plane && cards.length > 1) {
         const [a, b] = [cards[0][1], cards[1][0]];
-        const h = Math.min(11 * u, (b - a) * 0.6), w = h * plane.ratio, t = (W + w) / (9 * u), y = (a + b - h) / 2;
+        const h = Math.min(6.5 * u, (b - a) * 0.4), w = h * plane.ratio, t = (W + w) / (9 * u), y = (a + b - h) / 2;
         html += `<span class="pc-sky__lane pc-sky__lane--plane" style="top:${y.toFixed(1)}px;height:${h.toFixed(1)}px">
           <span class="pc-sky__plane" style="width:${w.toFixed(1)}px;animation-duration:${t.toFixed(1)}s;animation-delay:${(-Math.random() * t).toFixed(1)}s">
           <img src="${plane.src}" alt="${esc(plane.alt)}"></span></span>`;
