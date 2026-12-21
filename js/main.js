@@ -779,14 +779,20 @@
   // through them and round them. At the foot, a film, and over the grass
   // above it a shade we walk into.
   // ph: wide (one 16:9), halves (two side by side), quad (four, two by
-  // two), phones (two phone screens)
+  // two), phones (two phone screens), each place empty or with its picture
+  // (src, or items for the sets); cut: a cut-out standing on the grass
   function grassRow(r) {
-    const box = (cls = "") => `<div class="pc-grass__ph${cls}"><span class="label">Coming soon</span></div>`;
+    // a place kept, or filled with its picture (src)
+    const box = (m = {}, cls = "") => m.src
+      ? `<figure class="pc-grass__ph pc-grass__ph--full${cls}"><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></figure>`
+      : `<div class="pc-grass__ph${cls}"><span class="label">Coming soon</span></div>`;
     const ph = (m) => {
-      if (m.ph === "halves") return `<div class="pc-grass__set pc-grass__set--halves" data-reveal>${box()}${box()}</div>`;
-      if (m.ph === "quad") return `<div class="pc-grass__set pc-grass__set--quad" data-reveal>${box()}${box()}${box()}${box()}</div>`;
-      if (m.ph === "phones") return `<div class="pc-grass__set pc-grass__set--phones" data-reveal>${box(" pc-grass__ph--phone")}${box(" pc-grass__ph--phone")}</div>`;
-      return `<div class="pc-grass__set pc-grass__set--wide" data-reveal>${box()}</div>`;
+      const it = m.items || [];
+      if (m.cut) return `<figure class="pc-grass__cut" style="width:${m.w}" data-reveal><img src="${m.cut}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio}" loading="lazy"></figure>`;
+      if (m.ph === "halves") return `<div class="pc-grass__set pc-grass__set--halves" data-reveal>${box(it[0])}${box(it[1])}</div>`;
+      if (m.ph === "quad") return `<div class="pc-grass__set pc-grass__set--quad" data-reveal>${[0, 1, 2, 3].map((i) => box(it[i])).join("")}</div>`;
+      if (m.ph === "phones") return `<div class="pc-grass__set pc-grass__set--phones" data-reveal>${box(it[0], " pc-grass__ph--phone")}${box(it[1], " pc-grass__ph--phone")}</div>`;
+      return `<div class="pc-grass__set pc-grass__set--wide" data-reveal>${box(m)}</div>`;
     };
     const v = r.video;
     return `<div class="pc-grass" style="background-color:${r.bg};background-image:url(${r.tile});--tile:${r.tileScale}">

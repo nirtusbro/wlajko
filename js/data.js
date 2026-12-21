@@ -268,7 +268,15 @@ window.SITE = {
         // see-through places for the work to come (ph: wide, halves, quad,
         // phones); a film at the foot (flip: upside down)
         { kind: "grass", bg: "#A5E35E", tile: "assets/img/dl-trava.png", tileScale: 600 / 1672,
-          items: [ { ph: "halves" }, { ph: "wide" }, { ph: "quad" }, { ph: "phones" }, { ph: "wide" } ],
+          items: [
+            { ph: "halves", items: [
+              { src: "assets/img/dl-plakat.webp", alt: "Samo uvereno! A city light poster in the street" },
+              { src: "assets/img/dl-polica.webp", alt: "Samo se uveri! Shelf wobblers by the cans in a shop" } ] },
+            { ph: "wide", src: "assets/img/dl-bilbord.webp", alt: "Samo uvereno! A billboard among the towers, clouds and a rainbow" },
+            { cut: "assets/img/dl-likovi.webp", ratio: "1044/510", w: "min(64%, calc(62svh * 1044 / 510))", alt: "The characters of the YouTube preroll serial: a fruit, a slice of watermelon and the owl can" },
+            { ph: "wide", src: "assets/img/dl-oblak-stalak.webp", alt: "Keep it delulu! A cloud-shaped display with the can" },
+            { cut: "assets/img/dl-telefoni.webp", ratio: "1400/964", w: "min(70%, calc(80svh * 1400 / 964))", alt: "Daily Delulu: posts on Instagram" },
+            { ph: "quad" } ],
           video: { src: "assets/img/dl-hero.mp4", flip: true, alt: "Guarana — the owl, upside down" } }
       ]
     },

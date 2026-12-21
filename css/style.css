@@ -543,6 +543,12 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-grass__set--phones { grid-template-columns: auto auto; }
 .pc-grass__ph { aspect-ratio: 16 / 9; display: grid; place-items: center; border: 3px dashed rgba(26, 26, 26, .5); border-radius: 18px; color: rgba(26, 26, 26, .55); }
 .pc-grass__ph--phone { aspect-ratio: 9 / 16; height: 72svh; border-radius: 36px; }
+/* a place filled: the picture in a dark line, like the drawings */
+.pc-grass__ph--full { margin: 0; overflow: hidden; border: 3px solid #1a1a1a; background: #1a1a1a; }
+.pc-grass__ph--full > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* a cut-out standing on the grass */
+.pc-grass__cut { margin: 0; }
+.pc-grass__cut > img { display: block; width: 100%; height: auto; }
 .pc-grass__film { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
 /* walking into the shade above the film: it starts at the edges, falls
    away to the middle like a sickle and rises again to the other edge, and
