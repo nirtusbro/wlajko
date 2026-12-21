@@ -254,15 +254,16 @@ window.SITE = {
         "Unfortunately, the proposal was rejected."
       ],
       contribution: ["Creative Idea, Key Message & LE Brand Name"],
-      // sky = a sky-blue stretch, one screen a segment (empty: true = a screen of
-      // open sky), with clouds drifting across it (see main.js: SKY_LANES)
+      // sky = a sky-blue stretch we go down through: the segments one under
+      // another, a plane between the first two, and the ground (ground: true)
+      // at the foot; clouds drift across it (see main.js: sky)
       media: [
         { kind: "sky", bg: "#80D1FF", plane: { src: "assets/img/dl-avion.webp", ratio: 1545 / 287, alt: "A little plane pulling a banner: Hvala mili" },
         clouds: ["assets/img/dl-oblak-01.svg", "assets/img/dl-oblak-02.svg", "assets/img/dl-oblak-03.svg"], items: [
           { src: "assets/img/dl-definicija.webp", ratio: "1672/941", alt: "Delulu (dih-LOO-loo), adjective, slang. Short for delusional. Believing something is true just because you want it to be. “He liked my story, so obviously we’re getting married. I’m so delulu.”" },
           { src: "assets/img/dl-manifesto.webp", ratio: "964/533", alt: "Manifesto. Ako misliš da kidaš – kidaš. Ako misliš da je realno – jeste. Ako misliš da uvek ima šanse – veruj. Ako si ti ubeđen, ko može da kaže drugačije? Being delulu je skroz okej, dokle god radiš ono što istinski voliš i želiš!" },
-          // more sky for the segments to come
-          { empty: true } ] }
+          // and down to the ground
+          { src: "assets/img/dl-zemlja.webp", ratio: "1672/940", ground: true, alt: "Samo uvereno! Novi ukus: Guarana No Sleep Delulubenica, a can on a green hill under a rainbow" } ] }
       ]
     },
     {

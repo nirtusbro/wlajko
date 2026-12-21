@@ -526,7 +526,10 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-sky__screen + .pc-sky__screen { margin-top: calc(50svh - min(var(--vw, 1vw) * 58.5 / (var(--r)), 60svh) / 2 + 4svh); }
 .pc-sky__open { height: 70svh; margin-top: 14svh; }
 /* the segments fade in where they stand */
-.js .pc-sky__screen[data-reveal] { transform: none; }
+.js .pc-sky__screen[data-reveal], .js .pc-sky__ground[data-reveal] { transform: none; }
+/* the ground at the foot of the sky, the width of the page */
+.pc-sky__ground { position: relative; z-index: 2; width: 100%; margin: 40svh 0 0; }
+.pc-sky__ground > img { display: block; width: 100%; height: auto; }
 .pc-sky__clouds { position: absolute; inset: 0; pointer-events: none; }
 .pc-sky__lane { position: absolute; left: 0; right: 0; z-index: 1; }
 /* the clouds level with a segment float over it */

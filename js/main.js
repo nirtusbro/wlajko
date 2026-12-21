@@ -672,6 +672,8 @@
   function skyRow(r) {
     return `<div class="pc-sky" style="background:${r.bg}" data-clouds="${esc(JSON.stringify(r.clouds))}"${r.plane ? ` data-plane="${esc(JSON.stringify(r.plane))}"` : ""}>${r.items.map((m) => m.empty
       ? `<div class="pc-sky__open" aria-hidden="true"></div>`
+      : m.ground
+      ? `<figure class="pc-sky__ground" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio}"></figure>`
       : `<figure class="pc-sky__screen" style="--r:${m.ratio}" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio};--r:${m.ratio}"></figure>`).join("")}</div>`;
   }
   function sky(el) {
@@ -692,6 +694,9 @@
       });
       const level = (y0, y1) => busy.some(([a, b]) => y1 > a && y0 < b);
       const start = rnd(1.5, 6) * u, end = H - 1.5 * u, air = 2.5 * u;
+      // the ground we land on: down there only small clouds, behind it all
+      const groundImg = el.querySelector(".pc-sky__ground img");
+      const ground = groundImg ? groundImg.getBoundingClientRect().top - top : end;
       let html = "", i = 0;
       const lane = (y, w, c, size, card, n = 1) => {
         const h = w * CLOUD_RATIO[c], v = rnd(...CLOUD_SIZES[size].v) * u, t = (W + w) / v;
@@ -705,7 +710,7 @@
       };
       // First the giants: one in each stretch of open sky big enough for
       // one (most of the time), anywhere in it
-      const giants = [], edges = [start, ...busy.flat(), end];
+      const giants = [], edges = [start, ...busy.flat(), Math.min(end, ground - air)];
       for (let g = 0; g < edges.length; g += 2) {
         const [a, b] = [edges[g], edges[g + 1]], c = Math.floor(Math.random() * 3);
         const wMax = Math.min(CLOUD_SIZES.giant.w[1] * u, (b - a) / CLOUD_RATIO[c]);
@@ -736,7 +741,7 @@
         let size, w, h;
         const pick = (k) => { size = k; w = rnd(...CLOUD_SIZES[k].w) * u; h = w * CLOUD_RATIO[c]; };
         pick(roll < 0.3 ? "small" : roll < 0.7 ? "medium" : "large");
-        while ((level(y, y + h) || clash(y, y + h) || y + h > end) && size !== "small") pick(CLOUD_ORDER[CLOUD_ORDER.indexOf(size) - 1]);
+        while ((level(y, y + h) || clash(y, y + h) || y + h > end || y + h > ground) && size !== "small") pick(CLOUD_ORDER[CLOUD_ORDER.indexOf(size) - 1]);
         if (level(y, y + h) && !clash(y, y + h)) pick(Math.random() < 0.05 ? "large" : "small");
         // no room left before a giant: go on under it
         const g = clash(y, y + h);
@@ -745,7 +750,7 @@
         // some strips stay empty, so the sky breathes; level with a segment
         // a cloud now and then, two at the most
         const card = busy.findIndex(([a, b]) => y + h > a && y < b);
-        const skip = card >= 0 ? (over[card] || 0) >= 2 || Math.random() < 0.55 : Math.random() < 0.15;
+        const skip = card >= 0 ? (over[card] || 0) >= 2 || Math.random() < 0.55 : Math.random() < (y + h > ground ? 0.35 : 0.15);
         if (!skip) {
           if (card >= 0) over[card] = (over[card] || 0) + 1;
           // a second cloud follows the first, a third to two thirds of a
