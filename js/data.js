@@ -281,12 +281,18 @@ window.SITE = {
         // phones); a film at the foot (flip: upside down)
         { kind: "grass", bg: "#A5E35E", tile: "assets/img/dl-trava.png", tileScale: 600 / 1672,
           items: [
+            // the transparent OOH among the towers
+            { ph: "wide", src: "assets/img/dl-ooh-providni.webp", alt: "Samo uvereno! Novi ukus. A see-through billboard among the towers: the can in front of a rainbow, clouds along the bottom" },
+            // two halves of the same width: the city light, and one to come
             { ph: "halves", items: [
-              { src: "assets/img/dl-plakat.webp", alt: "Samo uvereno! A city light poster in the street" },
-              { src: "assets/img/dl-polica.webp", alt: "Samo se uveri! Shelf wobblers by the cans in a shop" } ] },
-            { ph: "wide", src: "assets/img/dl-bilbord.webp", alt: "Samo uvereno! A billboard among the towers, clouds and a rainbow" },
+              { src: "assets/img/dl-citylight.webp", alt: "Samo uvereno! Novi ukus. A city light poster by a wall in the sun" },
+              {} ] },
+            { ph: "wide", src: "assets/img/dl-bilbord-2.webp", alt: "Samo uvereno! Novi ukus. A billboard over the street, the can on a green hill" },
+            // POSM: one long strip, the shelf on two thirds of it, and the
+            // wobbler on the last third, rising out of the strip
+            { posm: { shelf: "assets/img/dl-posm-polica.webp", wobbler: "assets/img/dl-wobbler.webp", bg: "#47BAEE",
+              alt: "Samo se uveri! Novi ukus. Shelf wobblers by a row of cans in a shop", wobblerAlt: "Keep it delulu! A cloud-shaped wobbler with the can" } },
             { cut: "assets/img/dl-likovi.webp", ratio: "1044/510", w: "min(64%, calc(62svh * 1044 / 510))", alt: "The characters of the YouTube preroll serial: a fruit, a slice of watermelon and the owl can" },
-            { ph: "wide", src: "assets/img/dl-oblak-stalak.webp", alt: "Keep it delulu! A cloud-shaped display with the can" },
             { cut: "assets/img/dl-telefoni.webp", ratio: "1400/964", w: "min(70%, calc(80svh * 1400 / 964))", alt: "Daily Delulu: posts on Instagram" },
             { ph: "quad" } ],
           video: { src: "assets/img/dl-hero.mp4", flip: true, alt: "Guarana — the owl, upside down" } }
