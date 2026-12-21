@@ -656,20 +656,21 @@
   // little differently: the sky is cut into strips, one over another with
   // some air between, so no two clouds ever touch, and none of them reaches
   // past the top or the bottom of the sky. A strip level with a segment
-  // carries only a small cloud (if any), which floats over it; the strips
-  // in the open sky take a cloud of any size. The small ones drift slowly,
-  // the big ones (nearer) a little faster, never in a hurry.
+  // carries a small cloud (if any), rarely a big one, which floats over it;
+  // the strips in the open sky take a cloud of any size, mostly a middle
+  // one. The small ones drift slowly, the big ones (nearer) a little
+  // faster, never in a hurry.
   const CLOUD_RATIO = [199 / 362, 239 / 534, 256 / 572];
   const CLOUD_SIZES = {
     // w: width in svh, v: speed in svh a second
-    small: { w: [7, 11], v: [0.7, 1.3] },
-    medium: { w: [15, 23], v: [1.1, 1.9] },
-    large: { w: [28, 44], v: [1.6, 2.6] }
+    small: { w: [10, 13], v: [0.8, 1.2] },
+    medium: { w: [15, 19], v: [1.1, 1.5] },
+    large: { w: [21, 26], v: [1.4, 1.9] }
   };
   function skyRow(r) {
     return `<div class="pc-sky" style="background:${r.bg}" data-clouds="${esc(JSON.stringify(r.clouds))}">${r.items.map((m) => m.empty
       ? `<div class="pc-sky__open" aria-hidden="true"></div>`
-      : `<figure class="pc-sky__screen" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio};--r:${m.ratio}"></figure>`).join("")}</div>`;
+      : `<figure class="pc-sky__screen" style="--r:${m.ratio}" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio};--r:${m.ratio}"></figure>`).join("")}</div>`;
   }
   function sky(el) {
     const clouds = JSON.parse(el.dataset.clouds);
@@ -691,16 +692,19 @@
       const over = [];
       const end = H - 1.5 * u;
       while (y < end) {
-        // the cloud this strip could take, and whether it is level with a segment
-        let size = Math.random() < 0.4 ? "small" : Math.random() < 0.55 ? "medium" : "large";
-        let c = Math.floor(Math.random() * 3);
+        // the cloud this strip takes: in the open sky mostly a middle one;
+        // level with a segment a small one, now and then (1 in 20) a big one
+        const roll = Math.random();
+        let size = roll < 0.3 ? "small" : roll < 0.75 ? "medium" : "large";
+        const c = Math.floor(Math.random() * 3);
         let w = rnd(...CLOUD_SIZES[size].w) * u, h = w * CLOUD_RATIO[c];
         if (level(y, y + h)) {
-          size = "small"; w = rnd(...CLOUD_SIZES.small.w) * u; h = w * CLOUD_RATIO[c];
+          size = Math.random() < 0.05 ? "large" : "small";
+          w = rnd(...CLOUD_SIZES[size].w) * u; h = w * CLOUD_RATIO[c];
         }
         if (y + h > end) break;
         // some strips stay empty, so the sky breathes; level with a segment
-        // only a small cloud now and then, two at the most
+        // a cloud now and then, two at the most
         const card = busy.findIndex(([a, b]) => y + h > a && y < b);
         const skip = card >= 0 ? (over[card] || 0) >= 2 || Math.random() < 0.55 : Math.random() < 0.15;
         if (!skip) {
