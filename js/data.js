@@ -241,6 +241,8 @@ window.SITE = {
     {
       slug: "delulu", client: "Guarana", title: "Delulu", local: "Delulu",
       cover: "assets/img/dl-cover.jpg", coverVideo: "assets/img/dl-cover.mp4",
+      // once Delulu has been opened in this session, the owl on its tile is awake
+      coverSeen: { src: "assets/img/dl-hero.mp4", poster: "assets/img/dl-hero.jpg" },
       size: "mid", shape: "rect", bg: "#D20001", fg: "#F4F2EE",
       hero: "assets/img/dl-hero.jpg",
       // the hero is a looping film (the owl blinking); hero is its still

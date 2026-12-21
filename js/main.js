@@ -442,11 +442,24 @@
   }
 
   /* --------------------------------------------------------------- WORK */
+  // The projects opened in this session (until the tab or window is closed)
+  const seen = (p) => { try { return !!p.coverSeen && sessionStorage.getItem(`seen:${p.slug}`) === "1"; } catch (e) { return false; } };
+  const markSeen = (slug) => { try { sessionStorage.setItem(`seen:${slug}`, "1"); } catch (e) { /* no storage */ } };
+  // back on a page kept as it was (the back button), wake the films whose project has been seen since
+  addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    document.querySelectorAll(".tile video[data-slug]").forEach((v) => {
+      const p = S.projects.find((x) => x.slug === v.dataset.slug);
+      if (p && seen(p) && !v.src.endsWith(p.coverSeen.src)) { v.poster = p.coverSeen.poster; v.src = p.coverSeen.src; v.play().catch(() => {}); }
+    });
+  });
   // The projects as a mosaic of rows, after the reference. The rows are
   // listed in data.js: work.layout for the Work page, work.teaser for home.
   function workTile(p, kind) {
-    // a film for a cover (coverVideo) loops on its own, its first frame (cover) until it plays
-    const face = p.coverVideo ? `<video src="${p.coverVideo}" poster="${p.cover}" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`
+    // a film for a cover (coverVideo) loops on its own, its first frame (cover) until it plays;
+    // once the project has been seen in this session, it may wake to another (coverSeen)
+    const film = seen(p) ? p.coverSeen : { src: p.coverVideo, poster: p.cover };
+    const face = p.coverVideo ? `<video src="${film.src}" poster="${film.poster}" autoplay muted loop playsinline preload="metadata" aria-hidden="true"${p.coverSeen ? ` data-slug="${p.slug}"` : ""}></video>`
       : p.cover ? `<img src="${p.cover}" alt="" loading="lazy">` : `<span>${esc(p.local)}</span>`;
     // a black card would vanish on the black page: it gets a dark grey
     return `<a class="tile tile--${kind}" href="${projectUrl(p.slug)}" data-reveal>
@@ -634,6 +647,7 @@
         <span class="pc-next__title">${esc(next.title)} <b aria-hidden="true">→</b></span>
       </a>`;
     document.querySelectorAll(".pc-heroes").forEach(heroSlider);
+    markSeen(p.slug);
     if (p.heroAnchor) heroAnchor(p.heroAnchor);
     document.querySelectorAll(".pc-sky").forEach(sky);
     document.querySelectorAll(".pc-grass").forEach(grass);
