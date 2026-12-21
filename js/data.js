@@ -243,6 +243,8 @@ window.SITE = {
       cover: "assets/img/dl-cover.jpg", coverVideo: "assets/img/dl-cover.mp4",
       // once Delulu has been opened in this session, the owl on its tile is awake
       coverSeen: { src: "assets/img/dl-hero.mp4", poster: "assets/img/dl-hero.jpg" },
+      // the page as black as the owl
+      pageBg: "#000",
       size: "mid", shape: "rect", bg: "#D20001", fg: "#F4F2EE",
       hero: "assets/img/dl-hero.jpg",
       // the hero is a looping film (the owl blinking); hero is its still
@@ -261,8 +263,9 @@ window.SITE = {
       // another, a plane between the first two, and the ground (ground: true)
       // at the foot; clouds drift across it (see main.js: sky)
       media: [
-        { kind: "sky", bg: "#80D1FF", plane: { src: "assets/img/dl-avion.webp", ratio: 1545 / 287, alt: "A little plane pulling a banner: Hvala mili" },
+        { kind: "sky", bg: "#80D1FF", shade: true, plane: { src: "assets/img/dl-avion.webp", ratio: 1545 / 287, alt: "A little plane pulling a banner: Hvala mili" },
         clouds: ["assets/img/dl-oblak-01.svg", "assets/img/dl-oblak-02.svg", "assets/img/dl-oblak-03.svg"], items: [
+          { src: "assets/img/dl-osoba.webp", ratio: "1594/919", alt: "The person that made this is DELULU & thinks this is very nice." },
           { src: "assets/img/dl-definicija.webp", ratio: "1672/941", alt: "Delulu (dih-LOO-loo), adjective, slang. Short for delusional. Believing something is true just because you want it to be. “He liked my story, so obviously we’re getting married. I’m so delulu.”" },
           { src: "assets/img/dl-manifesto.webp", ratio: "964/533", alt: "Manifesto. Ako misliš da kidaš – kidaš. Ako misliš da je realno – jeste. Ako misliš da uvek ima šanse – veruj. Ako si ti ubeđen, ko može da kaže drugačije? Being delulu je skroz okej, dokle god radiš ono što istinski voliš i želiš!" },
           // and down to the ground

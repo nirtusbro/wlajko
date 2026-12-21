@@ -521,10 +521,16 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-sky__screen { position: relative; z-index: 5; width: 100%; margin: 0; display: flex; justify-content: center; }
 .pc-sky__screen > img { display: block; width: min(58.5%, calc(60svh * var(--r))); height: auto; }
 /* a segment's height: its width over its ratio. The next one stands far
-   enough below that when it is in the middle of the screen, the one
-   before has gone out at the top */
-.pc-sky__screen + .pc-sky__screen { margin-top: calc(50svh - min(var(--vw, 1vw) * 58.5 / (var(--r)), 60svh) / 2 + 4svh); }
+   enough below that when either is in the middle of the screen, the other
+   is out of it */
+.pc-sky__screen + .pc-sky__screen { margin-top: calc(50svh - min(var(--vw, 1vw) * 58.5 / (var(--r)), var(--vw, 1vw) * 58.5 / (var(--rp)), 60svh) / 2 + 4svh); }
 .pc-sky__open { height: 70svh; margin-top: 14svh; }
+/* coming out of the dark at the top of the sky: the shade lifts at the
+   edges first and, like a sickle, last of all in the middle (the shade at
+   the foot of the grass the other way up); then a little open sky */
+.pc-sky--shaded { padding-top: 90svh; }
+.pc-sky__shade { position: absolute; z-index: 7; left: 0; right: 0; top: 0; height: 60svh; pointer-events: none;
+  background: radial-gradient(ellipse 70% 100% at 50% 100%, rgba(0,0,0,0) 72%, rgba(0,0,0,.18) 79%, rgba(0,0,0,.5) 87%, rgba(0,0,0,.85) 95%, #000 100%); }
 /* the segments fade in where they stand */
 .js .pc-sky__screen[data-reveal], .js .pc-sky__ground[data-reveal] { transform: none; }
 /* the ground at the foot of the sky, the width of the page */

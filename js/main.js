@@ -648,6 +648,7 @@
       </a>`;
     document.querySelectorAll(".pc-heroes").forEach(heroSlider);
     markSeen(p.slug);
+    document.body.style.background = p.pageBg || "";
     if (p.heroAnchor) heroAnchor(p.heroAnchor);
     document.querySelectorAll(".pc-sky").forEach(sky);
     document.querySelectorAll(".pc-grass").forEach(grass);
@@ -699,11 +700,11 @@
     far: { f: 0.3, w: [7, 10.5], v: [0.45, 0.85], air: [3, 10], ground: [1.5, 4], skip: 0.15, o: 0.72 }
   };
   function skyRow(r) {
-    return `<div class="pc-sky" style="background:${r.bg}" data-clouds="${esc(JSON.stringify(r.clouds))}"${r.plane ? ` data-plane="${esc(JSON.stringify(r.plane))}"` : ""}>${r.items.map((m) => m.empty
+    return `<div class="pc-sky${r.shade ? " pc-sky--shaded" : ""}" style="background:${r.bg}" data-clouds="${esc(JSON.stringify(r.clouds))}"${r.plane ? ` data-plane="${esc(JSON.stringify(r.plane))}"` : ""}>${r.shade ? `<div class="pc-sky__shade" aria-hidden="true"></div>` : ""}${r.items.map((m, i) => m.empty
       ? `<div class="pc-sky__open" aria-hidden="true"></div>`
       : m.ground
       ? `<figure class="pc-sky__ground" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio}"></figure>`
-      : `<figure class="pc-sky__screen" style="--r:${m.ratio}" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio};--r:${m.ratio}"></figure>`).join("")}</div>`;
+      : `<figure class="pc-sky__screen" style="--r:${m.ratio};--rp:${(r.items[i - 1] || m).ratio}" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio};--r:${m.ratio}"></figure>`).join("")}</div>`;
   }
   function sky(el) {
     const clouds = JSON.parse(el.dataset.clouds);
@@ -771,11 +772,11 @@
           if (placed.every((p) => Math.abs(p - y) * g > 40 * u)) { placed.push(y); lane("near", y, w, c); }
         }
       }
-      // a little plane half way between the first two segments, on its own
+      // a little plane half way between the last two segments, on its own
       // line left to right, faster than the clouds; out on the right, it
       // comes in again on the left
       if (plane && cards.length > 1) {
-        const [a, b] = [cards[0][1], cards[1][0]];
+        const [a, b] = [cards[cards.length - 2][1], cards[cards.length - 1][0]];
         const h = Math.min(6.5 * u, (b - a) * 0.4), w = h * plane.ratio, t = (W + w) / (9 * u), y = (a + b - h) / 2;
         html += `<span class="pc-sky__lane pc-sky__lane--plane" style="top:${y.toFixed(1)}px;height:${h.toFixed(1)}px">
           <span class="pc-sky__plane" style="width:${w.toFixed(1)}px;animation-duration:${t.toFixed(1)}s;animation-delay:${(-Math.random() * t).toFixed(1)}s">
