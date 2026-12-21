@@ -253,7 +253,13 @@ window.SITE = {
         "The flavor was named <strong>Delulubenica</strong> /meaning delusional watermelon in Serbian/, although the flavor was meant to be nothing like a watermelon.",
         "Unfortunately, the proposal was rejected."
       ],
-      contribution: ["Creative Idea, Key Message & LE Brand Name"], media: []
+      contribution: ["Creative Idea, Key Message & LE Brand Name"],
+      // sky = a sky-blue stretch, one screen a segment, with clouds drifting
+      // across it (see main.js: SKY_LANES)
+      media: [
+        { kind: "sky", bg: "#80D1FF", clouds: ["assets/img/dl-oblak-01.svg", "assets/img/dl-oblak-02.svg", "assets/img/dl-oblak-03.svg"], items: [
+          { src: "assets/img/dl-definicija.webp", ratio: "1672/941", alt: "Delulu (dih-LOO-loo), adjective, slang. Short for delusional. Believing something is true just because you want it to be. “He liked my story, so obviously we’re getting married. I’m so delulu.”" } ] }
+      ]
     },
     {
       slug: "ovo-sve-znas", client: "Erste Bank", title: "Ovo sve znaš", local: "Ovo sve znaš",
