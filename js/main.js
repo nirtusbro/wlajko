@@ -703,9 +703,9 @@
     return `<div class="pc-sky${r.shade ? " pc-sky--shaded" : ""}" style="background:${r.bg}" data-clouds="${esc(JSON.stringify(r.clouds))}"${r.plane ? ` data-plane="${esc(JSON.stringify(r.plane))}"` : ""}>${r.shade ? `<div class="pc-sky__shade" aria-hidden="true"></div>` : ""}${r.items.map((m, i) => m.empty
       ? `<div class="pc-sky__open" aria-hidden="true"></div>`
       : m.tiles
-      ? `<figure class="pc-sky__screen pc-sky__tiles" style="--r:3.98;--rp:${r.items[i - 1].ratio}" data-reveal>${m.tiles.map((t, k) => (k ? `<span class="pc-sky__plus" aria-hidden="true"></span>` : "") + `<span class="pc-sky__tile">${t.video
+      ? `<figure class="pc-sky__screen pc-sky__tiles" style="--r:0.5;--rp:${r.items[i - 1].ratio}" data-reveal><div class="pc-sky__grid">${m.tiles.map((t) => `<span class="pc-sky__tile">${t.video
         ? `<video src="${t.video}" poster="${t.poster}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(t.alt)}"></video>`
-        : `<img src="${t.src}" alt="${esc(t.alt)}" loading="lazy">`}</span>`).join("")}</figure>`
+        : `<img src="${t.src}" alt="${esc(t.alt)}" loading="lazy">`}</span>`).join("")}<span class="pc-sky__plus" aria-hidden="true"></span></div></figure>`
       : m.ground
       ? `<figure class="pc-sky__ground" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio}"></figure>`
       : `<figure class="pc-sky__screen" style="--r:${m.ratio};--rp:${(r.items[i - 1] || m).ratio}" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio};--r:${m.ratio}"></figure>`).join("")}</div>`;

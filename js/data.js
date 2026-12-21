@@ -268,7 +268,7 @@ window.SITE = {
           { src: "assets/img/dl-osoba.webp", ratio: "1594/919", alt: "The person that made this is DELULU & thinks this is very nice." },
           { src: "assets/img/dl-definicija.webp", ratio: "1672/941", alt: "Delulu (dih-LOO-loo), adjective, slang. Short for delusional. Believing something is true just because you want it to be. “He liked my story, so obviously we’re getting married. I’m so delulu.”" },
           { src: "assets/img/dl-manifesto.webp", ratio: "964/533", alt: "Manifesto. Ako misliš da kidaš – kidaš. Ako misliš da je realno – jeste. Ako misliš da uvek ima šanse – veruj. Ako si ti ubeđen, ko može da kaže drugačije? Being delulu je skroz okej, dokle god radiš ono što istinski voliš i želiš!" },
-          // what Delulubenica is made of, four tiles in a row: watermelon + delulu + a hug + the owl
+          // what Delulubenica is made of, four tiles two by two: watermelon + delulu + a hug + the owl
           { tiles: [
             { src: "assets/img/dl-lubenica.webp", alt: "Watermelon flesh, a row of black seeds" },
             { src: "assets/img/dl-solulu.webp", alt: "Delulu is the solulu, on pastel swirls" },
