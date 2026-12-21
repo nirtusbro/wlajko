@@ -259,7 +259,7 @@ window.SITE = {
       media: [
         { kind: "sky", bg: "#80D1FF", clouds: ["assets/img/dl-oblak-01.svg", "assets/img/dl-oblak-02.svg", "assets/img/dl-oblak-03.svg"], items: [
           { src: "assets/img/dl-definicija.webp", ratio: "1672/941", alt: "Delulu (dih-LOO-loo), adjective, slang. Short for delusional. Believing something is true just because you want it to be. “He liked my story, so obviously we’re getting married. I’m so delulu.”" },
-          { src: "assets/img/dl-manifesto.webp", ratio: "1622/883", alt: "Manifesto. Ako misliš da kidaš – kidaš. Ako misliš da je realno – jeste. Ako misliš da uvek ima šanse – veruj. Ako si ti ubeđen, ko može da kaže drugačije? Being delulu je skroz okej, dokle god radiš ono što istinski voliš i želiš!" },
+          { src: "assets/img/dl-manifesto.webp", ratio: "964/533", alt: "Manifesto. Ako misliš da kidaš – kidaš. Ako misliš da je realno – jeste. Ako misliš da uvek ima šanse – veruj. Ako si ti ubeđen, ko može da kaže drugačije? Being delulu je skroz okej, dokle god radiš ono što istinski voliš i želiš!" },
           // more sky for the segments to come
           { empty: true } ] }
       ]

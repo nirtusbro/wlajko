@@ -631,6 +631,7 @@
       </a>`;
     document.querySelectorAll(".pc-heroes").forEach(heroSlider);
     if (p.heroAnchor) heroAnchor(p.heroAnchor);
+    document.querySelectorAll(".pc-sky").forEach(sky);
   }
 
   // A hero film placed by one point of its frame (a: x, y on its w x h grid):
@@ -649,46 +650,84 @@
     addEventListener("resize", fit);
   }
 
-  // The clouds on a sky, a screen at a time. Each lane is a strip of the
-  // screen (top and height in svh, so it holds on any screen) and the lanes
-  // never overlap, so the clouds never touch; the clouds of one lane are the
-  // same size and speed, half a crossing apart. Every cloud is always seen
-  // whole: the lanes stay inside the sky, and on a screen with a segment they
-  // keep to the strips above and below it, never crossing it.
-  // c = which cloud, w = its width in svh, dir = 1 left to right, -1 right to
-  // left, t = seconds to cross (the big ones nearer, so faster), n = clouds in
-  // the lane. Every other screen takes the lanes mirrored.
-  const SKY_LANES = {
-    // the segment fills 22–78svh (see .pc-sky__screen)
-    segment: [
-      { top: 2.5, c: 1, w: 36, dir: 1, t: 60, n: 2 },
-      { top: 81, c: 2, w: 34, dir: -1, t: 66, n: 2 }
-    ],
-    open: [
-      { top: 4, c: 1, w: 40, dir: 1, t: 64, n: 2 },
-      { top: 27, c: 0, w: 18, dir: -1, t: 96, n: 1 },
-      { top: 42, c: 2, w: 28, dir: 1, t: 80, n: 2 },
-      { top: 60, c: 0, w: 15, dir: -1, t: 104, n: 1 },
-      { top: 74, c: 2, w: 44, dir: -1, t: 56, n: 2 }
-    ]
-  };
+  // A sky we go down through: the segments one under another, a little sky
+  // between them, and clouds drifting across. The clouds are laid out once
+  // the sky has its size (and again when the window changes), each time a
+  // little differently: the sky is cut into strips, one over another with
+  // some air between, so no two clouds ever touch, and none of them reaches
+  // past the top or the bottom of the sky. A strip level with a segment
+  // carries only a small cloud (if any), which floats over it; the strips
+  // in the open sky take a cloud of any size. The small ones drift slowly,
+  // the big ones (nearer) a little faster, never in a hurry.
   const CLOUD_RATIO = [199 / 362, 239 / 534, 256 / 572];
+  const CLOUD_SIZES = {
+    // w: width in svh, v: speed in svh a second
+    small: { w: [7, 11], v: [0.7, 1.3] },
+    medium: { w: [15, 23], v: [1.1, 1.9] },
+    large: { w: [28, 44], v: [1.6, 2.6] }
+  };
   function skyRow(r) {
-    let clouds = "";
-    r.items.forEach((m, k) => (m.empty ? SKY_LANES.open : SKY_LANES.segment).forEach((l, i) => {
-      const dir = k % 2 ? -l.dir : l.dir;
-      // spread the lanes along their crossing so the sky is never empty
-      const start = ((i * 37 + k * 53) % 100) / 100;
-      for (let c = 0; c < l.n; c++) {
-        const delay = -((start + c / l.n) % 1) * l.t;
-        clouds += `<span class="pc-sky__lane" style="top:calc(${k * 100 + l.top} * 1svh);height:calc(${(l.w * CLOUD_RATIO[l.c]).toFixed(2)} * 1svh)">
-        <span class="pc-sky__cloud pc-sky__cloud--${dir > 0 ? "ltr" : "rtl"}" style="width:calc(${l.w} * 1svh);animation-duration:${l.t}s;animation-delay:${delay.toFixed(1)}s">
-          <img src="${r.clouds[l.c]}" alt="" style="animation-delay:${(-i * 1.7).toFixed(1)}s"></span></span>`;
+    return `<div class="pc-sky" style="background:${r.bg}" data-clouds="${esc(JSON.stringify(r.clouds))}">${r.items.map((m) => m.empty
+      ? `<div class="pc-sky__open" aria-hidden="true"></div>`
+      : `<figure class="pc-sky__screen" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio};--r:${m.ratio}"></figure>`).join("")}</div>`;
+  }
+  function sky(el) {
+    const clouds = JSON.parse(el.dataset.clouds);
+    const layer = document.createElement("div");
+    layer.className = "pc-sky__clouds";
+    layer.setAttribute("aria-hidden", "true");
+    el.prepend(layer);
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const lay = () => {
+      const u = window.innerHeight / 100, W = el.clientWidth, H = el.clientHeight;
+      const top = el.getBoundingClientRect().top;
+      // where the segments stand, with a little air round them
+      const busy = [...el.querySelectorAll(".pc-sky__screen img")].map((img) => {
+        const b = img.getBoundingClientRect();
+        return [b.top - top - 2 * u, b.bottom - top + 2 * u];
+      });
+      const level = (y0, y1) => busy.some(([a, b]) => y1 > a && y0 < b);
+      let html = "", y = rnd(1.5, 6) * u, i = 0;
+      const over = [];
+      const end = H - 1.5 * u;
+      while (y < end) {
+        // the cloud this strip could take, and whether it is level with a segment
+        let size = Math.random() < 0.4 ? "small" : Math.random() < 0.55 ? "medium" : "large";
+        let c = Math.floor(Math.random() * 3);
+        let w = rnd(...CLOUD_SIZES[size].w) * u, h = w * CLOUD_RATIO[c];
+        if (level(y, y + h)) {
+          size = "small"; w = rnd(...CLOUD_SIZES.small.w) * u; h = w * CLOUD_RATIO[c];
+        }
+        if (y + h > end) break;
+        // some strips stay empty, so the sky breathes; level with a segment
+        // only a small cloud now and then, two at the most
+        const card = busy.findIndex(([a, b]) => y + h > a && y < b);
+        const skip = card >= 0 ? (over[card] || 0) >= 2 || Math.random() < 0.55 : Math.random() < 0.15;
+        if (!skip) {
+          const v = rnd(...CLOUD_SIZES[size].v) * u, t = (W + w) / v;
+          // a second cloud follows the first, a third to two thirds of a
+          // crossing behind, so they never come as a matching pair
+          const n = size === "large" || card >= 0 || Math.random() < 0.5 ? 1 : 2, start = Math.random(), lag = rnd(0.33, 0.67);
+          const dir = Math.random() < 0.5 ? "ltr" : "rtl";
+          if (card >= 0) over[card] = (over[card] || 0) + 1;
+          for (let k = 0; k < n; k++) {
+            html += `<span class="pc-sky__lane${card >= 0 ? " pc-sky__lane--over" : ""}" style="top:${y.toFixed(1)}px;height:${h.toFixed(1)}px">
+              <span class="pc-sky__cloud pc-sky__cloud--${dir}" style="width:${w.toFixed(1)}px;animation-duration:${t.toFixed(1)}s;animation-delay:${(-((start + k * lag) % 1) * t).toFixed(1)}s">
+              <img src="${clouds[c]}" alt="" style="animation-delay:${(-i * 1.7).toFixed(1)}s"></span></span>`;
+          }
+          i++;
+        }
+        // air before the next strip: always more than the clouds' rise and fall
+        y += (skip ? 0 : h) + rnd(2.5, card >= 0 ? 14 : 9) * u;
       }
-    }));
-    return `<div class="pc-sky" style="background:${r.bg}">${clouds}${r.items.map((m) => m.empty
-      ? `<div class="pc-sky__screen" aria-hidden="true"></div>`
-      : `<figure class="pc-sky__screen" data-reveal><img src="${m.src}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio};--r:${m.ratio}" loading="lazy"></figure>`).join("")}</div>`;
+      layer.innerHTML = html;
+    };
+    let w0 = 0, h0 = 0, timer;
+    new ResizeObserver(() => {
+      if (el.clientWidth === w0 && el.clientHeight === h0) return;
+      w0 = el.clientWidth; h0 = el.clientHeight;
+      clearTimeout(timer); timer = setTimeout(lay, 150);
+    }).observe(el);
   }
 
   // one hero a slide; the arrows go round (after the last comes the first)
