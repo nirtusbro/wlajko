@@ -608,19 +608,10 @@
     const media = (videoUsed || !video ? "" : video) + rows;
 
 
-    // a hero whose eyes blink: the picture without the eyes, the eyes on top
-    function heroBlink(p) {
-      const b = p.heroBlink;
-      return `<svg class="pc-hero__blink" viewBox="0 0 ${b.w} ${b.h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(p.client)} — ${esc(p.title)}">
-        <image href="${b.base}" width="${b.w}" height="${b.h}"/>
-        ${b.eyes.map((e) => `<image class="pc-hero__eye" href="${e.src}" x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}"/>`).join("")}
-      </svg>`;
-    }
-
     $("#app").innerHTML = `
       ${nav(heroDark ? "light" : "")}
       <header class="pc-hero${onImage ? " pc-hero--image" : ""}" style="background:${p.bg};color:${onImage ? "var(--paper)" : p.fg}">
-        ${p.heroBlink ? heroBlink(p) : onImage ? `<img src="${p.hero}" alt="${esc(p.client)} — ${esc(p.title)}">` : ""}
+        ${p.heroVideo ? `<video src="${p.heroVideo}" poster="${p.hero}" autoplay muted loop playsinline aria-label="${esc(p.client)} — ${esc(p.title)}"></video>` : onImage ? `<img src="${p.hero}" alt="${esc(p.client)} — ${esc(p.title)}">` : ""}
         <div class="pc-hero__text">
           <h1 class="pc-title">${esc(p.title)}</h1>
           <p class="wk-small pc-hero__sub">${p.localAbove ? `${esc(p.local)}<br>${esc(p.partner || p.client)}` : `${esc(p.partner || p.client)}${p.local && p.local !== p.title && p.slug !== "misc" ? ` <i>•</i> ${esc(p.local)}` : ""}`}</p>

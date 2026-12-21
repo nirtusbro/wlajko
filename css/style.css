@@ -378,20 +378,7 @@ body[data-page="work"] { background: var(--ink); color: var(--paper); }
    among them), the punchline small at the bottom, then the next project. */
 body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; }
-.pc-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: pcZoom 2.2s var(--ease) both; }
-/* a hero that blinks, owl-like: once, a pause, then twice quickly */
-.pc-hero__blink { position: absolute; inset: 0; width: 100%; height: 100%; animation: pcZoom 2.2s var(--ease) both; }
-.pc-hero__eye { transform-box: fill-box; transform-origin: 50% 55%; animation: pcBlink 5.2s 1.4s infinite; }
-@keyframes pcBlink {
-  0%, 10% { transform: scaleY(1); }
-  13% { transform: scaleY(.04); }
-  17%, 58% { transform: scaleY(1); }
-  60% { transform: scaleY(.04); }
-  62.5%, 64% { transform: scaleY(1); }
-  66% { transform: scaleY(.04); }
-  68.5%, 100% { transform: scaleY(1); }
-}
-@media (prefers-reduced-motion: reduce) { .pc-hero__eye { animation: none; } }
+.pc-hero img, .pc-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: pcZoom 2.2s var(--ease) both; }
 .pc-hero--image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(1,1,1,.5) 0, rgba(1,1,1,.25) 30%, rgba(1,1,1,.25) 70%, rgba(1,1,1,.6) 100%); }
 @keyframes pcZoom { from { transform: scale(1.12); } }
 /* the title sits in the middle of the hero */
