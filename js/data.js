@@ -244,6 +244,9 @@ window.SITE = {
       hero: "assets/img/dl-hero.jpg",
       // the hero is a looping film (the owl blinking); hero is its still
       heroVideo: "assets/img/dl-hero.mp4",
+      // the tip of the beak (on the film's 2048 x 1152 grid) in the middle,
+      // "Guarana" just under it
+      heroAnchor: { x: 1013.5, y: 1001, w: 2048, h: 1152, gap: 40 },
       text: [
         "The most popular energy drink in Serbia, Guarana, traditionally launches a Limited Edition flavor every year. For the needs of the pitch presentation, our task was to develop a creative idea behind the flavor for the upcoming year.",
         "As Gen Z was the core TG, we found the solulu in delulu – the coping mechanism, a way the Gen Zers boost their self-confidence, and fulfill desires, dreams and passions, regardless of what others think about it. Carpe Diem of the new generation.",

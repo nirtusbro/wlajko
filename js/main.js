@@ -628,6 +628,23 @@
         <span class="pc-next__title">${esc(next.title)} <b aria-hidden="true">→</b></span>
       </a>`;
     document.querySelectorAll(".pc-heroes").forEach(heroSlider);
+    if (p.heroAnchor) heroAnchor(p.heroAnchor);
+  }
+
+  // A hero film placed by one point of its frame (a: x, y on its w x h grid):
+  // the point sits in the middle of the screen's width, the film still
+  // covers the hero, and the line under the title lines up under the point.
+  function heroAnchor(a) {
+    const hero = $(".pc-hero"), media = $(".pc-hero video, .pc-hero img"), sub = $(".pc-hero__sub");
+    const fit = () => {
+      const W = hero.clientWidth, H = hero.clientHeight;
+      const s = Math.max(H / a.h, W / (2 * Math.min(a.x, a.w - a.x)));
+      const top = (H - a.h * s) / 2;
+      Object.assign(media.style, { inset: "auto", left: `${W / 2 - a.x * s}px`, top: `${top}px`, width: `${a.w * s}px`, height: `${a.h * s}px`, objectFit: "fill" });
+      Object.assign(sub.style, { bottom: "auto", top: `${top + a.y * s + (a.gap || 0) * s}px` });
+    };
+    fit();
+    addEventListener("resize", fit);
   }
 
   // one hero a slide; the arrows go round (after the last comes the first)
