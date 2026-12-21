@@ -268,6 +268,12 @@ window.SITE = {
           { src: "assets/img/dl-osoba.webp", ratio: "1594/919", alt: "The person that made this is DELULU & thinks this is very nice." },
           { src: "assets/img/dl-definicija.webp", ratio: "1672/941", alt: "Delulu (dih-LOO-loo), adjective, slang. Short for delusional. Believing something is true just because you want it to be. “He liked my story, so obviously we’re getting married. I’m so delulu.”" },
           { src: "assets/img/dl-manifesto.webp", ratio: "964/533", alt: "Manifesto. Ako misliš da kidaš – kidaš. Ako misliš da je realno – jeste. Ako misliš da uvek ima šanse – veruj. Ako si ti ubeđen, ko može da kaže drugačije? Being delulu je skroz okej, dokle god radiš ono što istinski voliš i želiš!" },
+          // what Delulubenica is made of, four tiles in a row: watermelon + delulu + a hug + the owl
+          { tiles: [
+            { src: "assets/img/dl-lubenica.webp", alt: "Watermelon flesh, a row of black seeds" },
+            { src: "assets/img/dl-solulu.webp", alt: "Delulu is the solulu, on pastel swirls" },
+            { src: "assets/img/dl-zagrljaj.webp", alt: "A big yellow dog hugging a boy" },
+            { video: "assets/img/dl-hero.mp4", poster: "assets/img/dl-hero.jpg", alt: "The owl's eyes" } ] },
           // and down to the ground
           { src: "assets/img/dl-zemlja.webp", ratio: "1672/940", ground: true, alt: "Samo uvereno! Novi ukus: Guarana No Sleep Delulubenica, a can on a green hill under a rainbow" } ] },
         // grass = the grass of the ground, twice as long as the sky, with
