@@ -550,14 +550,17 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
    the grass showing through and round them; a film at the foot */
 .pc-sky + .pc-grass { margin-top: calc(-1 * var(--gap)); }
 .pc-grass { position: relative; width: calc(var(--vw, 1vw) * 100); margin-left: calc(50% - var(--vw, 1vw) * 50); display: flex; flex-direction: column; background-repeat: repeat; background-size: calc(var(--vw, 1vw) * 100 * var(--tile)) auto; }
-.pc-grass__body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 16svh; padding: 20svh 0; }
+.pc-grass__body { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5svh; padding: 14svh 0 20svh; }
 .pc-grass__set { display: grid; gap: clamp(16px, 2vw, 32px); }
-.pc-grass__set--wide { width: min(72%, calc(72svh * 16 / 9)); }
-/* the halves come to the width of the wide one above */
-.pc-grass__set--halves { width: min(72%, calc(72svh * 16 / 9)); grid-template-columns: 1fr 1fr; }
+/* the key visuals as big as the four tiles in the sky */
+.pc-grass__set--wide { width: min(94%, calc(90svh * 16 / 9)); }
+.pc-grass__set--wide > .pc-grass__ph { border-radius: 12px; }
+/* the halves: two tall cards side by side, a screen of their own */
+.pc-grass__set--halves { width: min(94%, calc(88svh * 3 / 2 + clamp(16px, 2vw, 32px))); grid-template-columns: 1fr 1fr; margin: 4svh 0; }
+.pc-grass__set--halves > .pc-grass__ph { aspect-ratio: 3 / 4; }
 /* POSM: one long strip, the shelf on two thirds, the wobbler on the last,
    rising out of the strip into the grass */
-.pc-grass__posm { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: minmax(0, 1fr); gap: clamp(16px, 2vw, 32px); width: min(88%, calc(46svh * 3.4)); aspect-ratio: 3.4 / 1; margin-top: 12svh; }
+.pc-grass__posm { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: minmax(0, 1fr); gap: 1.2svh; width: min(88%, calc(46svh * 3.4)); aspect-ratio: 3.4 / 1; margin-top: 9svh; }
 .pc-grass__posm > .pc-grass__ph { position: relative; aspect-ratio: auto; }
 .pc-grass__posm > .pc-grass__ph > img { position: absolute; inset: 0; }
 .pc-grass__wobbler { position: relative; margin: 0; border: 3px solid #1a1a1a; border-radius: 18px; }

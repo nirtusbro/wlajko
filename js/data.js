@@ -276,7 +276,7 @@ window.SITE = {
             { video: "assets/img/dl-hero.mp4", poster: "assets/img/dl-hero.jpg", alt: "The owl's eyes" } ] },
           // and down to the ground
           { src: "assets/img/dl-zemlja.webp", ratio: "1672/940", ground: true, alt: "Samo uvereno! Novi ukus: Guarana No Sleep Delulubenica, a can on a green hill under a rainbow" } ] },
-        // grass = the grass of the ground, twice as long as the sky, with
+        // grass = the grass of the ground, with
         // see-through places for the work to come (ph: wide, halves, quad,
         // phones); a film at the foot (flip: upside down)
         { kind: "grass", bg: "#A5E35E", tile: "assets/img/dl-trava.png", tileScale: 600 / 1672,

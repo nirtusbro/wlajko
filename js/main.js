@@ -651,7 +651,6 @@
     document.body.style.background = p.pageBg || "";
     if (p.heroAnchor) heroAnchor(p.heroAnchor);
     document.querySelectorAll(".pc-sky").forEach(sky);
-    document.querySelectorAll(".pc-grass").forEach(grass);
   }
 
   // A hero film placed by one point of its frame (a: x, y on its w x h grid):
@@ -811,12 +810,12 @@
     }).observe(el);
   }
 
-  // A field of grass under the sky (twice as long as it), the pattern the
+  // A field of grass under the sky, the pattern the
   // width of the page in the same scale as the ground above it. On it,
   // places kept for the work to come: see-through, so the grass shows
   // through them and round them. At the foot, a film, and over the grass
   // above it a shade we walk into.
-  // ph: wide (one 16:9), halves (two side by side), quad (four, two by
+  // ph: wide (one 16:9), halves (two tall cards side by side), quad (four, two by
   // two), phones (two phone screens), each place empty or with its picture
   // (src, or items for the sets); cut: a cut-out standing on the grass
   function grassRow(r) {
@@ -840,13 +839,6 @@
       ${v ? `<video class="pc-grass__film${v.flip ? " is-flipped" : ""}" src="${v.src}" autoplay muted loop playsinline aria-label="${esc(v.alt)}"></video>` : ""}
     </div>`;
   }
-  // the grass runs twice as long as the sky over it
-  function grass(el) {
-    const sky = el.previousElementSibling;
-    if (!sky || !sky.classList.contains("pc-sky")) return;
-    new ResizeObserver(() => { el.style.minHeight = `${2 * sky.offsetHeight}px`; }).observe(sky);
-  }
-
   // one hero a slide; the arrows go round (after the last comes the first)
   function heroSlider(el) {
     const track = el.querySelector(".pc-heroes__track"), slides = [...track.children];
