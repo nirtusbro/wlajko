@@ -518,7 +518,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
    under another with a little sky between, then open sky; clouds drift
    across it in strips of their own, always seen whole */
 .pc-sky { position: relative; overflow: hidden; isolation: isolate; width: calc(var(--vw, 1vw) * 100); margin-left: calc(50% - var(--vw, 1vw) * 50); padding: 22svh 0 0; display: flex; flex-direction: column; align-items: center; }
-.pc-sky__screen { position: relative; z-index: 2; width: 100%; margin: 0; display: flex; justify-content: center; }
+.pc-sky__screen { position: relative; z-index: 5; width: 100%; margin: 0; display: flex; justify-content: center; }
 .pc-sky__screen > img { display: block; width: min(58.5%, calc(60svh * var(--r))); height: auto; }
 /* a segment's height: its width over its ratio. The next one stands far
    enough below that when it is in the middle of the screen, the one
@@ -528,7 +528,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* the segments fade in where they stand */
 .js .pc-sky__screen[data-reveal], .js .pc-sky__ground[data-reveal] { transform: none; }
 /* the ground at the foot of the sky, the width of the page */
-.pc-sky__ground { position: relative; z-index: 2; width: 100%; margin: 40svh 0 0; }
+.pc-sky__ground { position: relative; z-index: 5; width: 100%; margin: 40svh 0 0; }
 .pc-sky__ground > img { display: block; width: 100%; height: auto; }
 /* the grass under the sky: its pattern the width of the page at the scale
    of the ground above, and on it see-through places for the work to come,
@@ -558,12 +558,14 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* the owl with her head turned upside down */
 .pc-grass__film.is-flipped { transform: scaleY(-1); }
 .pc-sky__clouds { position: absolute; inset: 0; pointer-events: none; }
-.pc-sky__lane { position: absolute; left: 0; right: 0; z-index: 1; }
-/* the clouds level with a segment float over it */
-.pc-sky__lane--over { z-index: 3; }
-/* the plane flies in front of the clouds, the giants in front of it */
-.pc-sky__lane--plane { z-index: 4; }
-.pc-sky__lane--giant { z-index: 5; }
+.pc-sky__lane { position: absolute; left: 0; right: 0; z-index: 1; will-change: transform; }
+/* the planes, back to front: the small far clouds, the plane, the middle
+   ones, the giants, the segments and the ground, a few near ones */
+.pc-sky__lane--far { z-index: 1; }
+.pc-sky__lane--plane { z-index: 2; }
+.pc-sky__lane--mid { z-index: 3; }
+.pc-sky__lane--giant { z-index: 4; }
+.pc-sky__lane--near { z-index: 6; }
 .pc-sky__plane { position: absolute; top: 0; left: 0; animation: skyLtr linear infinite; }
 .pc-sky__plane img { display: block; width: 100%; height: auto; animation: skyBob 2.6s ease-in-out infinite alternate; }
 .pc-sky__cloud { position: absolute; top: 0; left: 0; animation: skyLtr linear infinite; }
