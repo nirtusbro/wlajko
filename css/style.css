@@ -560,7 +560,9 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-grass__set--halves > .pc-grass__ph { aspect-ratio: 3 / 4; }
 /* POSM: one long strip, the shelf on two thirds, the wobbler on the last,
    rising out of the strip into the grass */
-.pc-grass__posm { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: minmax(0, 1fr); gap: 1.2svh; width: min(88%, calc(46svh * 3.4)); aspect-ratio: 3.4 / 1; margin-top: 9svh; }
+/* the shelf runs out to the left edge of the billboard above; the wobbler
+   keeps its place, with room on the right to rise out of the strip */
+.pc-grass__posm { --w: min(94%, calc(90svh * 16 / 9)); display: grid; grid-template-columns: minmax(0, 1fr) 42svh; grid-template-rows: minmax(0, 1fr); gap: 1.2svh; width: calc(var(--w) - 6%); margin-right: 6%; height: 40svh; margin-top: 9svh; }
 .pc-grass__posm > .pc-grass__ph { position: relative; aspect-ratio: auto; }
 .pc-grass__posm > .pc-grass__ph > img { position: absolute; inset: 0; }
 .pc-grass__wobbler { position: relative; margin: 0; border: 3px solid #1a1a1a; border-radius: 18px; }
@@ -573,7 +575,16 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-grass__ph--full { margin: 0; overflow: hidden; border: 3px solid #1a1a1a; background: #1a1a1a; }
 .pc-grass__ph--full > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* a cut-out standing on the grass */
-.pc-grass__cut { margin: 0; }
+.pc-grass__cut { position: relative; margin: 0; }
+/* the characters on a screen of their own, each with a line to say */
+.pc-grass__cast { display: flex; align-items: flex-end; justify-content: center; width: 100%; min-height: 100svh; padding: 26svh 0 6svh; }
+.pc-grass__bubble { position: absolute; bottom: calc(100% + 4.5svh); width: 12.5em; margin: 0; padding: 1.3em 1.5em; transform: translateX(-50%);
+  background: #fff; border: .45svh solid #111; border-radius: 50% / 46%; text-align: center;
+  font-family: "Nunito", var(--f-body); font-weight: 800; font-size: 2.2svh; line-height: 1.22; color: #111; }
+.pc-grass__bubble::before, .pc-grass__bubble::after { content: ""; position: absolute; top: 100%; left: 42%; clip-path: polygon(0 0, 100% 0, 18% 100%); }
+.pc-grass__bubble::before { width: 2.8svh; height: 3.2svh; margin-top: -.2svh; background: #111; }
+.pc-grass__bubble::after { width: 1.9svh; height: 2.2svh; margin: -.7svh 0 0 .45svh; background: #fff; }
+.pc-grass__bubble:first-child { width: 16em; }
 .pc-grass__cut > img { display: block; width: 100%; height: auto; }
 .pc-grass__film { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
 /* walking into the shade above the film: it starts at the edges, falls

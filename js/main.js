@@ -826,6 +826,7 @@
     const ph = (m) => {
       const it = m.items || [];
       if (m.posm) return `<div class="pc-grass__posm" data-reveal><figure class="pc-grass__ph pc-grass__ph--full"><img src="${m.posm.shelf}" alt="${esc(m.posm.alt)}" loading="lazy"></figure><figure class="pc-grass__wobbler" style="background:${m.posm.bg}"><img src="${m.posm.wobbler}" alt="${esc(m.posm.wobblerAlt)}" loading="lazy"></figure></div>`;
+      if (m.talk) return `<div class="pc-grass__cast" data-reveal><figure class="pc-grass__cut" style="width:${m.w}">${m.talk.map((t) => `<p class="pc-grass__bubble" style="left:${t.x}%">${esc(t.text)}</p>`).join("")}<img src="${m.cut}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio}" loading="lazy"></figure></div>`;
       if (m.cut) return `<figure class="pc-grass__cut" style="width:${m.w}" data-reveal><img src="${m.cut}" alt="${esc(m.alt)}" style="aspect-ratio:${m.ratio}" loading="lazy"></figure>`;
       if (m.ph === "halves") return `<div class="pc-grass__set pc-grass__set--halves" data-reveal>${box(it[0])}${box(it[1])}</div>`;
       if (m.ph === "quad") return `<div class="pc-grass__set pc-grass__set--quad" data-reveal>${[0, 1, 2, 3].map((i) => box(it[i])).join("")}</div>`;

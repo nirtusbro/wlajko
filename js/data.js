@@ -292,7 +292,13 @@ window.SITE = {
             // wobbler on the last third, rising out of the strip
             { posm: { shelf: "assets/img/dl-posm-polica.webp", wobbler: "assets/img/dl-wobbler.webp", bg: "#47BAEE",
               alt: "Samo se uveri! Novi ukus. Shelf wobblers by a row of cans in a shop", wobblerAlt: "Keep it delulu! A cloud-shaped wobbler with the can" } },
-            { cut: "assets/img/dl-likovi.webp", ratio: "1044/510", w: "min(64%, calc(62svh * 1044 / 510))", alt: "The characters of the YouTube preroll serial: a fruit, a slice of watermelon and the owl can" },
+            // the YouTube preroll serial: the three of them on a screen of
+            // their own, talking (x: where a bubble stands, % across them)
+            { cut: "assets/img/dl-likovi.webp", ratio: "1044/510", w: "min(70%, calc(52svh * 1044 / 510))", alt: "The characters of the YouTube preroll serial: a fruit, a slice of watermelon and the owl can",
+              talk: [
+                { x: 21, text: "Najgore je kad nam kažu da smo voće, a opšte je poznato da smo mi, lubenice, povrće!" },
+                { x: 55, text: "Ali, ti nisi lubenica?" },
+                { x: 87, text: "Sestro, valjda ona zna šta je..." } ] },
             { cut: "assets/img/dl-telefoni.webp", ratio: "1400/964", w: "min(70%, calc(80svh * 1400 / 964))", alt: "Daily Delulu: posts on Instagram" },
             { ph: "quad" } ],
           video: { src: "assets/img/dl-hero.mp4", flip: true, alt: "Guarana — the owl, upside down" } }
