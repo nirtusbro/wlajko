@@ -952,27 +952,92 @@
   }
 
   /* -------------------------------------------------------------- PHONE */
-  // White, white, the whitest: a sterile room out of nowhere, a floor of
-  // faint lines running off to a horizon that is not there, and on it the
-  // album, each meme on a screen of its own, numbered like a wall of
-  // monitors. The number to call at the foot.
+  // White, white, the whitest: a sterile room out of nowhere, and we stand
+  // in the middle of it. Round us, far off, on the inside of a big sphere,
+  // the album: memes the size of app icons, a little bigger. Drag (left
+  // button, or a finger) any way to look round; let go and the turn runs
+  // on and slows. A click on a picture brings it close.
   function renderPhone() {
-    const c = S.phone, p = S.person, pad = (n) => String(n).padStart(2, "0");
-    const screen = (m, i) => `<figure class="ph-screen" style="--r:${m.ratio || "16/9"};--i:${i}" data-reveal>
-        <div class="ph-screen__glass">${m.video
-          ? `<video src="${m.video}" autoplay muted loop playsinline aria-label="${esc(m.alt)}"></video>`
-          : `<img src="${m.src}" alt="${esc(m.alt)}" loading="lazy">`}</div>
-        <figcaption class="label">${pad(i + 1)}</figcaption>
-      </figure>`;
+    const c = S.phone, p = S.person;
     $("#app").innerHTML = `
-      <div class="ph-room" aria-hidden="true"><div class="ph-room__floor"></div></div>
+      <div class="ph-space" aria-label="Phone memes: drag to look round">
+        <div class="ph-world"></div>
+      </div>
       ${nav()}
-      <header class="wk-head ph-head">
-        <p class="wk-small ph-head__before">${esc(c.before)}</p>
+      <header class="ph-head" aria-hidden="false">
+        <p class="wk-small">${esc(c.before)}</p>
         <h1 class="wk-head__title ph-head__title">${esc(c.title)}<br>${esc(p.nickname)}</h1>
       </header>
-      <section class="ph-album${c.items.length === 1 ? " ph-album--one" : ""}" style="--r:${c.items[0].ratio || "16/9"}">${c.items.map(screen).join("")}</section>
-      <p class="ph-foot wk-small"><a href="tel:${p.phoneHref}">${esc(p.phone)}</a><a href="contact.html">← Contact</a></p>`;
+      <p class="ph-foot wk-small"><a href="tel:${p.phoneHref}">${esc(p.phone)}</a><span>Drag to look round</span><a href="contact.html">← Contact</a></p>
+      <div class="ph-zoom" hidden><figure></figure></div>`;
+    phoneSpace($(".ph-space"), c.items);
+  }
+  function phoneSpace(space, items) {
+    const world = space.querySelector(".ph-world"), zoom = $(".ph-zoom");
+    const P = 900, R = 2000;          // the eye's distance to the screen; the sphere's
+    space.style.perspective = `${P}px`;
+    // spots spread evenly over a band of the sphere (a Fibonacci spiral),
+    // the album going round them again and again
+    const N = 64, band = 0.82, gold = Math.PI * (3 - Math.sqrt(5));
+    let html = "";
+    for (let k = 0; k < N; k++) {
+      const y = band * (1 - 2 * (k + .5) / N), lon = (k * gold) % (2 * Math.PI);
+      const lat = Math.asin(y), m = items[k % items.length];
+      const [w, h] = String(m.ratio || "4/3").split("/").map(Number);
+      const S0 = 230, tall = h > w, cw = tall ? S0 * w / h : S0, ch = tall ? S0 : S0 * h / w;
+      const tilt = (Math.random() - .5) * 8;
+      html += `<button class="ph-card" type="button" data-k="${k % items.length}" style="width:${cw.toFixed(0)}px;height:${ch.toFixed(0)}px;margin:${(-ch / 2).toFixed(0)}px 0 0 ${(-cw / 2).toFixed(0)}px;transform:rotateY(${(lon * 180 / Math.PI).toFixed(2)}deg) rotateX(${(lat * 180 / Math.PI).toFixed(2)}deg) translateZ(${-R}px) rotateZ(${tilt.toFixed(1)}deg)">${m.video
+        ? `<video src="${m.video}" autoplay muted loop playsinline aria-label="${esc(m.alt)}"></video>`
+        : `<img src="${m.src}" alt="${esc(m.alt)}" draggable="false">`}</button>`;
+    }
+    world.innerHTML = html;
+    let yaw = 0, pitch = 0, vy = .03, vp = 0, drag = null, moved = 0;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const draw = () => { world.style.transform = `translateZ(${P}px) rotateX(${pitch.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg)`; };
+    const tick = () => {
+      if (!drag) {
+        yaw += vy; pitch += vp;
+        vy = vy * .95 + (still ? 0 : .03) * .05; vp *= .92;   // the turn slows to an idle drift
+        pitch = Math.max(-60, Math.min(60, pitch));
+      }
+      draw(); requestAnimationFrame(tick);
+    };
+    space.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = 0;
+      space.setPointerCapture(e.pointerId); space.classList.add("is-dragging");
+    });
+    space.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now(), dt = Math.max(16, now - drag.t);
+      moved += Math.abs(dx) + Math.abs(dy);
+      // pull the room: it follows the hand
+      yaw -= dx * .12; pitch = Math.max(-60, Math.min(60, pitch + dy * .12));
+      vy = -dx * .12 * 16 / dt; vp = dy * .12 * 16 / dt;
+      drag = { x: e.clientX, y: e.clientY, t: now };
+    });
+    const up = (e) => {
+      if (!drag) return;
+      drag = null; space.classList.remove("is-dragging");
+      if (moved < 6) {
+        const card = document.elementFromPoint(e.clientX, e.clientY)?.closest(".ph-card");
+        if (card) open(items[+card.dataset.k]);
+      }
+    };
+    space.addEventListener("pointerup", up);
+    space.addEventListener("pointercancel", () => { drag = null; space.classList.remove("is-dragging"); });
+    // a picture brought close, on white; a click or Esc puts it back
+    const open = (m) => {
+      zoom.querySelector("figure").innerHTML = m.video
+        ? `<video src="${m.video}" autoplay muted loop playsinline aria-label="${esc(m.alt)}"></video>`
+        : `<img src="${m.src}" alt="${esc(m.alt)}">`;
+      zoom.hidden = false; requestAnimationFrame(() => zoom.classList.add("is-open"));
+    };
+    const close = () => { zoom.classList.remove("is-open"); setTimeout(() => { zoom.hidden = true; }, 350); };
+    zoom.addEventListener("click", close);
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !zoom.hidden) close(); });
+    world.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest(".ph-card")) open(items[+e.target.dataset.k]); });
+    draw(); requestAnimationFrame(tick);
   }
 
   /* ------------------------------------------------------------ helpers */
