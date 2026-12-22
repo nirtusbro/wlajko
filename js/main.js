@@ -831,7 +831,11 @@
       if (m.ph === "halves") return `<div class="pc-grass__set pc-grass__set--halves" data-reveal>${box(it[0])}${box(it[1])}</div>`;
       if (m.ph === "quad") return `<div class="pc-grass__set pc-grass__set--quad" data-reveal>${[0, 1, 2, 3].map((i) => box(it[i])).join("")}</div>`;
       if (m.ph === "phones") return `<div class="pc-grass__set pc-grass__set--phones" data-reveal>${box(it[0], " pc-grass__ph--phone")}${box(it[1], " pc-grass__ph--phone")}</div>`;
-      return `<div class="pc-grass__set pc-grass__set--wide" data-reveal>${box(m)}</div>`;
+      if (m.stickers) return `<div class="pc-grass__stickers" data-reveal>${m.stickers.map((t) => `<img src="${t.src}" alt="${esc(t.alt)}" loading="lazy">`).join("")}</div>`;
+      // wide, in its own ratio if it has one; tall: as wide as the others
+      const r = m.ratio ? ` style="--r:${m.ratio}"` : "";
+      const inset = m.inset ? `<img class="pc-grass__inset" src="${m.inset.src}" alt="${esc(m.inset.alt)}" style="aspect-ratio:${m.inset.ratio}" loading="lazy">` : "";
+      return `<div class="pc-grass__set pc-grass__set--wide${m.tall ? " pc-grass__set--tall" : ""}${inset ? " pc-grass__set--inset" : ""}"${r} data-reveal>${box(m)}${inset}</div>`;
     };
     const v = r.video;
     return `<div class="pc-grass" style="background-color:${r.bg};background-image:url(${r.tile});--tile:${r.tileScale}">

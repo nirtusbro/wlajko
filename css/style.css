@@ -550,11 +550,22 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
    the grass showing through and round them; a film at the foot */
 .pc-sky + .pc-grass { margin-top: calc(-1 * var(--gap)); }
 .pc-grass { position: relative; width: calc(var(--vw, 1vw) * 100); margin-left: calc(50% - var(--vw, 1vw) * 50); display: flex; flex-direction: column; background-repeat: repeat; background-size: calc(var(--vw, 1vw) * 100 * var(--tile)) auto; }
-.pc-grass__body { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5svh; padding: 14svh 0 20svh; }
+.pc-grass__body { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5svh; padding: 14svh 0 70svh; }
 .pc-grass__set { display: grid; gap: clamp(16px, 2vw, 32px); }
 /* the key visuals as big as the four tiles in the sky */
-.pc-grass__set--wide { width: min(94%, calc(90svh * 16 / 9)); }
-.pc-grass__set--wide > .pc-grass__ph { border-radius: 12px; }
+.pc-grass__set--wide { width: min(94%, calc(90svh * var(--r, 16 / 9))); }
+.pc-grass__set--wide > .pc-grass__ph { aspect-ratio: var(--r, 16 / 9); border-radius: 12px; }
+/* tall: as wide as the 16:9 ones, however long it runs */
+.pc-grass__set--tall { width: min(94%, calc(90svh * 16 / 9)); }
+/* a smaller picture laid on the big one, on its cloud */
+.pc-grass__set--inset { position: relative; }
+.pc-grass__inset { position: absolute; left: 4%; top: 15%; height: 70%; width: auto; transform: rotate(-4deg);
+  border: 3px solid #0A0A0A; border-radius: 12px; box-shadow: 0 2svh 4svh rgba(0, 0, 0, .3); }
+/* stickers, three in a row */
+.pc-grass__stickers { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 4vw; width: min(88%, calc(36svh * 3 + 8vw)); }
+.pc-grass__stickers > img { display: block; width: 100%; height: auto; filter: drop-shadow(0 1svh 1.4svh rgba(0, 0, 0, .22)); }
+.pc-grass__stickers > img:nth-child(2) { transform: rotate(4deg); }
+.pc-grass__stickers > img:nth-child(odd) { transform: rotate(-3deg); }
 /* the halves: two tall cards side by side, a screen of their own */
 .pc-grass__set--halves { width: min(94%, calc(88svh * 3 / 2 + clamp(16px, 2vw, 32px))); grid-template-columns: 1fr 1fr; margin: 4svh 0; }
 .pc-grass__set--halves > .pc-grass__ph { aspect-ratio: 3 / 4; }
