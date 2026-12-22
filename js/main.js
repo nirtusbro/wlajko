@@ -964,33 +964,32 @@
         <div class="ph-world"></div>
       </div>
       ${nav()}
-      <header class="ph-head" aria-hidden="false">
-        <p class="wk-small">${esc(c.before)}</p>
-        <h1 class="wk-head__title ph-head__title">${esc(c.title)}<br>${esc(p.nickname)}</h1>
-      </header>
-      <p class="ph-foot wk-small"><a href="tel:${p.phoneHref}">${esc(p.phone)}</a><span>Drag to look round</span><a href="contact.html">← Contact</a></p>
+      <h1 class="wk-small ph-head">${esc(c.before)}</h1>
+      <p class="ph-foot wk-small"><a href="tel:${p.phoneHref}">${esc(p.phone)}</a><a href="contact.html">← Contact</a></p>
       <div class="ph-zoom" hidden><figure></figure></div>`;
     phoneSpace($(".ph-space"), c.items);
   }
   function phoneSpace(space, items) {
     const world = space.querySelector(".ph-world"), zoom = $(".ph-zoom");
-    const P = 900, R = 2000;          // the eye's distance to the screen; the sphere's
+    // a wide eye far from a far band: the album runs round us on a strip
+    // at eye height, never above or under us
+    const P = 1100, R = 6000, S0 = 520;
     space.style.perspective = `${P}px`;
-    // spots spread evenly over a band of the sphere (a Fibonacci spiral),
-    // the album going round them again and again
-    const N = 64, band = 0.82, gold = Math.PI * (3 - Math.sqrt(5));
-    let html = "";
-    for (let k = 0; k < N; k++) {
-      const y = band * (1 - 2 * (k + .5) / N), lon = (k * gold) % (2 * Math.PI);
-      const lat = Math.asin(y), m = items[k % items.length];
-      const [w, h] = String(m.ratio || "4/3").split("/").map(Number);
-      const S0 = 230, tall = h > w, cw = tall ? S0 * w / h : S0, ch = tall ? S0 : S0 * h / w;
-      const tilt = (Math.random() - .5) * 8;
-      html += `<button class="ph-card" type="button" data-k="${k % items.length}" style="width:${cw.toFixed(0)}px;height:${ch.toFixed(0)}px;margin:${(-ch / 2).toFixed(0)}px 0 0 ${(-cw / 2).toFixed(0)}px;transform:rotateY(${(lon * 180 / Math.PI).toFixed(2)}deg) rotateX(${(lat * 180 / Math.PI).toFixed(2)}deg) translateZ(${-R}px) rotateZ(${tilt.toFixed(1)}deg)">${m.video
-        ? `<video src="${m.video}" autoplay muted loop playsinline aria-label="${esc(m.alt)}"></video>`
-        : `<img src="${m.src}" alt="${esc(m.alt)}" draggable="false">`}</button>`;
-    }
+    const rows = [-5.5, 0, 5.5], cols = 34;
+    let html = "", k = 0;
+    rows.forEach((lat0, r) => {
+      for (let q = 0; q < cols; q++, k++) {
+        const lon = (q + (r % 2) * .5 + (Math.random() - .5) * .45) * 360 / cols;
+        const lat = lat0 + (Math.random() - .5) * 2.2, m = items[k % items.length];
+        const [w, h] = String(m.ratio || "4/3").split("/").map(Number);
+        const sz = S0 * (.8 + Math.random() * .4), tall = h > w, cw = tall ? sz * w / h : sz, ch = tall ? sz : sz * h / w;
+        html += `<button class="ph-card" type="button" data-k="${k % items.length}" style="width:${cw.toFixed(0)}px;height:${ch.toFixed(0)}px;margin:${(-ch / 2).toFixed(0)}px 0 0 ${(-cw / 2).toFixed(0)}px;transform:rotateY(${lon.toFixed(2)}deg) rotateX(${lat.toFixed(2)}deg) translateZ(${-R}px)">${m.video
+          ? `<video src="${m.video}" autoplay muted loop playsinline aria-label="${esc(m.alt)}"></video>`
+          : `<img src="${m.src}" alt="${esc(m.alt)}" draggable="false">`}</button>`;
+      }
+    });
     world.innerHTML = html;
+    const LIM = 4;          // up and down only a little, like a head in VR
     let yaw = 0, pitch = 0, vy = .03, vp = 0, drag = null, moved = 0;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const draw = () => { world.style.transform = `translateZ(${P}px) rotateX(${pitch.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg)`; };
@@ -998,7 +997,7 @@
       if (!drag) {
         yaw += vy; pitch += vp;
         vy = vy * .95 + (still ? 0 : .03) * .05; vp *= .92;   // the turn slows to an idle drift
-        pitch = Math.max(-60, Math.min(60, pitch));
+        pitch = Math.max(-LIM, Math.min(LIM, pitch));
       }
       draw(); requestAnimationFrame(tick);
     };
@@ -1012,8 +1011,8 @@
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now(), dt = Math.max(16, now - drag.t);
       moved += Math.abs(dx) + Math.abs(dy);
       // pull the room: it follows the hand
-      yaw -= dx * .12; pitch = Math.max(-60, Math.min(60, pitch + dy * .12));
-      vy = -dx * .12 * 16 / dt; vp = dy * .12 * 16 / dt;
+      yaw -= dx * .12; pitch = Math.max(-LIM, Math.min(LIM, pitch + dy * .06));
+      vy = -dx * .12 * 16 / dt; vp = dy * .06 * 16 / dt;
       drag = { x: e.clientX, y: e.clientY, t: now };
     });
     const up = (e) => {

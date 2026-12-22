@@ -742,25 +742,21 @@ body[data-page="phone"] { background: #fff; color: #111; }
 body[data-page="phone"] .nav__logo { color: #111; }
 body[data-page="phone"] .nav.is-solid { background: rgba(255, 255, 255, .88); color: #111; }
 body[data-page="phone"] { overflow: hidden; height: 100svh; }
-/* the room: white, a breath of grey at the far edges for depth */
-.ph-space { position: fixed; inset: 0; overflow: hidden; cursor: grab; touch-action: none; user-select: none;
-  background: radial-gradient(ellipse 75% 70% at 50% 50%, #fff 55%, #f3f3f3 100%); }
+/* the room: a clean product white, nothing else */
+.ph-space { position: fixed; inset: 0; overflow: hidden; cursor: grab; touch-action: none; user-select: none; background: #fff; }
 .ph-space.is-dragging { cursor: grabbing; }
 .ph-world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
-.ph-card { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #fff; cursor: inherit;
-  backface-visibility: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 24px 50px -18px rgba(0, 0, 0, .25); }
+.ph-card { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: #fff; cursor: inherit; backface-visibility: hidden; }
 .ph-card > img, .ph-card > video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.ph-head { position: fixed; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
-.ph-head > .wk-small { margin: 0 0 2svh; }
-.ph-head__title { color: #111; font-size: min(11vw, 19vh); line-height: .84; margin: 0; }
+.ph-head { position: fixed; left: 0; right: 0; top: 18svh; z-index: 2; margin: 0; text-align: center; color: #111; pointer-events: none; }
 .ph-foot { position: fixed; left: 0; right: 0; bottom: 4svh; z-index: 2; display: flex; justify-content: center; gap: 56px; margin: 0; color: #9a9a9a; pointer-events: none; }
 .ph-foot a { pointer-events: auto; }
 .ph-foot a:hover { color: #111; }
 .ph-zoom { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 8svh 8vw; background: rgba(255, 255, 255, 0); cursor: zoom-out; transition: background .35s; }
-.ph-zoom.is-open { background: rgba(255, 255, 255, .94); }
+.ph-zoom.is-open { background: #fff; }
 .ph-zoom figure { margin: 0; max-width: 100%; max-height: 100%; transform: scale(.6); opacity: 0; transition: transform .45s var(--ease), opacity .3s; }
 .ph-zoom.is-open figure { transform: none; opacity: 1; }
-.ph-zoom img, .ph-zoom video { display: block; max-width: 84vw; max-height: 84svh; border-radius: 10px; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .35); }
+.ph-zoom img, .ph-zoom video { display: block; max-width: 84vw; max-height: 84svh; }
 
 /* ================================================= REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
