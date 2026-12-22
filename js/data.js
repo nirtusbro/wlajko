@@ -140,7 +140,7 @@ window.SITE = {
       media: [
         // the line being written, a whole screen; its frame stands in until
         // the animation comes (then: video: "assets/img/….mp4")
-        { kind: "placeholder", label: "Animation", src: "assets/img/td-ispis.webp", bg: "#fff" },
+        { kind: "placeholder", label: "Animation", src: "assets/img/td-ispis.webp", bg: "#000" },
         { kind: "placeholder", label: "Key visual" },
         { kind: "flow", items: [
           { src: "assets/img/td-01.webp", ratio: "1201/1800", x: -15, alt: "A bride in a black wedding dress and veil on a long white staircase, under a blue sky" },
