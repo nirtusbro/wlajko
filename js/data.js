@@ -294,11 +294,11 @@ window.SITE = {
               alt: "Samo se uveri! Novi ukus. Shelf wobblers by a row of cans in a shop", wobblerAlt: "Keep it delulu! A cloud-shaped wobbler with the can" } },
             // the YouTube preroll serial: the three of them on a screen of
             // their own, talking (x: where a bubble stands, % across them)
-            { cut: "assets/img/dl-likovi.webp", ratio: "1044/510", w: "min(70%, calc(52svh * 1044 / 510))", alt: "The characters of the YouTube preroll serial: a fruit, a slice of watermelon and the owl can",
+            { cut: "assets/img/dl-likovi.webp", ratio: "1074/510", w: "min(72%, calc(52svh * 1074 / 510))", alt: "The characters of the YouTube preroll serial: a fruit, a slice of watermelon and the owl can",
               talk: [
-                { x: 18, text: "Najgore je kad nam kažu da smo voće, a opšte je poznato da smo mi, lubenice, povrće!" },
-                { x: 52, text: "Ali, ti nisi lubenica?" },
-                { x: 87, text: "Sestro, valjda ona zna šta je..." } ] },
+                { x: 17.5, text: "Najgore je kad nam kažu da smo voće, a opšte je poznato da smo mi, lubenice, povrće!" },
+                { x: 53.4, text: "Ali, ti nisi lubenica?" },
+                { x: 87.3, text: "Sestro, valjda ona zna šta je..." } ] },
             { ph: "wide", src: "assets/img/dl-kiosk.webp", ratio: "3/2", alt: "A kiosk in a park pasted over with posters: the owl on watermelon red, and Samo uvereno! with the can" },
             // stickers, three in a row, with air round them
             { stickers: [
@@ -310,7 +310,8 @@ window.SITE = {
             // tall, as wide as the billboards: a long way down
             { ph: "wide", src: "assets/img/dl-skejt-delulu.webp", ratio: "1086/1448", tall: true, alt: "Delulu. Samo uvereno! A skater at a skate park holding out the can, the owl sticker over his face, stickers on his board" },
             { cut: "assets/img/dl-stiker-duga.webp", apart: true, ratio: "437/280", w: "min(56%, calc(48svh * 437 / 280))", alt: "Sticker: a rainbow over two clouds" },
-            { cut: "assets/img/dl-stiker-sova.webp", apart: true, ratio: "322/388", w: "min(32%, calc(52svh * 322 / 388))", alt: "Sticker: the owl in a slice of watermelon" } ],
+            // its beak right above the beak of the owl below (at 49.5% across)
+            { cut: "assets/img/dl-stiker-sova.webp", apart: true, shift: "calc(var(--vw, 1vw) * -0.52 - 0.07%)", ratio: "322/388", w: "min(32%, calc(52svh * 322 / 388))", alt: "Sticker: the owl in a slice of watermelon" } ],
           video: { src: "assets/img/dl-hero.mp4", flip: true, alt: "Guarana — the owl, upside down" } }
       ]
     },
