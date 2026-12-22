@@ -611,7 +611,7 @@
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`
         : `<figure class="pc-flow__center" style="--r:${r.center.ratio}"><img src="${r.center.src}" alt="${esc(r.center.alt)}"></figure>`) : ""}${r.items.map((m, i) => {
         const [w, h] = String(m.ratio).split("/").map(Number);
-        return `<figure class="pc-flow__pic pc-flow__pic--${w < h ? "v" : "h"}" style="--r:${w / h};--x:${m.x ?? 0}"><img src="${m.src}" alt="${esc(m.alt)}"${i > 1 ? ' loading="lazy"' : ""}></figure>`;
+        return `<figure class="pc-flow__pic pc-flow__pic--${w < h ? "v" : "h"}" data-g="${m.g ?? 0}"${m.near ? " data-near" : ""} style="--r:${w / h};--x:${m.x ?? 0};--s:${m.s ?? 1}"><img src="${m.src}" alt="${esc(m.alt)}"${i > 1 ? ' loading="lazy"' : ""}></figure>`;
       }).join("")}</div></div>`;
       if (r.kind === "sky") return skyRow(r);
       // grass under the sky, with room for the work to come
@@ -1088,9 +1088,9 @@
       top = [];
       hs.forEach((h, i) => {
         let t = 0;
-        if (i > 0) t = top[i - 1] + hs[i - 1] + gap;
+        if (i > 0) t = top[i - 1] + hs[i - 1] + gap + H * +pics[i].dataset.g;
         // the one two back must be off screen before this one comes on
-        if (i > 1) t = Math.max(t, top[i - 2] + hs[i - 2] + H);
+        if (i > 1 && !("near" in pics[i].dataset)) t = Math.max(t, top[i - 2] + hs[i - 2] + H);
         top.push(t);
       });
       const end = top[top.length - 1] + hs[hs.length - 1];
