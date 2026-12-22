@@ -133,16 +133,18 @@ window.SITE = {
       ],
       contribution: [],
       // placeholder = a whole screen waiting for its material (src = a
-      // still on it, video = the clip once it is here, bg = its colour);
+      // still on it, video = the clip once it is here, bg = its colour;
+      // h = a lower block, focus = the part of the clip kept in it;
+      // ratio = the clip's own shape, no bands; join = no gap above it);
       // flow = the screen holds still while the photos travel up through
       // it (x = a nudge left or right, in % of the screen's width); the
       // last stops in the middle
       media: [
         // the line being written, a whole screen; it plays once, when it
         // comes into view, and stays on its last frame
-        { kind: "placeholder", label: "Smrt, death, in the languages of the region, written by hand, ending in Till death do us part", video: "assets/img/td-ispis.mp4", once: true, fit: "contain", bg: "#000" },
+        { kind: "placeholder", label: "Smrt, death, in the languages of the region, written by hand, ending in Till death do us part", video: "assets/img/td-ispis.mp4", once: true, h: "54svh", focus: "50% 46%", bg: "#000" },
         // the white dresses, and a black one falling over one of them
-        { kind: "placeholder", label: "White wedding dresses on mannequins, black fabric falls over one and turns it into a black dress", video: "assets/img/td-haljine.mp4", poster: "assets/img/td-haljine.jpg", loop: true, fit: "contain", bg: "#000" },
+        { kind: "placeholder", label: "White wedding dresses on mannequins, black fabric falls over one and turns it into a black dress", video: "assets/img/td-haljine.mp4", poster: "assets/img/td-haljine.jpg", loop: true, ratio: "16/9", join: true, bg: "#000" },
         { kind: "placeholder", label: "Key visual" },
         { kind: "flow", items: [
           { src: "assets/img/td-01.webp", ratio: "1201/1800", x: -15, alt: "A bride in a black wedding dress and veil on a long white staircase, under a blue sky" },
