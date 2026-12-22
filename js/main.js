@@ -598,7 +598,7 @@
       // a sky one screen a segment, the clouds drifting across it
       // a block a whole screen, waiting for its material
       if (r.kind === "placeholder") return `<div class="pc-hold${r.fit === "contain" ? " pc-hold--contain" : ""}" style="${r.bg ? `background:${r.bg}` : ""}" data-reveal>${r.video
-        ? `<video src="${r.video}"${r.poster ? ` poster="${r.poster}"` : ""} autoplay muted${r.loop ? " loop" : ""} playsinline aria-label="${esc(r.label || "")}"></video>`
+        ? `<video src="${r.video}"${r.poster ? ` poster="${r.poster}"` : ""}${r.once ? ' preload="auto" data-once' : " autoplay"} muted${r.loop ? " loop" : ""} playsinline aria-label="${esc(r.label || "")}"></video>`
         : r.src ? `<img src="${r.src}" alt="">` : `<p class="wk-small">${esc(r.label || "Coming soon")}</p>`}</div>`;
       // flow: the screen holds still while the photos travel up through it,
       // one after another; the last one stops in the middle and the page
@@ -663,6 +663,19 @@
     if (p.heroAnchor) heroAnchor(p.heroAnchor);
     document.querySelectorAll(".pc-sky").forEach(sky);
     document.querySelectorAll(".pc-flow").forEach(flow);
+    // a clip that plays once: when most of it is on screen, from the start,
+    // and it stays on its last frame (reduced motion: straight to the end)
+    document.querySelectorAll("video[data-once]").forEach((v) => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        v.addEventListener("loadedmetadata", () => { v.currentTime = v.duration; }, { once: true });
+        return;
+      }
+      const io = new IntersectionObserver(([e]) => {
+        if (e.intersectionRatio < .6) return;
+        io.disconnect(); v.currentTime = 0; v.play().catch(() => {});
+      }, { threshold: [0, .6] });
+      io.observe(v);
+    });
   }
 
   // A hero film placed by one point of its frame (a: x, y on its w x h grid):

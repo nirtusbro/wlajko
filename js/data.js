@@ -138,9 +138,9 @@ window.SITE = {
       // it (x = a nudge left or right, in % of the screen's width); the
       // last stops in the middle
       media: [
-        // the line being written, a whole screen; its frame stands in until
-        // the animation comes (then: video: "assets/img/….mp4")
-        { kind: "placeholder", label: "Animation", src: "assets/img/td-ispis.webp", bg: "#000" },
+        // the line being written, a whole screen; it plays once, when it
+        // comes into view, and stays on its last frame
+        { kind: "placeholder", label: "Smrt, death, in the languages of the region, written by hand, ending in Till death do us part", video: "assets/img/td-ispis.mp4", once: true, fit: "contain", bg: "#000" },
         // the white dresses, and a black one falling over one of them
         { kind: "placeholder", label: "White wedding dresses on mannequins, black fabric falls over one and turns it into a black dress", video: "assets/img/td-haljine.mp4", poster: "assets/img/td-haljine.jpg", loop: true, fit: "contain", bg: "#000" },
         { kind: "placeholder", label: "Key visual" },
