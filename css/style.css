@@ -557,12 +557,8 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-grass__set--wide > .pc-grass__ph { aspect-ratio: var(--r, 16 / 9); border-radius: 12px; }
 /* tall: as wide as the 16:9 ones, however long it runs */
 .pc-grass__set--tall { width: min(94%, calc(90svh * 16 / 9)); }
-/* a smaller picture laid on the big one, on its cloud */
-.pc-grass__set--inset { position: relative; }
-.pc-grass__inset { position: absolute; left: 4%; top: 15%; height: 70%; width: auto; transform: rotate(-4deg);
-  border: 3px solid #0A0A0A; border-radius: 12px; box-shadow: 0 2svh 4svh rgba(0, 0, 0, .3); }
 /* stickers, three in a row */
-.pc-grass__stickers { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 4vw; width: min(88%, calc(36svh * 3 + 8vw)); }
+.pc-grass__stickers { margin: 7svh 0; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 4vw; width: min(88%, calc(36svh * 3 + 8vw)); }
 .pc-grass__stickers > img { display: block; width: 100%; height: auto; filter: drop-shadow(0 1svh 1.4svh rgba(0, 0, 0, .22)); }
 .pc-grass__stickers > img:nth-child(2) { transform: rotate(4deg); }
 .pc-grass__stickers > img:nth-child(odd) { transform: rotate(-3deg); }
@@ -571,13 +567,13 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-grass__set--halves > .pc-grass__ph { aspect-ratio: 3 / 4; }
 /* POSM: one long strip, the shelf on two thirds, the wobbler on the last,
    rising out of the strip into the grass */
-/* the shelf runs out to the left edge of the billboard above; the wobbler
-   keeps its place, with room on the right to rise out of the strip */
-.pc-grass__posm { --w: min(94%, calc(90svh * 16 / 9)); display: grid; grid-template-columns: minmax(0, 1fr) 42svh; grid-template-rows: minmax(0, 1fr); gap: 1.2svh; width: calc(var(--w) - 6%); margin-right: 6%; height: 40svh; margin-top: 9svh; }
+/* POSM right under the billboard, as wide as it: the shelf, and the
+   wobbler, its cloud ending on the billboard's right edge, rising into it */
+.pc-grass__posm { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 44svh; grid-template-rows: minmax(0, 1fr); gap: 1.2svh; width: min(94%, calc(90svh * 16 / 9)); height: 40svh; margin-top: -3.8svh; }
 .pc-grass__posm > .pc-grass__ph { position: relative; aspect-ratio: auto; }
 .pc-grass__posm > .pc-grass__ph > img { position: absolute; inset: 0; }
 .pc-grass__wobbler { position: relative; margin: 0; border: 3px solid #1a1a1a; border-radius: 18px; }
-.pc-grass__wobbler > img { position: absolute; z-index: 1; right: -12%; bottom: 4%; width: 125%; max-width: none; height: auto; filter: drop-shadow(0 1.2svh 1.4svh rgba(0, 0, 0, .28)); }
+.pc-grass__wobbler > img { position: absolute; z-index: 1; right: 0; bottom: 1%; width: 118%; max-width: none; height: auto; filter: drop-shadow(0 1.2svh 1.4svh rgba(0, 0, 0, .28)); }
 .pc-grass__set--quad { width: min(72%, calc(80svh * 16 / 9)); grid-template-columns: 1fr 1fr; }
 .pc-grass__set--phones { grid-template-columns: auto auto; }
 .pc-grass__ph { aspect-ratio: 16 / 9; display: grid; place-items: center; border: 3px dashed rgba(26, 26, 26, .5); border-radius: 18px; color: rgba(26, 26, 26, .55); }
@@ -587,8 +583,9 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-grass__ph--full > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* a cut-out standing on the grass */
 .pc-grass__cut { position: relative; margin: 0; }
+.pc-grass__cut--apart { margin: 9svh 0 3svh; }
 /* the characters on a screen of their own, each with a line to say */
-.pc-grass__cast { display: flex; align-items: flex-end; justify-content: center; width: 100%; min-height: 100svh; padding: 26svh 0 6svh; }
+.pc-grass__cast { display: flex; justify-content: center; width: 100%; padding: 30svh 0 8svh; }
 .pc-grass__bubble { position: absolute; bottom: calc(100% + 4.5svh); width: 12.5em; margin: 0; padding: 1.3em 1.5em; transform: translateX(-50%);
   background: #fff; border: .45svh solid #111; border-radius: 50% / 46%; text-align: center;
   font-family: "Nunito", var(--f-body); font-weight: 800; font-size: 2.2svh; line-height: 1.22; color: #111; }

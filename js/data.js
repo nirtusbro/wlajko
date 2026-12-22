@@ -286,7 +286,7 @@ window.SITE = {
             // two halves of the same width: the city light, and one to come
             { ph: "halves", items: [
               { src: "assets/img/dl-citylight.webp", alt: "Samo uvereno! Novi ukus. A city light poster by a wall in the sun" },
-              {} ] },
+              { src: "assets/img/dl-stikeri-zid.webp", alt: "A wall of Delulu stickers, layered" } ] },
             { ph: "wide", src: "assets/img/dl-bilbord-2.webp", alt: "Samo uvereno! Novi ukus. A billboard over the street, the can on a green hill" },
             // POSM: one long strip, the shelf on two thirds of it, and the
             // wobbler on the last third, rising out of the strip
@@ -300,20 +300,17 @@ window.SITE = {
                 { x: 52, text: "Ali, ti nisi lubenica?" },
                 { x: 87, text: "Sestro, valjda ona zna šta je..." } ] },
             { ph: "wide", src: "assets/img/dl-kiosk.webp", ratio: "3/2", alt: "A kiosk in a park pasted over with posters: the owl on watermelon red, and Samo uvereno! with the can" },
-            // stickers, three in a row
+            // stickers, three in a row, with air round them
             { stickers: [
               { src: "assets/img/dl-stiker-glava.webp", alt: "Sticker: Delulu u glavu!" },
               { src: "assets/img/dl-stiker-certified.webp", alt: "Sticker: Certified delulu" },
               { src: "assets/img/dl-stiker-policija.webp", alt: "Sticker: Call delulu police" } ] },
-            // the skater, and on the cloud beside him the wall of stickers, smaller
-            { ph: "wide", src: "assets/img/dl-skejter.webp", ratio: "3/2", alt: "A skater on a ledge drinking the can, a big cloud beside him on pink",
-              inset: { src: "assets/img/dl-stikeri-zid.webp", ratio: "1161/1354", alt: "A wall of Delulu stickers, layered" } },
-            { ph: "wide", src: "assets/img/dl-story.webp", ratio: "1517/1037", alt: "An Instagram story on a phone: Ništa od budžeta? Biće oktobar 6. Samo uvereno!" },
+            { ph: "wide", src: "assets/img/dl-story.webp", ratio: "1517/1037", tall: true, alt: "An Instagram story on a phone: Ništa od budžeta? Biće oktobar 6. Samo uvereno!" },
             { cut: "assets/img/dl-objave.webp", ratio: "1/1", w: "min(80%, 88svh)", alt: "Two Instagram posts: Seenovala me? Možda spava 3 dana. To je samo lajk? Udaću se za njega. Samo uvereno!" },
             // tall, as wide as the billboards: a long way down
-            { ph: "wide", src: "assets/img/dl-referenca-skejt.webp", ratio: "1463/2000", tall: true, alt: "A skater at a skate park, a drawn devil's head over his face" },
-            { cut: "assets/img/dl-stiker-duga.webp", ratio: "437/280", w: "min(56%, calc(48svh * 437 / 280))", alt: "Sticker: a rainbow over two clouds" },
-            { cut: "assets/img/dl-stiker-sova.webp", ratio: "322/388", w: "min(32%, calc(52svh * 322 / 388))", alt: "Sticker: the owl in a slice of watermelon" } ],
+            { ph: "wide", src: "assets/img/dl-skejt-delulu.webp", ratio: "1086/1448", tall: true, alt: "Delulu. Samo uvereno! A skater at a skate park holding out the can, the owl sticker over his face, stickers on his board" },
+            { cut: "assets/img/dl-stiker-duga.webp", apart: true, ratio: "437/280", w: "min(56%, calc(48svh * 437 / 280))", alt: "Sticker: a rainbow over two clouds" },
+            { cut: "assets/img/dl-stiker-sova.webp", apart: true, ratio: "322/388", w: "min(32%, calc(52svh * 322 / 388))", alt: "Sticker: the owl in a slice of watermelon" } ],
           video: { src: "assets/img/dl-hero.mp4", flip: true, alt: "Guarana — the owl, upside down" } }
       ]
     },
