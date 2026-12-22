@@ -597,13 +597,13 @@
       // quarter, a pair of visuals side by side on a colour
       // a sky one screen a segment, the clouds drifting across it
       // a block a whole screen, waiting for its material
-      if (r.kind === "placeholder") return `<div class="pc-hold${r.fit === "contain" ? " pc-hold--contain" : ""}${r.join ? " pc-hold--join" : ""}" style="${[r.bg && `background:${r.bg}`, r.h && `height:${r.h}`, r.ratio && `height:auto;aspect-ratio:${r.ratio};max-height:100svh`, r.focus && `--focus:${r.focus}`].filter(Boolean).join(";")}" data-reveal>${r.video
+      if (r.kind === "placeholder") return `<div class="pc-hold${r.fit === "contain" ? " pc-hold--contain" : ""}${r.join ? " pc-hold--join" : ""}${r.over ? " pc-hold--over" : ""}" style="${[r.bg && `background:${r.bg}`, r.h && `height:${r.h}`, r.ratio && `height:auto;aspect-ratio:${r.ratio};max-height:100svh`, r.focus && `--focus:${r.focus}`].filter(Boolean).join(";")}" data-reveal>${r.video
         ? `<video src="${r.video}"${r.poster ? ` poster="${r.poster}"` : ""}${r.once ? ' preload="auto" data-once' : " autoplay"} muted${r.loop ? " loop" : ""} playsinline aria-label="${esc(r.label || "")}"></video>`
         : r.src ? `<img src="${r.src}" alt="">` : `<p class="wk-small">${esc(r.label || "Coming soon")}</p>`}</div>`;
       // flow: the screen holds still while the photos travel up through it,
       // one after another; the last one stops in the middle and the page
       // scrolls on
-      if (r.kind === "flow") return `<div class="pc-flow" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.items.map((m, i) => {
+      if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? `<figure class="pc-flow__center" style="--r:${r.center.ratio}"><img src="${r.center.src}" alt="${esc(r.center.alt)}"></figure>` : ""}${r.items.map((m, i) => {
         const [w, h] = String(m.ratio).split("/").map(Number);
         return `<figure class="pc-flow__pic" style="--r:${w / h};--x:${m.x ?? 0}"><img src="${m.src}" alt="${esc(m.alt)}"${i > 1 ? ' loading="lazy"' : ""}></figure>`;
       }).join("")}</div></div>`;
@@ -1068,18 +1068,24 @@
   // the last in the middle at the end
   function flow(el) {
     const pics = [...el.querySelectorAll(".pc-flow__pic")], n = pics.length;
+    const through = el.classList.contains("pc-flow--through");
     const step = () => innerHeight * .6;
+    // through: the first starts just under the bottom edge, the last ends
+    // just over the top; else the first starts and the last ends mid-screen
+    const edge = () => through ? innerHeight * .82 : 0;
+    const run = () => 2 * edge() + (n - 1) * step();
+    const size = () => { el.style.height = `${innerHeight + run()}px`; };
     const place = () => {
-      const b = el.getBoundingClientRect(), run = (n - 1) * step();
-      const t = Math.max(0, Math.min(1, -b.top / run));
+      const b = el.getBoundingClientRect();
+      const t = Math.max(0, Math.min(1, -b.top / run()));
       pics.forEach((pic, i) => {
-        const y = (i - t * (n - 1)) * step();
+        const y = edge() + i * step() - t * run();
         pic.style.transform = `translate(-50%, -50%) translate(calc(var(--vw, 1vw) * var(--x)), ${y.toFixed(1)}px)`;
       });
     };
     addEventListener("scroll", place, { passive: true });
-    addEventListener("resize", place);
-    place();
+    addEventListener("resize", () => { size(); place(); });
+    size(); place();
   }
 
   /* ------------------------------------------------------------ helpers */

@@ -135,18 +135,23 @@ window.SITE = {
       // placeholder = a whole screen waiting for its material (src = a
       // still on it, video = the clip once it is here, bg = its colour;
       // h = a lower block, focus = the part of the clip kept in it;
-      // ratio = the clip's own shape, no bands; join = no gap above it);
+      // ratio = the clip's own shape, no bands; join = no gap above it;
+      // over = laid over the top of the block under it, its black see-through;
+      // once = the clip plays once when it comes into view and stays on its
+      // last frame); flow: center = a picture held in the middle, through =
+      // every photo travels all the way out
       // flow = the screen holds still while the photos travel up through
       // it (x = a nudge left or right, in % of the screen's width); the
       // last stops in the middle
       media: [
         // the line being written, a whole screen; it plays once, when it
         // comes into view, and stays on its last frame
-        { kind: "placeholder", label: "Smrt, death, in the languages of the region, written by hand, ending in Till death do us part", video: "assets/img/td-ispis.mp4", once: true, h: "54svh", focus: "50% 46%", bg: "#000" },
+        { kind: "placeholder", label: "Smrt, death, in the languages of the region, written by hand, ending in Till death do us part", video: "assets/img/td-ispis.mp4", once: true, h: "54svh", focus: "50% 46%", over: true, bg: "#000" },
         // the white dresses, and a black one falling over one of them
-        { kind: "placeholder", label: "White wedding dresses on mannequins, black fabric falls over one and turns it into a black dress", video: "assets/img/td-haljine.mp4", poster: "assets/img/td-haljine.jpg", loop: true, ratio: "16/9", join: true, bg: "#000" },
-        { kind: "placeholder", label: "Key visual" },
-        { kind: "flow", items: [
+        { kind: "placeholder", label: "White wedding dresses on mannequins, black fabric falls over one and turns it into a black dress", video: "assets/img/td-haljine.mp4", once: true, ratio: "16/9", join: true, bg: "#000" },
+        // the card stays in the middle of a still screen while the photos
+        // travel up over it, from the bottom edge out through the top
+        { kind: "flow", through: true, center: { src: "assets/img/td-8black.webp", ratio: "2000/850", alt: "8 black wedding dresses" }, items: [
           { src: "assets/img/td-01.webp", ratio: "1201/1800", x: -15, alt: "A bride in a black wedding dress and veil on a long white staircase, under a blue sky" },
           { src: "assets/img/td-02.webp", ratio: "1800/1200", x: 14, alt: "A black veil over a black satin halter dress, close up" },
           { src: "assets/img/td-03.webp", ratio: "1200/630", x: -10, alt: "A bride in a black wedding dress alone on a square in Sarajevo" },
@@ -154,7 +159,8 @@ window.SITE = {
           { src: "assets/img/td-05.webp", ratio: "1201/1800", x: -13, alt: "A bride in a black wedding dress and a long veil walking down a staircase" },
           { src: "assets/img/td-06.webp", ratio: "1800/1201", x: 11, alt: "A bride in a black wedding dress, the veil caught by the wind, by a stone colonnade" },
           { src: "assets/img/td-07.webp", ratio: "1800/1012", x: 0, alt: "A bride in a black wedding dress with a bouquet on an empty stone square" }
-        ] }
+        ] },
+        { kind: "placeholder", label: "TVC", ratio: "16/9" }
       ]
     },
     {
