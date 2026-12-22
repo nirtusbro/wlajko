@@ -132,11 +132,15 @@ window.SITE = {
         "Black wedding dresses, signed by designers from eight countries of the region, first appeared in public performances in front of institutions in <strong>eight Balkan capitals</strong>. Simultaneous launch events followed, then fashion week performances, OOH, TV spots and digital activations. From the fashion and visual moment, the campaign then turned the audience to educational content: how to recognise the early signs of violence, how to support women at risk, and where to find SOS and legal help."
       ],
       contribution: [],
-      // placeholder = a whole screen waiting for its material;
+      // placeholder = a whole screen waiting for its material (src = a
+      // still on it, video = the clip once it is here, bg = its colour);
       // flow = the screen holds still while the photos travel up through
       // it (x = a nudge left or right, in % of the screen's width); the
       // last stops in the middle
       media: [
+        // the line being written, a whole screen; its frame stands in until
+        // the animation comes (then: video: "assets/img/….mp4")
+        { kind: "placeholder", label: "Animation", src: "assets/img/td-ispis.webp", bg: "#fff" },
         { kind: "placeholder", label: "Key visual" },
         { kind: "flow", items: [
           { src: "assets/img/td-01.webp", ratio: "1201/1800", x: -15, alt: "A bride in a black wedding dress and veil on a long white staircase, under a blue sky" },

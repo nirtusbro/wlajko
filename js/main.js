@@ -597,7 +597,9 @@
       // quarter, a pair of visuals side by side on a colour
       // a sky one screen a segment, the clouds drifting across it
       // a block a whole screen, waiting for its material
-      if (r.kind === "placeholder") return `<div class="pc-hold" data-reveal><p class="wk-small">${esc(r.label || "Coming soon")}</p></div>`;
+      if (r.kind === "placeholder") return `<div class="pc-hold" style="${r.bg ? `background:${r.bg}` : ""}" data-reveal>${r.video
+        ? `<video src="${r.video}" autoplay muted playsinline aria-label="${esc(r.label || "")}"></video>`
+        : r.src ? `<img src="${r.src}" alt="">` : `<p class="wk-small">${esc(r.label || "Coming soon")}</p>`}</div>`;
       // flow: the screen holds still while the photos travel up through it,
       // one after another; the last one stops in the middle and the page
       // scrolls on
