@@ -611,7 +611,7 @@
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`
         : `<figure class="pc-flow__center" style="--r:${r.center.ratio}"><img src="${r.center.src}" alt="${esc(r.center.alt)}"></figure>`) : ""}${r.items.map((m, i) => {
         const [w, h] = String(m.ratio).split("/").map(Number);
-        return `<figure class="pc-flow__pic pc-flow__pic--${w < h ? "v" : "h"}" style="--r:${w / h}"><img src="${m.src}" alt="${esc(m.alt)}"${i > 1 ? ' loading="lazy"' : ""}></figure>`;
+        return `<figure class="pc-flow__pic pc-flow__pic--${w < h ? "v" : "h"}" style="--r:${w / h};--x:${m.x ?? 0}"><img src="${m.src}" alt="${esc(m.alt)}"${i > 1 ? ' loading="lazy"' : ""}></figure>`;
       }).join("")}</div></div>`;
       if (r.kind === "sky") return skyRow(r);
       // grass under the sky, with room for the work to come
@@ -1075,24 +1075,15 @@
   function flow(el) {
     const pics = [...el.querySelectorAll(".pc-flow__pic")];
     const through = el.classList.contains("pc-flow--through");
-    // one picture after another, left and right in turn, never level:
-    // an upright one flush with the corner line on its side, a wide one
-    // in turn flush with that line or with the middle of the screen; each
-    // a clear gap below the last, and never more than two on screen
-    let hor = 0;
-    pics.forEach((p, i) => {
-      const left = i % 2 === 0, v = p.classList.contains("pc-flow__pic--v");
-      const mid = !v && hor++ % 2 === 1;
-      const edge = "calc(var(--vw, 1vw) * 3)", centre = "calc(var(--vw, 1vw) * 52)";
-      p.style.left = left ? (mid ? "auto" : edge) : (mid ? centre : "auto");
-      p.style.right = left ? (mid ? centre : "auto") : (mid ? "auto" : edge);
-    });
+    // one picture after another around the middle of the screen, a little
+    // to the left or right of it as each says (x, in vw); each a clear
+    // gap below the last, and never more than two on screen
     let top = [], run = 0;
     // through: the first starts just under the bottom edge, the last ends
     // just over the top
     const lead = () => through ? innerHeight : 0;
     const size = () => {
-      const H = innerHeight, gap = H * .1;
+      const H = innerHeight, gap = H * .07;
       const hs = pics.map((p) => p.offsetHeight);
       top = [];
       hs.forEach((h, i) => {
@@ -1111,7 +1102,7 @@
       const t = Math.max(0, Math.min(1, -b.top / run));
       pics.forEach((pic, i) => {
         const y = lead() + top[i] - t * run;
-        pic.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+        pic.style.transform = `translate3d(calc(-50% + var(--vw, 1vw) * var(--x)), ${y.toFixed(1)}px, 0)`;
       });
     };
     addEventListener("scroll", place, { passive: true });
