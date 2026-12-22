@@ -952,11 +952,12 @@
   }
 
   /* -------------------------------------------------------------- PHONE */
-  // White, white, the whitest: a sterile room out of nowhere, and we stand
-  // in the middle of it. Round us, far off, on the inside of a big sphere,
-  // the album: memes the size of app icons, a little bigger. Drag (left
-  // button, or a finger) any way to look round; let go and the turn runs
-  // on and slows. A click on a picture brings it close.
+  // A clean white room we stand in. Round us, on a wall that curves away,
+  // the album: flat pictures scattered at three depths, the near ones
+  // bigger and quicker, the far ones small and slow. Drag (left button,
+  // or a finger) to look round; left and right without end, up and down
+  // only a nod. In the middle a search pill types hello?. A click on a
+  // picture brings it close.
   function renderPhone() {
     const c = S.phone, p = S.person;
     $("#app").innerHTML = `
@@ -964,40 +965,69 @@
         <div class="ph-world"></div>
       </div>
       ${nav()}
-      <h1 class="wk-small ph-head">${esc(c.before)}</h1>
+      <div class="ph-search" aria-hidden="true"><span class="ph-search__glow"></span><span class="ph-search__pill">${SEARCH}<span class="ph-search__q"></span><i></i></span></div>
+      <h1 class="sr-only">${esc(c.before)}</h1>
       <p class="ph-foot wk-small"><a href="tel:${p.phoneHref}">${esc(p.phone)}</a><a href="contact.html">← Contact</a></p>
       <div class="ph-zoom" hidden><figure></figure></div>`;
+    phoneType($(".ph-search__q"), c.before);
     phoneSpace($(".ph-space"), c.items);
+  }
+  const SEARCH = `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>`;
+  // the pill types its word, waits, wipes it and types it again
+  function phoneType(el, word) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = word; return; }
+    let n = 0, dir = 1;
+    const step = () => {
+      n += dir; el.textContent = word.slice(0, n);
+      let wait = dir > 0 ? 130 + Math.random() * 90 : 45;
+      if (n === word.length) { dir = -1; wait = 4200; }
+      if (n === 0) { dir = 1; wait = 900; }
+      setTimeout(step, wait);
+    };
+    setTimeout(step, 700);
   }
   function phoneSpace(space, items) {
     const world = space.querySelector(".ph-world"), zoom = $(".ph-zoom");
-    // a wide eye far from a far band: the album runs round us on a strip
-    // at eye height, never above or under us
-    const P = 1100, R = 6000, S0 = 520;
+    // the eye, and in front of it the pivot the head turns on: the wall
+    // curves round the pivot, so nearer pictures slide past quicker
+    const P = 1000, D = 900, H = () => innerHeight;
     space.style.perspective = `${P}px`;
-    const rows = [-5.5, 0, 5.5], cols = 34;
+    const layers = [
+      { r: 4200, n: 46, a: 74 },    // far: small, many
+      { r: 2500, n: 28, a: 118 },   // middle
+      { r: 1700, n: 15, a: 160 }    // near: bigger, few
+    ];
     let html = "", k = 0;
-    rows.forEach((lat0, r) => {
-      for (let q = 0; q < cols; q++, k++) {
-        const lon = (q + (r % 2) * .5 + (Math.random() - .5) * .45) * 360 / cols;
-        const lat = lat0 + (Math.random() - .5) * 2.2, m = items[k % items.length];
+    layers.forEach((L, li) => {
+      const dist = D + L.r;
+      for (let q = 0; q < L.n; q++, k++) {
+        const m = items[k % items.length];
+        const lon = (q + .15 + Math.random() * .7) * 360 / L.n;
+        // spread up and down over most of the frame, a calm band kept
+        // round the middle for the pill
+        let ys = -.33 + Math.random() * .73;
+        if (li > 0 && Math.abs(ys) < .1) ys = Math.sign(ys || 1) * (.1 + Math.random() * .1);
+        const y = ys * 965 * dist / P;
         const [w, h] = String(m.ratio || "4/3").split("/").map(Number);
-        const sz = S0 * (.8 + Math.random() * .4), tall = h > w, cw = tall ? sz * w / h : sz, ch = tall ? sz : sz * h / w;
-        html += `<button class="ph-card" type="button" data-k="${k % items.length}" style="width:${cw.toFixed(0)}px;height:${ch.toFixed(0)}px;margin:${(-ch / 2).toFixed(0)}px 0 0 ${(-cw / 2).toFixed(0)}px;transform:rotateY(${lon.toFixed(2)}deg) rotateX(${lat.toFixed(2)}deg) translateZ(${-R}px)">${m.video
+        const sz = L.a * (.8 + Math.random() * .45) * dist / P, tall = h > w;
+        const cw = tall ? sz * w / h : sz, ch = tall ? sz : sz * h / w;
+        const tag = m.tag && li > 0 && Math.random() < .3
+          ? `<span class="ph-card__tag" style="font-size:${(13 * dist / P).toFixed(0)}px">${SEARCH}${esc(m.tag)}</span>` : "";
+        html += `<button class="ph-card ph-card--${li}" type="button" data-k="${k % items.length}" style="width:${cw.toFixed(0)}px;height:${ch.toFixed(0)}px;margin:${(-ch / 2).toFixed(0)}px 0 0 ${(-cw / 2).toFixed(0)}px;transform:rotateY(${lon.toFixed(2)}deg) translateZ(${-L.r}px) translateY(${y.toFixed(0)}px)"><span class="ph-card__pic">${m.video
           ? `<video src="${m.video}" autoplay muted loop playsinline aria-label="${esc(m.alt)}"></video>`
-          : `<img src="${m.src}" alt="${esc(m.alt)}" draggable="false">`}</button>`;
+          : `<img src="${m.src}" alt="${esc(m.alt)}" draggable="false">`}</span>${tag}</button>`;
       }
     });
     world.innerHTML = html;
-    const LIM = 4;          // up and down only a little, like a head in VR
-    let yaw = 0, pitch = 0, vy = .03, vp = 0, drag = null, moved = 0;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const draw = () => { world.style.transform = `translateZ(${P}px) rotateX(${pitch.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg)`; };
+    const LIM = 3;          // up and down only a little, like a head in VR
+    let yaw = 0, pitch = 0, vy = .025, vp = 0, drag = null, moved = 0;
+    const idle = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : .025;
+    const draw = () => { world.style.transform = `translateZ(${P - D}px) rotateX(${pitch.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg)`; };
     const tick = () => {
       if (!drag) {
         yaw += vy; pitch += vp;
-        vy = vy * .95 + (still ? 0 : .03) * .05; vp *= .92;   // the turn slows to an idle drift
-        pitch = Math.max(-LIM, Math.min(LIM, pitch));
+        vy = vy * .95 + idle * .05; vp *= .9;   // the turn slows to an idle drift
+        pitch = Math.max(-LIM, Math.min(LIM, pitch * .985));
       }
       draw(); requestAnimationFrame(tick);
     };
@@ -1011,8 +1041,8 @@
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now(), dt = Math.max(16, now - drag.t);
       moved += Math.abs(dx) + Math.abs(dy);
       // pull the room: it follows the hand
-      yaw -= dx * .12; pitch = Math.max(-LIM, Math.min(LIM, pitch + dy * .06));
-      vy = -dx * .12 * 16 / dt; vp = dy * .06 * 16 / dt;
+      yaw -= dx * .05; pitch = Math.max(-LIM, Math.min(LIM, pitch + dy * .03));
+      vy = -dx * .05 * 16 / dt; vp = dy * .03 * 16 / dt;
       drag = { x: e.clientX, y: e.clientY, t: now };
     });
     const up = (e) => {
