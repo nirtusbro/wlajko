@@ -141,6 +141,8 @@ window.SITE = {
         // the line being written, a whole screen; its frame stands in until
         // the animation comes (then: video: "assets/img/….mp4")
         { kind: "placeholder", label: "Animation", src: "assets/img/td-ispis.webp", bg: "#000" },
+        // the white dresses, and a black one falling over one of them
+        { kind: "placeholder", label: "White wedding dresses on mannequins, black fabric falls over one and turns it into a black dress", video: "assets/img/td-haljine.mp4", poster: "assets/img/td-haljine.jpg", loop: true, fit: "contain", bg: "#000" },
         { kind: "placeholder", label: "Key visual" },
         { kind: "flow", items: [
           { src: "assets/img/td-01.webp", ratio: "1201/1800", x: -15, alt: "A bride in a black wedding dress and veil on a long white staircase, under a blue sky" },
