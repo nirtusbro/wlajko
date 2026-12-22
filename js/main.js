@@ -1075,7 +1075,7 @@
   function flow(el) {
     const pics = [...el.querySelectorAll(".pc-flow__pic")], n = pics.length;
     const through = el.classList.contains("pc-flow--through");
-    const step = () => innerHeight * .6;
+    const step = () => innerHeight * .48;
     // through: the first starts just under the bottom edge, the last ends
     // just over the top; else the first starts and the last ends mid-screen
     const edge = () => through ? innerHeight * .82 : 0;
