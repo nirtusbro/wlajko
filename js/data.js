@@ -53,6 +53,8 @@ window.SITE = {
   contact: {
     before: "here’s how you can",
     word: "contact me",
+    // the disc over the title (a mailto link)
+    disc: "write me",
     thanks: "thank you",
     thanksSub: "for your attention!",
     outro: [

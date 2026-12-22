@@ -702,21 +702,24 @@ body[data-page="accolades"] { background: var(--ink); color: var(--paper); }
 .js .acc__table.is-in tbody tr { opacity: 1; transform: none; transition: opacity .6s var(--ease), transform .6s var(--ease), background .25s, color .25s; transition-delay: calc(var(--i) * 35ms), calc(var(--i) * 35ms), 0s, 0s; }
 
 /* ========================================================== CONTACT */
-.c-hero { position: relative; min-height: 100svh; overflow: hidden; background: var(--line); }
-.c-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.c-hero__text { position: absolute; left: var(--pad); bottom: clamp(32px, 6vh, 64px); }
-.c-hero__before { display: inline-block; margin: 0 0 18px .15em; background: var(--paper); padding: 4px 12px; font-size: clamp(26px, 2.8vw, 40px); font-weight: 600; }
-.c-hero__word { font-size: clamp(76px, 12vw, 170px); color: var(--blue); line-height: 1.02; letter-spacing: -.06em; }
-.c-hero__word span { background: var(--lime); padding: 0 .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.c-card {
-  position: absolute; right: var(--pad); bottom: clamp(32px, 6vh, 64px); width: min(420px, calc(100% - 2 * var(--pad)));
-  background: var(--ink); color: var(--paper); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px;
-}
-.c-card a { display: block; }
-.c-card .label { display: block; color: var(--line); font-size: 11px; }
-.c-card__val { font-size: 26px; font-weight: 600; transition: color .2s; overflow-wrap: anywhere; }
-.c-card a:hover .c-card__val { color: var(--lime); }
-.c-hero__star { position: absolute; right: 30%; top: 18%; width: clamp(70px, 9vw, 130px); height: auto; color: var(--lime); animation: spin 24s linear infinite; }
+/* Contact: one screen in red, the title in the Work and Accolades way
+   (Anton, huge, a small line with it), two lines here, a paper disc over
+   it to write, the ways to reach me in a row under it. */
+body[data-page="contact"] { background: var(--ink); }
+.c-hero { position: relative; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7svh; padding: 110px var(--pad) 8svh; background: var(--red); color: var(--paper); text-align: center; }
+.c-hero__head { position: relative; display: flex; flex-direction: column; align-items: center; }
+.c-hero__before { margin: 0 0 3svh; }
+.c-hero__stage { position: relative; }
+.c-hero__title { display: flex; flex-direction: column; align-items: center; font-size: min(21vw, 33vh); line-height: .8; margin: 0; }
+.c-hero__disc { position: absolute; left: 50%; top: 50%; width: min(15vw, 25vh); aspect-ratio: 1; margin: calc(min(15vw, 25vh) / -2) 0 0 calc(min(15vw, 25vh) / -2);
+  display: grid; place-items: center; border-radius: 50%; background: var(--paper); color: var(--red);
+  font-family: var(--f-cond); text-transform: uppercase; font-size: clamp(16px, 1.5vw, 24px); letter-spacing: .03em;
+  box-shadow: 0 0 0 1px rgba(210, 0, 1, .25); transition: transform .5s var(--ease); }
+.c-hero__disc:hover, .c-hero__disc:focus-visible { transform: scale(1.08); }
+.c-hero__links { display: flex; justify-content: center; gap: clamp(40px, 9vw, 140px); }
+.c-hero__links a { position: relative; color: var(--paper); }
+.c-hero__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+.c-hero__links a:hover::after, .c-hero__links a:focus-visible::after { transform: scaleX(1); }
 
 /* ======================================================= RESPONSIVE */
 @media (max-width: 1000px) {
@@ -730,10 +733,6 @@ body[data-page="accolades"] { background: var(--ink); color: var(--paper); }
   .acc__table tr { display: grid; grid-template-columns: 70px 1fr; padding: 14px 0; border-top: 1px solid rgba(244,242,238,.45); }
   .acc__table td { border: 0; padding: 3px 8px; }
   .acc__table td:not(:first-child) { grid-column: 2; }
-  .c-hero { min-height: auto; padding: 140px var(--pad) var(--pad); display: flex; flex-direction: column; gap: 32px; }
-  .c-hero > img { opacity: .9; }
-  .c-card__val { font-size: 21px; }
-  .c-hero__text, .c-card { position: relative; left: auto; right: auto; bottom: auto; width: 100%; }
 }
 
 /* ================================================= REDUCED MOTION */

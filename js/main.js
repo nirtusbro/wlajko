@@ -909,26 +909,46 @@
   /* ------------------------------------------------------------ CONTACT */
   function renderContact() {
     const c = S.contact, p = S.person;
-    const item = (label, val, href, ext) =>
-      `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}><span class="label">${label}</span><span class="c-card__val">${esc(val)}${ext ? " ↗" : ""}</span></a>`;
+    const link = (label, href, ext) =>
+      `<a class="wk-small" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`;
     const [w1, ...rest] = c.word.split(" ");
     $("#app").innerHTML = `
       <header class="c-hero">
-        <img src="assets/img/phones.jpg" alt="Three vintage payphones on a wall">
-        ${nav()}
-        <div class="c-hero__star">${STAR.replace('class="star"', 'class="star" style="width:100%;height:auto"')}</div>
-        <div class="c-hero__text">
-          <p class="c-hero__before">${esc(c.before)}</p>
-          <h1 class="display c-hero__word"><span>${esc(w1)}</span><br><span>${esc(rest.join(" "))}</span></h1>
+        ${nav("light")}
+        <div class="c-hero__head">
+          <p class="wk-small c-hero__before">${esc(c.before)}</p>
+          <div class="c-hero__stage">
+            <h1 class="wk-head__title c-hero__title"><span>${esc(w1)}</span><span>${esc(rest.join(" "))}</span></h1>
+            <a class="c-hero__disc" href="mailto:${p.email}"><span>${esc(c.disc)}</span></a>
+          </div>
         </div>
-        <div class="c-card">
-          ${item("Email", p.email, `mailto:${p.email}`)}
-          ${item("Phone", p.phone, `tel:${p.phoneHref}`)}
-          ${item("Instagram", p.instagram.label, p.instagram.url, true)}
-          ${item("LinkedIn", p.linkedin.label, p.linkedin.url, true)}
-        </div>
+        <nav class="c-hero__links" aria-label="Contact">
+          ${link("Email", `mailto:${p.email}`)}
+          ${link("Phone", `tel:${p.phoneHref}`)}
+          ${link("Instagram", p.instagram.url, true)}
+          ${link("LinkedIn", p.linkedin.url, true)}
+        </nav>
       </header>
       ${footer()}`;
+    contactDisc($(".c-hero"));
+  }
+  // the disc over the title leans after the mouse, a little, and settles
+  // back in the middle when the mouse leaves
+  function contactDisc(hero) {
+    const disc = hero.querySelector(".c-hero__disc");
+    if (!disc || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const step = () => {
+      x += (tx - x) * .12; y += (ty - y) * .12;
+      disc.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > .3 ? requestAnimationFrame(step) : 0;
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+    hero.addEventListener("mousemove", (e) => {
+      const b = disc.getBoundingClientRect(), cx = b.left + b.width / 2 - x, cy = b.top + b.height / 2 - y;
+      tx = (e.clientX - cx) * .22; ty = (e.clientY - cy) * .22; go();
+    });
+    hero.addEventListener("mouseleave", () => { tx = ty = 0; go(); });
   }
 
   /* ------------------------------------------------------------ helpers */
