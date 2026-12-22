@@ -51,6 +51,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+/* no scrollbar at the right edge, on any page: the page still scrolls
+   (wheel, keys, touch), and full-bleed parts go by the page's own width */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 body {
   margin: 0;
   background: var(--paper);
