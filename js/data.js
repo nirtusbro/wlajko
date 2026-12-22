@@ -67,12 +67,14 @@ window.SITE = {
      The page behind "Phone" on Contact: an album of phone memes and gifs
      in a white, white room. Add to items: { src, ratio, alt } for a picture
      or a gif, { video, ratio, alt } for a clip (it loops, muted); tag puts
-     a little search pill by some of its copies.                  */
+     a little search pill by some of its copies.
+     A picture fills the room over and over; once: true shows it just once.                  */
   phone: {
     before: "hello?",
     title: "yes, this is",
     items: [
-      { src: "assets/img/mim-01.webp", ratio: "811/675", tag: "yes, this is dog", alt: "Hello, yes, this is dog: a black dog on the phone, a hand holding the receiver to its ear" }
+      { src: "assets/img/mim-01.webp", ratio: "811/675", tag: "yes, this is dog", alt: "Hello, yes, this is dog: a black dog on the phone, a hand holding the receiver to its ear" },
+      { src: "assets/img/mim-02.webp", ratio: "640/640", once: true, alt: "A blonde girl on a cordless phone rolling her eyes" }
     ]
   },
 

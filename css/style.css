@@ -742,16 +742,19 @@ body[data-page="phone"] { background: #fff; color: #111; }
 body[data-page="phone"] .nav__logo { color: #111; }
 body[data-page="phone"] .nav.is-solid { background: rgba(255, 255, 255, .88); color: #111; }
 body[data-page="phone"] { overflow: hidden; height: 100svh; }
-/* the room: a clean product white, nothing else */
-.ph-space { position: fixed; inset: 0; overflow: hidden; cursor: grab; touch-action: none; user-select: none; background: #fff; }
-.ph-space.is-dragging { cursor: grabbing; }
-.ph-world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
-.ph-card { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; cursor: inherit; backface-visibility: hidden; }
-.ph-card__pic { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 4%/5%; background: #f2f2f2; }
-.ph-card__pic > img, .ph-card__pic > video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* the room: a studio cove, toothpaste white; only a breath of cool grey
+   where the floor turns into the wall gives it depth */
+.ph-space { position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 20% at 50% 64%, rgba(228, 236, 244, .4), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(to bottom, #fff 0, #fff 50%, #f6f8fb 63%, #fcfdfe 74%, #fff 100%); }
+.ph-world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+/* a flat photograph: no corners rounded, no shadow, no tilt */
+.ph-card { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.ph-card > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* a little search pill hung on a corner, as in a feed */
-.ph-card__tag { position: absolute; right: -14%; bottom: 14%; display: flex; align-items: center; gap: .4em; padding: .45em .9em .5em .7em; border-radius: 999px; background: rgba(255, 255, 255, .92);
-  font-family: var(--f-body); font-weight: 600; line-height: 1; color: #222; white-space: nowrap; box-shadow: 0 .3em 1.4em rgba(0, 0, 0, .08); pointer-events: none; }
+.ph-card__tag { position: absolute; right: -14%; bottom: 14%; display: flex; align-items: center; gap: .4em; padding: .45em .9em .5em .7em; border-radius: 999px; background: #fff;
+  font-family: var(--f-body); font-weight: 600; line-height: 1; color: #222; white-space: nowrap; }
 /* the search pill in the middle, a soft rainbow breath behind it */
 .ph-search { position: fixed; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%); pointer-events: none; }
 .ph-search__glow { position: absolute; left: 50%; top: 50%; width: 260px; height: 220px; transform: translate(-50%, -50%); border-radius: 50%; filter: blur(38px); opacity: .55;
@@ -766,11 +769,6 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 .ph-foot { position: fixed; left: 0; right: 0; bottom: 4svh; z-index: 2; display: flex; justify-content: center; gap: 56px; margin: 0; color: #9a9a9a; pointer-events: none; }
 .ph-foot a { pointer-events: auto; }
 .ph-foot a:hover { color: #111; }
-.ph-zoom { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 8svh 8vw; background: rgba(255, 255, 255, 0); cursor: zoom-out; transition: background .35s; }
-.ph-zoom.is-open { background: #fff; }
-.ph-zoom figure { margin: 0; max-width: 100%; max-height: 100%; transform: scale(.6); opacity: 0; transition: transform .45s var(--ease), opacity .3s; }
-.ph-zoom.is-open figure { transform: none; opacity: 1; }
-.ph-zoom img, .ph-zoom video { display: block; max-width: 84vw; max-height: 84svh; }
 
 /* ================================================= REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {

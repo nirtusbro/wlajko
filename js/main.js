@@ -952,25 +952,22 @@
   }
 
   /* -------------------------------------------------------------- PHONE */
-  // A clean white room we stand in. Round us, on a wall that curves away,
-  // the album: flat pictures scattered at three depths, the near ones
-  // bigger and quicker, the far ones small and slow. Drag (left button,
-  // or a finger) to look round; left and right without end, up and down
-  // only a nod. In the middle a search pill types hello?. A click on a
-  // picture brings it close.
+  // A clean white room, a studio cove with no edges. Round us, at three
+  // depths, the album drifts by on its own: flat photographs, always
+  // square to us, the near ones bigger and quicker, the far ones small,
+  // slow and paler in the white. Nobody steers it; the only clicks here
+  // are the menu and the links. In the middle a search pill types hello?.
   function renderPhone() {
     const c = S.phone, p = S.person;
     $("#app").innerHTML = `
-      <div class="ph-space" aria-label="Phone memes: drag to look round">
-        <div class="ph-world"></div>
-      </div>
+      <div class="ph-space" aria-hidden="true"><div class="ph-world"></div></div>
       ${nav()}
       <div class="ph-search" aria-hidden="true"><span class="ph-search__glow"></span><span class="ph-search__pill">${SEARCH}<span class="ph-search__q"></span><i></i></span></div>
       <h1 class="sr-only">${esc(c.before)}</h1>
-      <p class="ph-foot wk-small"><a href="tel:${p.phoneHref}">${esc(p.phone)}</a><a href="contact.html">← Contact</a></p>
-      <div class="ph-zoom" hidden><figure></figure></div>`;
+      <ul class="sr-only">${c.items.map((m) => `<li>${esc(m.alt)}</li>`).join("")}</ul>
+      <p class="ph-foot wk-small"><a href="tel:${p.phoneHref}">${esc(p.phone)}</a><a href="contact.html">← Contact</a></p>`;
     phoneType($(".ph-search__q"), c.before);
-    phoneSpace($(".ph-space"), c.items);
+    phoneSpace($(".ph-world"), c.items);
   }
   const SEARCH = `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>`;
   // the pill types its word, waits, wipes it and types it again
@@ -986,87 +983,58 @@
     };
     setTimeout(step, 700);
   }
-  function phoneSpace(space, items) {
-    const world = space.querySelector(".ph-world"), zoom = $(".ph-zoom");
-    // the eye, and in front of it the pivot the head turns on: the wall
-    // curves round the pivot, so nearer pictures slide past quicker
-    const P = 1000, D = 900, H = () => innerHeight;
-    space.style.perspective = `${P}px`;
+  function phoneSpace(world, items) {
+    // the eye at 0, a pivot D in front of it; the photos ride a ring of
+    // radius r round the pivot, so the near ones pass quicker. Each frame
+    // every photo is placed and scaled flat, never tilted.
+    const P = 1000, D = 900;
     const layers = [
-      { r: 4200, n: 46, a: 74 },    // far: small, many
-      { r: 2500, n: 28, a: 118 },   // middle
-      { r: 1700, n: 15, a: 160 }    // near: bigger, few
+      { r: 4200, n: 46, a: 74, fade: .55 },    // far: small, many, pale
+      { r: 2500, n: 28, a: 118, fade: .82 },   // middle
+      { r: 1700, n: 15, a: 160, fade: 1 }      // near: bigger, few
     ];
-    let html = "", k = 0;
-    layers.forEach((L, li) => {
+    const many = items.filter((m) => !m.once), once = items.filter((m) => m.once);
+    const cards = [];
+    let k = 0;
+    const add = (m, L, li, lon) => {
       const dist = D + L.r;
-      for (let q = 0; q < L.n; q++, k++) {
-        const m = items[k % items.length];
-        const lon = (q + .15 + Math.random() * .7) * 360 / L.n;
-        // spread up and down over most of the frame, a calm band kept
-        // round the middle for the pill
-        let ys = -.33 + Math.random() * .73;
-        if (li > 0 && Math.abs(ys) < .1) ys = Math.sign(ys || 1) * (.1 + Math.random() * .1);
-        const y = ys * 965 * dist / P;
-        const [w, h] = String(m.ratio || "4/3").split("/").map(Number);
-        const sz = L.a * (.8 + Math.random() * .45) * dist / P, tall = h > w;
-        const cw = tall ? sz * w / h : sz, ch = tall ? sz : sz * h / w;
-        const tag = m.tag && li > 0 && Math.random() < .3
-          ? `<span class="ph-card__tag" style="font-size:${(13 * dist / P).toFixed(0)}px">${SEARCH}${esc(m.tag)}</span>` : "";
-        html += `<button class="ph-card ph-card--${li}" type="button" data-k="${k % items.length}" style="width:${cw.toFixed(0)}px;height:${ch.toFixed(0)}px;margin:${(-ch / 2).toFixed(0)}px 0 0 ${(-cw / 2).toFixed(0)}px;transform:rotateY(${lon.toFixed(2)}deg) translateZ(${-L.r}px) translateY(${y.toFixed(0)}px)"><span class="ph-card__pic">${m.video
-          ? `<video src="${m.video}" autoplay muted loop playsinline aria-label="${esc(m.alt)}"></video>`
-          : `<img src="${m.src}" alt="${esc(m.alt)}" draggable="false">`}</span>${tag}</button>`;
-      }
-    });
-    world.innerHTML = html;
-    const LIM = 3;          // up and down only a little, like a head in VR
-    let yaw = 0, pitch = 0, vy = .025, vp = 0, drag = null, moved = 0;
-    const idle = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : .025;
-    const draw = () => { world.style.transform = `translateZ(${P - D}px) rotateX(${pitch.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg)`; };
-    const tick = () => {
-      if (!drag) {
-        yaw += vy; pitch += vp;
-        vy = vy * .95 + idle * .05; vp *= .9;   // the turn slows to an idle drift
-        pitch = Math.max(-LIM, Math.min(LIM, pitch * .985));
-      }
-      draw(); requestAnimationFrame(tick);
+      let ys = -.33 + Math.random() * .73;
+      if (li > 0 && Math.abs(ys) < .1) ys = Math.sign(ys || 1) * (.1 + Math.random() * .1);
+      const [w, h] = String(m.ratio || "4/3").split("/").map(Number);
+      const sz = L.a * (.8 + Math.random() * .45) * dist / P, tall = h > w;
+      const el = document.createElement("div");
+      el.className = "ph-card";
+      el.style.width = `${(tall ? sz * w / h : sz).toFixed(0)}px`;
+      el.style.height = `${(tall ? sz : sz * h / w).toFixed(0)}px`;
+      el.innerHTML = `<img src="${m.src}" alt="" draggable="false">${m.tag && li > 0 && Math.random() < .3
+        ? `<span class="ph-card__tag" style="font-size:${(13 * dist / P).toFixed(0)}px">${SEARCH}${esc(m.tag)}</span>` : ""}`;
+      world.appendChild(el);
+      cards.push({ el, r: L.r, lon: lon * Math.PI / 180, y: ys * 965 * dist / P, fade: L.fade, w: parseFloat(el.style.width) });
     };
-    space.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
-      drag = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = 0;
-      space.setPointerCapture(e.pointerId); space.classList.add("is-dragging");
+    layers.forEach((L, li) => {
+      for (let q = 0; q < L.n; q++, k++) add(many[k % many.length], L, li, (q + .15 + Math.random() * .7) * 360 / L.n);
     });
-    space.addEventListener("pointermove", (e) => {
-      if (!drag) return;
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now(), dt = Math.max(16, now - drag.t);
-      moved += Math.abs(dx) + Math.abs(dy);
-      // pull the room: it follows the hand
-      yaw -= dx * .05; pitch = Math.max(-LIM, Math.min(LIM, pitch + dy * .03));
-      vy = -dx * .05 * 16 / dt; vp = dy * .03 * 16 / dt;
-      drag = { x: e.clientX, y: e.clientY, t: now };
-    });
-    const up = (e) => {
-      if (!drag) return;
-      drag = null; space.classList.remove("is-dragging");
-      if (moved < 6) {
-        const card = document.elementFromPoint(e.clientX, e.clientY)?.closest(".ph-card");
-        if (card) open(items[+card.dataset.k]);
+    // the ones shown once ride the middle ring, spread round it
+    once.forEach((m, i) => add(m, layers[1], 1, 200 + i * 360 / once.length + 20));
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let yaw = 0, last = performance.now();
+    const frame = (now) => {
+      if (!still) yaw += Math.min(64, now - last) * .00004;     // about 2.3° a second
+      last = now;
+      const sw = innerWidth / 2, sh = innerHeight / 965;
+      for (const c of cards) {
+        const t = c.lon + yaw, Z = D + c.r * Math.cos(t), X = c.r * Math.sin(t);
+        const s = P / Z, x = X * s;
+        if (Z < 400 || Math.abs(x) - c.w * s / 2 > sw + 40) { c.el.style.visibility = "hidden"; continue; }
+        c.el.style.visibility = "";
+        c.el.style.transform = `translate3d(${x.toFixed(1)}px, ${(c.y * s * sh).toFixed(1)}px, 0) scale(${(s * sh).toFixed(4)}) translate(-50%, -50%)`;
+        c.el.style.zIndex = String(Math.round(20000 - Z));
+        // the ones swinging close at the sides melt into the white
+        c.el.style.opacity = (c.fade * Math.max(0, Math.min(1, (Z - 900) / 700))).toFixed(2);
       }
+      requestAnimationFrame(frame);
     };
-    space.addEventListener("pointerup", up);
-    space.addEventListener("pointercancel", () => { drag = null; space.classList.remove("is-dragging"); });
-    // a picture brought close, on white; a click or Esc puts it back
-    const open = (m) => {
-      zoom.querySelector("figure").innerHTML = m.video
-        ? `<video src="${m.video}" autoplay muted loop playsinline aria-label="${esc(m.alt)}"></video>`
-        : `<img src="${m.src}" alt="${esc(m.alt)}">`;
-      zoom.hidden = false; requestAnimationFrame(() => zoom.classList.add("is-open"));
-    };
-    const close = () => { zoom.classList.remove("is-open"); setTimeout(() => { zoom.hidden = true; }, 350); };
-    zoom.addEventListener("click", close);
-    addEventListener("keydown", (e) => { if (e.key === "Escape" && !zoom.hidden) close(); });
-    world.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest(".ph-card")) open(items[+e.target.dataset.k]); });
-    draw(); requestAnimationFrame(tick);
+    requestAnimationFrame(frame);
   }
 
   /* ------------------------------------------------------------ helpers */
