@@ -131,7 +131,23 @@ window.SITE = {
         "Femicide is not a sudden tragedy. It is the last act of long-lasting violence that the people around could have recognised. To make the early warning signs impossible to ignore, we turned the ultimate symbol of love, hope and a new beginning, the white wedding dress, into a black warning. Under the line <strong>Till Death Do Us Part / Dok nas smrt ne rastavi</strong>, the black wedding dress became the sign of the campaign and a reminder of every woman whose life was cut short by partner violence.",
         "Black wedding dresses, signed by designers from eight countries of the region, first appeared in public performances in front of institutions in <strong>eight Balkan capitals</strong>. Simultaneous launch events followed, then fashion week performances, OOH, TV spots and digital activations. From the fashion and visual moment, the campaign then turned the audience to educational content: how to recognise the early signs of violence, how to support women at risk, and where to find SOS and legal help."
       ],
-      contribution: [], media: []
+      contribution: [],
+      // placeholder = a whole screen waiting for its material;
+      // flow = the screen holds still while the photos travel up through
+      // it (x = a nudge left or right, in % of the screen's width); the
+      // last stops in the middle
+      media: [
+        { kind: "placeholder", label: "Key visual" },
+        { kind: "flow", items: [
+          { src: "assets/img/td-01.webp", ratio: "1201/1800", x: -15, alt: "A bride in a black wedding dress and veil on a long white staircase, under a blue sky" },
+          { src: "assets/img/td-02.webp", ratio: "1800/1200", x: 14, alt: "A black veil over a black satin halter dress, close up" },
+          { src: "assets/img/td-03.webp", ratio: "1200/630", x: -10, alt: "A bride in a black wedding dress alone on a square in Sarajevo" },
+          { src: "assets/img/td-04.webp", ratio: "936/1385", x: 16, alt: "Black and red roses held against a black wedding dress" },
+          { src: "assets/img/td-05.webp", ratio: "1201/1800", x: -13, alt: "A bride in a black wedding dress and a long veil walking down a staircase" },
+          { src: "assets/img/td-06.webp", ratio: "1800/1201", x: 11, alt: "A bride in a black wedding dress, the veil caught by the wind, by a stone colonnade" },
+          { src: "assets/img/td-07.webp", ratio: "1800/1012", x: 0, alt: "A bride in a black wedding dress with a bouquet on an empty stone square" }
+        ] }
+      ]
     },
     {
       slug: "stay-clean", client: "EXIT", title: "Stay Clean", local: "Stay Clean",

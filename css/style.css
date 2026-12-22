@@ -461,6 +461,13 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-row--ooh .pc-media:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; aspect-ratio: auto; position: relative; }
 .pc-row--ooh .pc-media:nth-child(3) img { position: absolute; inset: 0; }
 /* one picture on a dark band the width and height of the screen */
+/* a whole screen waiting for its material */
+.pc-hold { width: calc(var(--vw, 1vw) * 100); height: 100svh; margin: 0 0 0 calc(50% - var(--vw, 1vw) * 50); display: grid; place-items: center; background: #141414; color: rgba(244, 242, 238, .45); }
+/* flow: a sticky stage the photos travel up through (flow(), main.js) */
+.pc-flow { position: relative; width: calc(var(--vw, 1vw) * 100); margin: 0 0 0 calc(50% - var(--vw, 1vw) * 50); height: calc(100svh + (var(--n) - 1) * 60svh); }
+.pc-flow__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.pc-flow__pic { position: absolute; left: 50%; top: 50%; margin: 0; height: min(58svh, calc(var(--vw, 1vw) * 46 / var(--r))); aspect-ratio: var(--r); will-change: transform; }
+.pc-flow__pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pc-screen { width: calc(var(--vw, 1vw) * 100); height: 100svh; margin: 0 0 0 calc(50% - var(--vw, 1vw) * 50); background: #0a0a0a; }
 .pc-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .pc-screen--cover img { object-fit: cover; }

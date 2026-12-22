@@ -596,6 +596,15 @@
       // one screen in four: a cut-out on its colour, pictures filling their
       // quarter, a pair of visuals side by side on a colour
       // a sky one screen a segment, the clouds drifting across it
+      // a block a whole screen, waiting for its material
+      if (r.kind === "placeholder") return `<div class="pc-hold" data-reveal><p class="wk-small">${esc(r.label || "Coming soon")}</p></div>`;
+      // flow: the screen holds still while the photos travel up through it,
+      // one after another; the last one stops in the middle and the page
+      // scrolls on
+      if (r.kind === "flow") return `<div class="pc-flow" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.items.map((m, i) => {
+        const [w, h] = String(m.ratio).split("/").map(Number);
+        return `<figure class="pc-flow__pic" style="--r:${w / h};--x:${m.x ?? 0}"><img src="${m.src}" alt="${esc(m.alt)}"${i > 1 ? ' loading="lazy"' : ""}></figure>`;
+      }).join("")}</div></div>`;
       if (r.kind === "sky") return skyRow(r);
       // grass under the sky, with room for the work to come
       if (r.kind === "grass") return grassRow(r);
@@ -651,6 +660,7 @@
     document.body.style.background = p.pageBg || "";
     if (p.heroAnchor) heroAnchor(p.heroAnchor);
     document.querySelectorAll(".pc-sky").forEach(sky);
+    document.querySelectorAll(".pc-flow").forEach(flow);
   }
 
   // A hero film placed by one point of its frame (a: x, y on its w x h grid):
@@ -1035,6 +1045,26 @@
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
+  }
+
+  // the flow block is as tall as its photos' journey; while it scrolls by,
+  // its stage sticks to the screen and the photos move up a screen's
+  // worth for every screen scrolled, the first in the middle at the start,
+  // the last in the middle at the end
+  function flow(el) {
+    const pics = [...el.querySelectorAll(".pc-flow__pic")], n = pics.length;
+    const step = () => innerHeight * .6;
+    const place = () => {
+      const b = el.getBoundingClientRect(), run = (n - 1) * step();
+      const t = Math.max(0, Math.min(1, -b.top / run));
+      pics.forEach((pic, i) => {
+        const y = (i - t * (n - 1)) * step();
+        pic.style.transform = `translate(-50%, -50%) translate(calc(var(--vw, 1vw) * var(--x)), ${y.toFixed(1)}px)`;
+      });
+    };
+    addEventListener("scroll", place, { passive: true });
+    addEventListener("resize", place);
+    place();
   }
 
   /* ------------------------------------------------------------ helpers */
