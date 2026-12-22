@@ -611,7 +611,7 @@
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`
         : `<figure class="pc-flow__center" style="--r:${r.center.ratio}"><img src="${r.center.src}" alt="${esc(r.center.alt)}"></figure>`) : ""}${r.items.map((m, i) => {
         const [w, h] = String(m.ratio).split("/").map(Number);
-        return `<figure class="pc-flow__pic" style="--r:${w / h};--x:${m.x ?? 0}"><img src="${m.src}" alt="${esc(m.alt)}"${i > 1 ? ' loading="lazy"' : ""}></figure>`;
+        return `<figure class="pc-flow__pic${m.pair ? " pc-flow__pic--pair" : ""}${r.items[i + 1]?.pair ? " pc-flow__pic--pair" : ""}" data-pair="${m.pair ? 1 : 0}" style="--r:${w / h};--x:${m.x ?? 0}"><img src="${m.src}" alt="${esc(m.alt)}"${i > 1 ? ' loading="lazy"' : ""}></figure>`;
       }).join("")}</div></div>`;
       if (r.kind === "sky") return skyRow(r);
       // grass under the sky, with room for the work to come
@@ -1073,20 +1073,33 @@
   // worth for every screen scrolled, the first in the middle at the start,
   // the last in the middle at the end
   function flow(el) {
-    const pics = [...el.querySelectorAll(".pc-flow__pic")], n = pics.length;
+    const pics = [...el.querySelectorAll(".pc-flow__pic")];
     const through = el.classList.contains("pc-flow--through");
-    const step = () => innerHeight * .48;
-    // through: the first starts just under the bottom edge, the last ends
-    // just over the top; else the first starts and the last ends mid-screen
+    // rows: a picture alone, or two side by side (the second marked pair);
+    // each row a clear gap below the one before
+    const rows = [];
+    pics.forEach((p) => { if (p.dataset.pair === "1" && rows.length) rows[rows.length - 1].push(p); else rows.push([p]); });
+    let mid = [], run = 0;
+    // through: the first row starts just under the bottom edge, the last
+    // ends just over the top; else the first and last stop mid-screen
     const edge = () => through ? innerHeight * .82 : 0;
-    const run = () => 2 * edge() + (n - 1) * step();
-    const size = () => { el.style.height = `${innerHeight + run()}px`; };
+    const size = () => {
+      const gap = innerHeight * .16;
+      let y = 0, prev = 0;
+      mid = rows.map((row, i) => {
+        const h = Math.max(...row.map((p) => p.offsetHeight));
+        if (i) y += prev / 2 + gap + h / 2;
+        prev = h; return y;
+      });
+      run = 2 * edge() + y;
+      el.style.height = `${innerHeight + run}px`;
+    };
     const place = () => {
       const b = el.getBoundingClientRect();
-      const t = Math.max(0, Math.min(1, -b.top / run()));
-      pics.forEach((pic, i) => {
-        const y = edge() + i * step() - t * run();
-        pic.style.transform = `translate(-50%, -50%) translate(calc(var(--vw, 1vw) * var(--x)), ${y.toFixed(1)}px)`;
+      const t = Math.max(0, Math.min(1, -b.top / run));
+      rows.forEach((row, i) => {
+        const y = edge() + mid[i] - t * run;
+        row.forEach((pic) => { pic.style.transform = `translate(-50%, -50%) translate(calc(var(--vw, 1vw) * var(--x)), ${y.toFixed(1)}px)`; });
       });
     };
     addEventListener("scroll", place, { passive: true });
