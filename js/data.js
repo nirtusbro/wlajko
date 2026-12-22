@@ -121,6 +121,8 @@ window.SITE = {
       slug: "till-death-do-us-part", client: "AŽC", title: "Till Death Do Us Part", local: "Dok nas smrt ne rastavi", labelLocal: true,
       partner: "Autonomni ženski centar",
       hero: "assets/img/tddup-hero.jpg",
+      // the title in the hero, line by line
+      heroLines: ["Till Death", "Do Us Part"],
       size: "big", shape: "rect", bg: "#2E00FF", fg: "#D1FF00",
       text: [
         "Weddings in the Balkans are all joy and celebration. Yet for many women, that is exactly when the violence in the relationship begins, and it can end in death. In the past five years, <strong>more than 700 women</strong> across the Balkans have been killed by gender-based violence, <strong>69% of them by current or former partners</strong>. And violence rarely starts with a blow. It starts with jealousy, possessiveness, isolation and control: early warning signs that are still too often mistaken for love.",
