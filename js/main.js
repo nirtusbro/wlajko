@@ -924,7 +924,7 @@
         </div>
         <nav class="c-hero__links" aria-label="Contact">
           ${link("Email", `mailto:${p.email}`)}
-          ${link("Phone", `tel:${p.phoneHref}`)}
+          ${link("Phone", "phone.html")}
           ${link("Instagram", p.instagram.url, true)}
           ${link("LinkedIn", p.linkedin.url, true)}
         </nav>
@@ -949,6 +949,30 @@
       tx = (e.clientX - cx) * .22; ty = (e.clientY - cy) * .22; go();
     });
     hero.addEventListener("mouseleave", () => { tx = ty = 0; go(); });
+  }
+
+  /* -------------------------------------------------------------- PHONE */
+  // White, white, the whitest: a sterile room out of nowhere, a floor of
+  // faint lines running off to a horizon that is not there, and on it the
+  // album, each meme on a screen of its own, numbered like a wall of
+  // monitors. The number to call at the foot.
+  function renderPhone() {
+    const c = S.phone, p = S.person, pad = (n) => String(n).padStart(2, "0");
+    const screen = (m, i) => `<figure class="ph-screen" style="--r:${m.ratio || "16/9"};--i:${i}" data-reveal>
+        <div class="ph-screen__glass">${m.video
+          ? `<video src="${m.video}" autoplay muted loop playsinline aria-label="${esc(m.alt)}"></video>`
+          : `<img src="${m.src}" alt="${esc(m.alt)}" loading="lazy">`}</div>
+        <figcaption class="label">${pad(i + 1)}</figcaption>
+      </figure>`;
+    $("#app").innerHTML = `
+      <div class="ph-room" aria-hidden="true"><div class="ph-room__floor"></div></div>
+      ${nav()}
+      <header class="wk-head ph-head">
+        <p class="wk-small ph-head__before">${esc(c.before)}</p>
+        <h1 class="wk-head__title ph-head__title">${esc(c.title)}<br>${esc(p.nickname)}</h1>
+      </header>
+      <section class="ph-album${c.items.length === 1 ? " ph-album--one" : ""}" style="--r:${c.items[0].ratio || "16/9"}">${c.items.map(screen).join("")}</section>
+      <p class="ph-foot wk-small"><a href="tel:${p.phoneHref}">${esc(p.phone)}</a><a href="contact.html">← Contact</a></p>`;
   }
 
   /* ------------------------------------------------------------ helpers */
@@ -992,7 +1016,7 @@
     update();
   }
 
-  const pages = { home: renderHome, work: renderWork, project: renderProject, accolades: renderAccolades, contact: renderContact };
+  const pages = { home: renderHome, work: renderWork, project: renderProject, accolades: renderAccolades, contact: renderContact, phone: renderPhone };
   (pages[document.body.dataset.page] || renderHome)();
   initNav();
   initReveal();

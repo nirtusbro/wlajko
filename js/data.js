@@ -63,6 +63,18 @@ window.SITE = {
     ]
   },
 
+  /* -------------------------------------------------------------- PHONE
+     The page behind "Phone" on Contact: an album of phone memes and gifs
+     in a white, white room. Add to items: { src, alt } for a picture or a
+     gif, { video, alt } for a clip (it loops, muted).                  */
+  phone: {
+    before: "hello?",
+    title: "yes, this is",
+    items: [
+      { src: "assets/img/mim-01.webp", ratio: "811/675", alt: "Hello, yes, this is dog: a black dog on the phone, a hand holding the receiver to its ear" }
+    ]
+  },
+
   /* --------------------------------------------------------------- WORK
      size:  "big" (green in the brief), "mid" (yellow), "small" (the rest)
      shape: card silhouette — "rect" | "arch" | "archDown" | "circle" | "pill"
