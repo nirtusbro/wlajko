@@ -603,7 +603,13 @@
       // flow: the screen holds still while the photos travel up through it,
       // one after another; the last one stops in the middle and the page
       // scrolls on
-      if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? `<figure class="pc-flow__center" style="--r:${r.center.ratio}"><img src="${r.center.src}" alt="${esc(r.center.alt)}"></figure>` : ""}${r.items.map((m, i) => {
+      // a screen held in a red [ ], as wide as the corners of the mark
+      if (r.kind === "frame") return `<div class="pc-frame" data-reveal><div class="pc-frame__box"><div class="pc-frame__screen">${r.video
+        ? `<video src="${r.video}" controls playsinline${r.poster ? ` poster="${r.poster}"` : ""}></video>`
+        : `<p class="wk-small">${esc(r.label || "Video")}</p>`}</div></div></div>`;
+      if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
+        ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`
+        : `<figure class="pc-flow__center" style="--r:${r.center.ratio}"><img src="${r.center.src}" alt="${esc(r.center.alt)}"></figure>`) : ""}${r.items.map((m, i) => {
         const [w, h] = String(m.ratio).split("/").map(Number);
         return `<figure class="pc-flow__pic" style="--r:${w / h};--x:${m.x ?? 0}"><img src="${m.src}" alt="${esc(m.alt)}"${i > 1 ? ' loading="lazy"' : ""}></figure>`;
       }).join("")}</div></div>`;
