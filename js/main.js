@@ -1154,14 +1154,20 @@
         o.likeAt = at + .2;
         return o;
       }) }));
-      // screen width, the distance one is pulled (the next screen follows a
-      // frame's gap behind), the time each frame takes, the beat between the
-      // first and last frame of a screen, the rest after the last is in, the
-      // creep (units a second) and where it starts, so it runs from a little
-      // right of the place to a little left of it
-      const W = 1840, SLOT = W + 4, D = 1.9, S = .07, HOLD = 5, K = 16, B = 40;
-      const ease = (p) => (p < .5 ? 8 * p ** 4 : 1 - (-2 * p + 2) ** 4 / 2);
-      const creep = (u) => K * (u - (1 - Math.exp(-u / .8)) * .8);
+      // screen width, the beat between the first and last frame of a screen,
+      // the rest once a screen is in, the creep (units a second) and where it
+      // starts, so it runs from a little right of the place to a little left
+      const W = 1840, S = .12, HOLD = 5, K = 16, B = 40;
+      // each frame hangs on a spring and is pulled by its target: quick off,
+      // fast through, settling with the slightest overshoot
+      const OM = 6.2, ZE = .78, RAMP = .22;
+      const creep = (u) => (u > 0 ? K * (u - (1 - Math.exp(-u / .8)) * .8) : 0);
+      // the next screen waits just past the edge of the page, not of the
+      // picture, so nothing of it shows before the pull
+      const svgEl = el.querySelector("svg");
+      let SLOT = W + 4, M = 0;
+      const fit = () => { const sw = svgEl.clientWidth || 1; M = Math.max(0, el.clientWidth - sw) / 2 * W / sw; SLOT = W + 4 + 2 * M; };
+      fit(); addEventListener("resize", fit);
       const show = (s, on) => { s.g.style.display = on ? "" : "none"; };
       const clear = (s) => s.fr.forEach((o) => {
         o.plan.forEach((p) => { if (p.t) p.t.textContent = p.at < 0 ? p.t.dataset.t : ""; else p.e.classList.toggle("is-on", p.at < 0); });
@@ -1189,27 +1195,44 @@
         step(); setInterval(step, 8000);
         return;
       }
-      let a = -1, b = 0, t0 = 0, clock = 0, last = 0, on = false, lag = 0;
-      show(scr[0], true);
-      scr[0].fr.forEach((o) => place(o, B + SLOT));
+      let a = -1, b = 0, t0 = 0, clock = 0, last = 0, on = false;
+      const ramp = (u) => { const q = Math.min(1, Math.max(0, u / RAMP)); return q * q * (3 - 2 * q); };
+      // target: from one place to another, starting at its beat
+      const step = (o, goal, dt) => {
+        const ax = OM * OM * (goal - o.pos) - 2 * ZE * OM * o.v;
+        o.v += ax * dt; o.pos += o.v * dt;
+      };
+      const enter = (k, from) => {
+        show(scr[k], true);
+        scr[k].fr.forEach((o) => { o.pos = from; o.v = 0; o.from = from; o.typeAt = -1; place(o, o.pos); });
+      };
+      enter(0, B + SLOT);
       const tick = (now) => {
         if (!on) return;
-        clock += Math.min(.1, (now - last) / 1000); last = now;
+        const dtAll = Math.min(.1, (now - last) / 1000); last = now;
+        for (let n = 0, N = Math.ceil(dtAll / .004); n < N; n++) {
+          const dt = dtAll / N; clock += dt;
+          const t = clock - t0;
+          if (a >= 0) scr[a].fr.forEach((o) => {
+            const d = (o.x / W) * S;
+            step(o, B - creep(clock - o.arr) - SLOT * ramp(t - d), dt);
+          });
+          scr[b].fr.forEach((o) => {
+            const d = (1 + o.x / W) * S;
+            o.arr = t0 + d + .9;
+            step(o, o.from + (B - o.from) * ramp(t - d) - creep(clock - o.arr), dt);
+            if (o.typeAt < 0 && t > d && Math.abs(o.pos - B + creep(clock - o.arr)) < 4 && Math.abs(o.v) < 60) o.typeAt = clock;
+          });
+        }
+        if (a >= 0) scr[a].fr.forEach((o) => place(o, o.pos));
+        scr[b].fr.forEach((o) => { place(o, o.pos); if (o.typeAt >= 0) type(o, clock - o.typeAt); });
         const t = clock - t0;
-        if (a >= 0) scr[a].fr.forEach((o) => {
-          const p = Math.min(1, Math.max(0, (t - (o.x / W) * S) / D));
-          place(o, B - SLOT * ease(p) - creep(clock - o.arr));
-        });
-        scr[b].fr.forEach((o) => {
-          const d = (1 + o.x / W) * S, p = Math.min(1, Math.max(0, (t - d) / D));
-          // in, behind the leaving screen by its creep, so the gap holds
-          if (p < 1) { o.arr = t0 + d + D; place(o, (SLOT - lag) * (1 - ease(p)) + B); }
-          else { place(o, B - creep(clock - o.arr)); type(o, clock - o.arr); }
-        });
-        if (a >= 0 && t > D + S + .05) { show(scr[a], false); clear(scr[a]); a = -1; }
-        if (t > D + 2 * S + HOLD) {
-          a = b; b = (b + 1) % scr.length; t0 = clock; show(scr[b], true);
-          lag = creep(clock - scr[a].fr[scr[a].fr.length - 1].arr);
+        if (a >= 0 && t > 2 * S + 1.6) { show(scr[a], false); clear(scr[a]); a = -1; }
+        if (t > 2 * S + 1.5 + HOLD) {
+          a = b; b = (b + 1) % scr.length; t0 = clock;
+          // the next one a frame's gap behind the last of this one, wherever its creep has taken it
+          const tail = scr[a].fr.reduce((m, o) => Math.min(m, o.pos), Infinity);
+          enter(b, Math.max(tail + W + 4, W + M + 4 - scr[b].fr[0].x));
         }
         requestAnimationFrame(tick);
       };
