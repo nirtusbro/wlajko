@@ -156,7 +156,7 @@ window.SITE = {
       // last stops in the middle
       media: [
         // a quote, alone on the screen, after the about
-        { kind: "placeholder", headline: true, label: "Novinski naslov" },
+        { kind: "placeholder", headline: true, src: "assets/img/td-headline.webp", alt: "“The region united in the fight against femicide.” N1" },
         // the map of the Balkans, the NGOs that took part pinned on their cities
         { kind: "placeholder", cut: true, src: "assets/img/td-map.webp", alt: "Map of the Balkans with the women's organisations that took part: Ljubljana, Zagreb, Belgrade, Sarajevo, Podgorica, Tirana, Skopje and Sofia" },
         // the line being written, a whole screen; it plays once, when it
@@ -184,7 +184,7 @@ window.SITE = {
           { src: "assets/img/td-07.webp", ratio: "1800/1012", x: 0, s: 1.4, g: .14, near: true, alt: "A bride in a black wedding dress with a bouquet on an empty stone square" }
         ] },
         // two clips on phone screens
-        { kind: "handsets", sync: true, bare: true, items: [
+        { kind: "handsets", sync: true, bare: true, corners: true, items: [
           { video: "assets/img/td-phone-1.mp4", poster: "assets/img/td-phone-1.jpg" },
           { video: "assets/img/td-phone-2.mp4", poster: "assets/img/td-phone-2.jpg" },
         ] },
