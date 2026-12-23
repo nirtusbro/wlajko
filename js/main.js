@@ -1133,59 +1133,84 @@
   function social(el) {
     fetch(el.dataset.src).then((r) => r.text()).then((svg) => {
       el.innerHTML = svg;
-      const scr = [...el.querySelectorAll(".sg-scr")].map((g) => ({ g, fr: [...g.querySelectorAll(".sg-fr")].map((f) => ({
-        f, x: +f.dataset.x, y: +f.dataset.y, arr: 0, lines: [...f.querySelectorAll(".sg-t")], emo: [...f.querySelectorAll(".sg-e")] })) }));
-      // screen width, the distance one is pulled, the time each frame takes,
-      // the beat between the first and last frame of a screen, the rest
-      // after the last frame is in, and the creep (units a second)
-      const W = 1840, SLOT = W + 240, D = 2.4, S = .55, HOLD = 6, K = 4;
-      const ease = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
-      const creep = (u) => K * (u - (1 - Math.exp(-u)));
-      const show = (s, on) => { s.g.style.display = on ? "" : "none"; };
-      const clear = (s) => s.fr.forEach((o) => { o.lines.forEach((t) => { t.textContent = ""; }); o.emo.forEach((e) => e.classList.remove("is-on")); });
-      const place = (o, dx) => o.f.setAttribute("transform", `translate(${(o.x + dx).toFixed(2)} ${o.y})`);
-      // the lines of a post one after another, a letter at a time; an emoji
-      // comes once the line it ends is written
-      const type = (o, u) => {
-        let left = u - .2;
-        o.lines.forEach((t, li) => {
-          const words = t.dataset.t, rate = t.classList.contains("sg-n") ? .03 : .042;
-          const n = Math.max(0, Math.min(words.length, Math.floor(left / rate)));
-          if (t.textContent.length !== n) t.textContent = words.slice(0, n);
-          const done = n === words.length;
-          o.emo.forEach((e) => { if (+e.dataset.l === li) e.classList.toggle("is-on", done); });
-          left = done ? left - words.length * rate - .15 : -1e9;
+      // the typing speed (seconds a letter); an emoji takes a little longer
+      const R = .024, RE = .05;
+      const tx = (g) => +g.getAttribute("transform").match(/translate\(([-\d.]+)/)[1];
+      const scr = [...el.querySelectorAll(".sg-scr")].map((g) => ({ g, fr: [...g.querySelectorAll(".sg-fr")].map((f) => {
+        const o = { f, x: +f.dataset.x, y: +f.dataset.y, arr: 0, plan: [], like: [...f.querySelectorAll(".sg-like")], likeAt: 0 };
+        // what is typed when: the user name stands from the start, and so do
+        // the emoji of a comment that is only emoji; a comment's words come a
+        // letter at a time and its emoji one by one after them; the like
+        // heart in the corner last
+        const emo = [...f.querySelectorAll(".sg-e")];
+        let at = .1;
+        [...f.querySelectorAll(".sg-t")].forEach((t, li) => {
+          const mine = emo.filter((e) => +e.dataset.l === li).sort((p, q) => tx(p) - tx(q));
+          if (t.classList.contains("sg-n")) { o.plan.push({ t, at: -1 }); mine.forEach((e) => o.plan.push({ e, at: -1 })); return; }
+          o.plan.push({ t, at }); at += t.dataset.t.length * R;
+          mine.forEach((e) => { at += RE; o.plan.push({ e, at }); });
+          at += .06;
         });
+        o.likeAt = at + .2;
+        return o;
+      }) }));
+      // screen width, the distance one is pulled (the next screen follows a
+      // frame's gap behind), the time each frame takes, the beat between the
+      // first and last frame of a screen, the rest after the last is in, the
+      // creep (units a second) and where it starts, so it runs from a little
+      // right of the place to a little left of it
+      const W = 1840, SLOT = W + 4, D = 1.9, S = .07, HOLD = 5, K = 16, B = 40;
+      const ease = (p) => (p < .5 ? 8 * p ** 4 : 1 - (-2 * p + 2) ** 4 / 2);
+      const creep = (u) => K * (u - (1 - Math.exp(-u / .8)) * .8);
+      const show = (s, on) => { s.g.style.display = on ? "" : "none"; };
+      const clear = (s) => s.fr.forEach((o) => {
+        o.plan.forEach((p) => { if (p.t) p.t.textContent = p.at < 0 ? p.t.dataset.t : ""; else p.e.classList.toggle("is-on", p.at < 0); });
+        o.like.forEach((e) => e.classList.remove("is-on"));
+      });
+      const full = (s) => s.fr.forEach((o) => {
+        o.plan.forEach((p) => { if (p.t) p.t.textContent = p.t.dataset.t; else p.e.classList.add("is-on"); });
+        o.like.forEach((e) => e.classList.add("is-on"));
+      });
+      const place = (o, dx) => o.f.setAttribute("transform", `translate(${(o.x + dx).toFixed(2)} ${o.y})`);
+      const type = (o, u) => {
+        o.plan.forEach((p) => {
+          if (p.at < 0) return;
+          if (p.t) {
+            const n = Math.max(0, Math.min(p.t.dataset.t.length, Math.floor((u - p.at) / R)));
+            if (p.t.textContent.length !== n) p.t.textContent = p.t.dataset.t.slice(0, n);
+          } else p.e.classList.toggle("is-on", u >= p.at);
+        });
+        o.like.forEach((e) => e.classList.toggle("is-on", u >= o.likeAt));
       };
       scr.forEach((s) => { clear(s); show(s, false); });
       if (reduced) {
         let i = 0;
-        const step = () => {
-          scr.forEach((s, k) => show(s, k === i));
-          scr[i].fr.forEach((o) => { o.lines.forEach((t) => { t.textContent = t.dataset.t; }); o.emo.forEach((e) => e.classList.add("is-on")); });
-          i = (i + 1) % scr.length;
-        };
+        const step = () => { scr.forEach((s, k) => show(s, k === i)); full(scr[i]); i = (i + 1) % scr.length; };
         step(); setInterval(step, 8000);
         return;
       }
-      let a = -1, b = 0, t0 = 0, clock = 0, last = 0, on = false;
+      let a = -1, b = 0, t0 = 0, clock = 0, last = 0, on = false, lag = 0;
       show(scr[0], true);
-      scr[0].fr.forEach((o) => place(o, SLOT));
+      scr[0].fr.forEach((o) => place(o, B + SLOT));
       const tick = (now) => {
         if (!on) return;
         clock += Math.min(.1, (now - last) / 1000); last = now;
         const t = clock - t0;
         if (a >= 0) scr[a].fr.forEach((o) => {
           const p = Math.min(1, Math.max(0, (t - (o.x / W) * S) / D));
-          place(o, -SLOT * ease(p) - creep(clock - o.arr));
+          place(o, B - SLOT * ease(p) - creep(clock - o.arr));
         });
         scr[b].fr.forEach((o) => {
           const d = (1 + o.x / W) * S, p = Math.min(1, Math.max(0, (t - d) / D));
-          if (p < 1) { o.arr = t0 + d + D; place(o, SLOT * (1 - ease(p))); }
-          else { place(o, -creep(clock - o.arr)); type(o, clock - o.arr); }
+          // in, behind the leaving screen by its creep, so the gap holds
+          if (p < 1) { o.arr = t0 + d + D; place(o, (SLOT - lag) * (1 - ease(p)) + B); }
+          else { place(o, B - creep(clock - o.arr)); type(o, clock - o.arr); }
         });
         if (a >= 0 && t > D + S + .05) { show(scr[a], false); clear(scr[a]); a = -1; }
-        if (t > D + 2 * S + HOLD) { a = b; b = (b + 1) % scr.length; t0 = clock; show(scr[b], true); }
+        if (t > D + 2 * S + HOLD) {
+          a = b; b = (b + 1) % scr.length; t0 = clock; show(scr[b], true);
+          lag = creep(clock - scr[a].fr[scr[a].fr.length - 1].arr);
+        }
         requestAnimationFrame(tick);
       };
       new IntersectionObserver(([e]) => {
