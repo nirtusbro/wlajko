@@ -196,7 +196,7 @@ window.SITE = {
         // two photos on their own
         { kind: "duo", items: [{ label: "Fotografija 1" }, { label: "Fotografija 2" }] },
         // three phones
-        { kind: "handsets", items: [
+        { kind: "handsets", notch: false, items: [
           { src: "assets/img/td-post-1.webp", alt: "Over 27k cases of domestic violence reported each year", fit: "contain", bg: "#1D1D1B" },
           { src: "assets/img/td-post-2.webp", alt: "Over 69% of femicides are committed by intimate partners", fit: "contain", bg: "#D4C8BE", ink: "#1D1D1B" },
           { src: "assets/img/td-post-3.webp", alt: "In nearly 50% of cases, previous violence wasn’t reported", fit: "contain", bg: "#710014" },
