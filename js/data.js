@@ -217,8 +217,8 @@ window.SITE = {
           { src: "assets/img/td-post-3.webp", alt: "In nearly 50% of cases, previous violence wasn’t reported", fit: "contain", bg: "#710014" },
         ] },
         { kind: "placeholder", label: "Kolaž" },
-        // a collage rolling sideways, the width of the screen
-        { kind: "strip", label: "Kolaž, rolna", items: [{ label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "1/1" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "1/1" }] },
+        // comments of support, four screens pulled in one after another for ever
+        { kind: "social", src: "assets/img/td-social.svg", label: "Comments of support on social media" },
         // the closing quote alone on the screen, lettered as in the campaign
         { kind: "quote", text: "Because love should never wear the colors of remorse.", by: "Nataša Pirc Musar, President of Slovenia",
           img: "assets/img/td-quote.webp", byImg: "assets/img/td-quote-by.webp" }

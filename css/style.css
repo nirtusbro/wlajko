@@ -531,6 +531,13 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-sets__box > i:nth-child(4) { right: 0; bottom: 0; border-width: 0 var(--line) var(--line) 0; }
 .pc-sets--corners .pc-set { --h: min(74svh, calc((var(--vw, 1vw) * 76 - (var(--n) - 1) * 2.2vw) / var(--n) / .5625)); }
 /* board: a collage laid out on a drawn grid, the width of the screen */
+/* social posts: four screens pulled in one after another (see social() in main.js) */
+.pc-social { width: calc(var(--vw, 1vw) * 100); margin-left: calc(50% - var(--vw, 1vw) * 50); min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
+.pc-social__svg { display: block; width: min(94%, calc(92svh * 1840 / 940)); height: auto; overflow: visible; }
+.pc-social .sg-n { font: 700 26px Roboto, "Helvetica Neue", Arial, sans-serif; }
+.pc-social .sg-c { font: 400 28px Roboto, "Helvetica Neue", Arial, sans-serif; }
+.pc-social .sg-e { opacity: 0; transition: opacity .35s ease; }
+.pc-social .sg-e.is-on { opacity: 1; }
 .pc-board { width: calc(var(--vw, 1vw) * 100); margin-left: calc(50% - var(--vw, 1vw) * 50); min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
 /* the whole grid on screen when the section is full in view: no taller
    than the screen, the strips over and under the middle near its edges */

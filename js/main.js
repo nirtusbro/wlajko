@@ -627,6 +627,8 @@
       }
       // one piece in the middle of a black screen (a press clipping)
       if (r.kind === "slot") return `<div class="pc-slot" data-reveal><figure style="aspect-ratio:${r.ratio || "4/3"};width:${r.w || "50vw"}">${r.src ? `<img src="${r.src}" alt="${esc(r.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(r.label || "")}</span>`}</figure></div>`;
+      // screens of social posts, pulled in one after another (filled in by social())
+      if (r.kind === "social") return `<div class="pc-social" data-src="${r.src}" aria-label="${esc(r.label || "")}"></div>`;
       // a band of pictures running sideways for ever
       if (r.kind === "strip") {
         const tiles = (r.items || []).map((m) => `<figure style="aspect-ratio:${m.ratio || "4/5"}">${m.src ? `<img src="${m.src}" alt="" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}</figure>`).join("");
@@ -704,6 +706,7 @@
     document.querySelectorAll(".pc-flow").forEach(flow);
     if (p.aura) aura(p.aura);
     document.querySelectorAll(".pc-sets--sync").forEach(syncSets);
+    document.querySelectorAll(".pc-social").forEach(social);
     // a clip that plays once: when most of it is on screen, from the start,
     // and it stays on its last frame (reduced motion: straight to the end)
     document.querySelectorAll("video[data-once]").forEach((v) => {
@@ -1120,6 +1123,76 @@
       if (e.isIntersecting && !on) { on = true; go(); }
       else if (!e.isIntersecting && on) { on = false; vs.forEach((v) => v.pause()); }
     }, { threshold: .35 }).observe(el);
+  }
+
+  // four screens of social posts, for ever: the frames of one are pulled off
+  // to the left, each a beat after the one before it, and the frames of the
+  // next follow them in the same way, so the two read as one train. Once in,
+  // they keep creeping slowly toward the left edge, and the words of each
+  // post are typed out as soon as it has come to rest
+  function social(el) {
+    fetch(el.dataset.src).then((r) => r.text()).then((svg) => {
+      el.innerHTML = svg;
+      const scr = [...el.querySelectorAll(".sg-scr")].map((g) => ({ g, fr: [...g.querySelectorAll(".sg-fr")].map((f) => ({
+        f, x: +f.dataset.x, y: +f.dataset.y, arr: 0, lines: [...f.querySelectorAll(".sg-t")], emo: [...f.querySelectorAll(".sg-e")] })) }));
+      // screen width, the distance one is pulled, the time each frame takes,
+      // the beat between the first and last frame of a screen, the rest
+      // after the last frame is in, and the creep (units a second)
+      const W = 1840, SLOT = W + 240, D = 2.4, S = .55, HOLD = 6, K = 4;
+      const ease = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+      const creep = (u) => K * (u - (1 - Math.exp(-u)));
+      const show = (s, on) => { s.g.style.display = on ? "" : "none"; };
+      const clear = (s) => s.fr.forEach((o) => { o.lines.forEach((t) => { t.textContent = ""; }); o.emo.forEach((e) => e.classList.remove("is-on")); });
+      const place = (o, dx) => o.f.setAttribute("transform", `translate(${(o.x + dx).toFixed(2)} ${o.y})`);
+      // the lines of a post one after another, a letter at a time; an emoji
+      // comes once the line it ends is written
+      const type = (o, u) => {
+        let left = u - .2;
+        o.lines.forEach((t, li) => {
+          const words = t.dataset.t, rate = t.classList.contains("sg-n") ? .03 : .042;
+          const n = Math.max(0, Math.min(words.length, Math.floor(left / rate)));
+          if (t.textContent.length !== n) t.textContent = words.slice(0, n);
+          const done = n === words.length;
+          o.emo.forEach((e) => { if (+e.dataset.l === li) e.classList.toggle("is-on", done); });
+          left = done ? left - words.length * rate - .15 : -1e9;
+        });
+      };
+      scr.forEach((s) => { clear(s); show(s, false); });
+      if (reduced) {
+        let i = 0;
+        const step = () => {
+          scr.forEach((s, k) => show(s, k === i));
+          scr[i].fr.forEach((o) => { o.lines.forEach((t) => { t.textContent = t.dataset.t; }); o.emo.forEach((e) => e.classList.add("is-on")); });
+          i = (i + 1) % scr.length;
+        };
+        step(); setInterval(step, 8000);
+        return;
+      }
+      let a = -1, b = 0, t0 = 0, clock = 0, last = 0, on = false;
+      show(scr[0], true);
+      scr[0].fr.forEach((o) => place(o, SLOT));
+      const tick = (now) => {
+        if (!on) return;
+        clock += Math.min(.1, (now - last) / 1000); last = now;
+        const t = clock - t0;
+        if (a >= 0) scr[a].fr.forEach((o) => {
+          const p = Math.min(1, Math.max(0, (t - (o.x / W) * S) / D));
+          place(o, -SLOT * ease(p) - creep(clock - o.arr));
+        });
+        scr[b].fr.forEach((o) => {
+          const d = (1 + o.x / W) * S, p = Math.min(1, Math.max(0, (t - d) / D));
+          if (p < 1) { o.arr = t0 + d + D; place(o, SLOT * (1 - ease(p))); }
+          else { place(o, -creep(clock - o.arr)); type(o, clock - o.arr); }
+        });
+        if (a >= 0 && t > D + S + .05) { show(scr[a], false); clear(scr[a]); a = -1; }
+        if (t > D + 2 * S + HOLD) { a = b; b = (b + 1) % scr.length; t0 = clock; show(scr[b], true); }
+        requestAnimationFrame(tick);
+      };
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !on) { on = true; last = performance.now(); requestAnimationFrame(tick); }
+        else if (!e.isIntersecting) on = false;
+      }, { threshold: .25 }).observe(el);
+    });
   }
 
   function flow(el) {
