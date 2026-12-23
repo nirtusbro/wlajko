@@ -471,6 +471,8 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* the bottom of a joined clip melts into the page */
 .pc-hold--join::after { content: ""; position: absolute; inset: auto 0 -2px; z-index: 1; height: 28%; background: linear-gradient(rgba(0, 0, 0, 0), #000 88%); pointer-events: none; }
 /* laid over the top of the block under it; its black drops out */
+/* right under the map: its black runs up over the empty ground below the map */
+.pc-hold--cut + .pc-hold--over { margin-top: -16svh; }
 .pc-hold--over { position: relative; z-index: 2; margin-bottom: -24svh; mix-blend-mode: screen; overflow: visible; }
 .pc-hold--join::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 22%; background: linear-gradient(#000, rgba(0, 0, 0, 0)); pointer-events: none; }
 /* headline: a placeholder for a newspaper headline, open to the page behind */
@@ -479,7 +481,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-hold--headline > img { width: min(72vw, 1200px); height: auto; }
 /* the headline that opens the page sits low, so the map comes close under it */
 .pc-hold--headline.pc-hold--lead { height: 74svh; align-items: end; padding-bottom: 7svh; }
-.pc-hold--cut { height: auto; padding: 2svh 0 10svh; }
+.pc-hold--cut { height: auto; padding: 2svh 0 0; }
 /* cut: a picture cut to its own outline, standing on the page */
 .pc-hold--cut { background: transparent; }
 .pc-hold--cut > img { width: 86%; height: auto; max-height: 86svh; object-fit: contain; }

@@ -158,7 +158,7 @@ window.SITE = {
         // a quote, alone on the screen, after the about
         { kind: "placeholder", headline: true, lead: true, src: "assets/img/td-headline.webp", alt: "“The region united in the fight against femicide.” N1" },
         // the map of the Balkans, the NGOs that took part pinned on their cities
-        { kind: "placeholder", cut: true, src: "assets/img/td-map.webp", alt: "Map of the Balkans with the women's organisations that took part: Ljubljana, Zagreb, Belgrade, Sarajevo, Podgorica, Tirana, Skopje and Sofia" },
+        { kind: "placeholder", cut: true, src: "assets/img/td-map.svg", alt: "Map of the Balkans with the women's organisations that took part: Ljubljana, Zagreb, Belgrade, Sarajevo, Podgorica, Tirana, Skopje and Sofia" },
         // the line being written, a whole screen; it plays once, when it
         // comes into view, and stays on its last frame
         { kind: "placeholder", label: "Smrt, death, in the languages of the region, written by hand, ending in Till death do us part", video: "assets/img/td-ispis.mp4", once: true, h: "54svh", focus: "50% 46%", over: true, bg: "#000" },
