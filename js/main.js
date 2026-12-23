@@ -611,9 +611,9 @@
       // or an empty screen with its label
       // sync: the clips start together and start over together, so their
       // thirds and their lines of text land at the same moment
-      if (r.kind === "handsets") return `<div class="pc-sets${r.sync ? " pc-sets--sync" : ""}" style="--n:${r.items.length}">${r.items.map((m) => `<figure class="pc-set${m.fit === "contain" ? " pc-set--contain" : ""}" data-reveal>${m.video
+      if (r.kind === "handsets") return `<div class="pc-sets${r.sync ? " pc-sets--sync" : ""}${r.bare ? " pc-sets--bare" : ""}" style="--n:${r.items.length}">${r.items.map((m) => `<figure class="pc-set${m.fit === "contain" ? " pc-set--contain" : ""}" data-reveal>${m.video
         ? `<video src="${m.video}"${r.sync ? ' preload="auto"' : " autoplay loop"} muted playsinline${m.poster ? ` poster="${m.poster}"` : ""}></video>`
-        : m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}<span class="pc-set__notch" aria-hidden="true"></span>${PHONE_BAR.replace("9:45", "08:52")}</figure>`).join("")}</div>`;
+        : m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}${r.bare ? "" : `<span class="pc-set__notch" aria-hidden="true"></span>${PHONE_BAR.replace("9:45", "08:52")}`}</figure>`).join("")}</div>`;
       // one piece in the middle of a black screen (a press clipping)
       if (r.kind === "slot") return `<div class="pc-slot" data-reveal><figure style="aspect-ratio:${r.ratio || "4/3"};width:${r.w || "50vw"}">${r.src ? `<img src="${r.src}" alt="${esc(r.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(r.label || "")}</span>`}</figure></div>`;
       // a band of pictures running sideways for ever

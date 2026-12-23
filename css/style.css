@@ -512,6 +512,8 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-sets { width: calc(var(--vw, 1vw) * 100); margin-left: calc(50% - var(--vw, 1vw) * 50); min-height: 100svh; display: flex; justify-content: center; align-items: center; gap: clamp(20px, 2.2vw, 44px); padding: 6svh 0; }
 .pc-set { --h: min(82svh, calc((var(--vw, 1vw) * 84 - (var(--n) - 1) * 2.2vw) / var(--n) / .462)); position: relative; height: var(--h); aspect-ratio: .462; margin: 0; overflow: hidden; container-type: inline-size; border-radius: 13% / 6%; background: #161616; display: grid; place-items: center; color: rgba(244, 242, 238, .45); }
 .pc-set > video, .pc-set > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* bare: tiles cut to the clip itself, 9:16, no phone around it */
+.pc-sets--bare .pc-set { --h: min(82svh, calc((var(--vw, 1vw) * 84 - (var(--n) - 1) * 2.2vw) / var(--n) / .5625)); aspect-ratio: 9 / 16; }
 /* contain: the whole frame of the clip on screen, black above and below */
 .pc-set--contain { background: #000; }
 .pc-set--contain > video { object-fit: contain; }
