@@ -172,7 +172,23 @@ window.SITE = {
           { src: "assets/img/td-05.webp", ratio: "1201/1800", x: 12, alt: "A bride in a black wedding dress and a long veil walking down a staircase" },
           { src: "assets/img/td-07.webp", ratio: "1800/1012", x: 0, s: 1.4, g: .05, near: true, alt: "A bride in a black wedding dress with a bouquet on an empty stone square" }
         ] },
-        { kind: "frame", label: "TVC", video: "assets/img/td-tvc.mp4", poster: "assets/img/td-tvc.jpg" }
+        { kind: "frame", label: "TVC", video: "assets/img/td-tvc.mp4", poster: "assets/img/td-tvc.jpg" },
+        // a press piece
+        { kind: "slot", label: "PR objava", ratio: "4/3", w: "52vw" },
+        // two clips on phone screens
+        { kind: "handsets", items: [{ label: "Video 1" }, { label: "Video 2" }] },
+        // the case video, red corners round it
+        { kind: "frame", corners: true, label: "Case video" },
+        // a collage, a whole screen
+        { kind: "placeholder", label: "Kolaž" },
+        // two phones, then three, then a collage
+        { kind: "handsets", items: [{ label: "Ekran 1" }, { label: "Ekran 2" }] },
+        { kind: "handsets", items: [{ label: "Ekran 1" }, { label: "Ekran 2" }, { label: "Ekran 3" }] },
+        { kind: "placeholder", label: "Kolaž" },
+        // a collage running sideways
+        { kind: "strip", label: "Kolaž, traka", items: [{ label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "1/1" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "1/1" }] },
+        // the closing quote
+        { kind: "quote", text: "Citat", by: "Ime, uloga" }
       ]
     },
     {

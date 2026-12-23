@@ -496,6 +496,34 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-frame__box::before { left: 0; border-right: 0; }
 .pc-frame__box::after { right: 0; border-left: 0; }
 .pc-frame__screen { aspect-ratio: 16 / 9; max-height: calc(88svh - var(--arm) * 2.4); margin: 0 auto; display: grid; place-items: center; background: #141414; color: rgba(244, 242, 238, .45); }
+/* frame with red corners only, like the 8 black mark */
+.pc-frame--corners .pc-frame__box::before, .pc-frame--corners .pc-frame__box::after { content: none; }
+.pc-frame--corners .pc-frame__box > i { position: absolute; width: var(--arm); height: var(--arm); border: 0 solid var(--mark); }
+.pc-frame--corners .pc-frame__box > i:nth-child(1) { left: 0; top: 0; border-width: var(--line) 0 0 var(--line); }
+.pc-frame--corners .pc-frame__box > i:nth-child(2) { right: 0; top: 0; border-width: var(--line) var(--line) 0 0; }
+.pc-frame--corners .pc-frame__box > i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 var(--line) var(--line); }
+.pc-frame--corners .pc-frame__box > i:nth-child(4) { right: 0; bottom: 0; border-width: 0 var(--line) var(--line) 0; }
+/* phones: rounded, a notch, the status bar; side by side mid-screen */
+.pc-sets { width: calc(var(--vw, 1vw) * 100); margin-left: calc(50% - var(--vw, 1vw) * 50); min-height: 100svh; display: flex; justify-content: center; align-items: center; gap: clamp(20px, 2.2vw, 44px); padding: 6svh 0; }
+.pc-set { --h: min(82svh, calc((var(--vw, 1vw) * 84 - (var(--n) - 1) * 2.2vw) / var(--n) / .462)); position: relative; height: var(--h); aspect-ratio: .462; margin: 0; overflow: hidden; container-type: inline-size; border-radius: 13% / 6%; background: #161616; display: grid; place-items: center; color: rgba(244, 242, 238, .45); }
+.pc-set > video, .pc-set > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pc-set__notch { position: absolute; top: 0; left: 50%; width: 42%; height: 7.6cqi; transform: translateX(-50%); background: #000; border-radius: 0 0 5cqi 5cqi; }
+.pc-set .pc-phone__bar { padding: 2.6cqi 7cqi 0 7.5cqi; font-size: 4cqi; }
+/* a press clipping in the middle of a black screen */
+.pc-slot { width: calc(var(--vw, 1vw) * 100); margin-left: calc(50% - var(--vw, 1vw) * 50); min-height: 100svh; display: grid; place-items: center; }
+.pc-slot > figure { margin: 0; max-height: 84svh; max-width: 90vw; display: grid; place-items: center; background: #161616; color: rgba(244, 242, 238, .45); overflow: hidden; }
+.pc-slot > figure > img { width: 100%; height: 100%; object-fit: contain; }
+/* a band of pictures running sideways */
+.pc-strip { width: calc(var(--vw, 1vw) * 100); margin-left: calc(50% - var(--vw, 1vw) * 50); overflow: hidden; padding: 8svh 0; }
+.pc-strip__run { display: flex; gap: clamp(12px, 1.2vw, 24px); width: max-content; animation: pc-strip 40s linear infinite; }
+.pc-strip__run > figure { margin: 0; height: 46svh; display: grid; place-items: center; background: #161616; color: rgba(244, 242, 238, .45); overflow: hidden; flex: none; }
+.pc-strip__run > figure > img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes pc-strip { to { transform: translateX(calc(-50% - clamp(12px, 1.2vw, 24px) / 2)); } }
+@media (prefers-reduced-motion: reduce) { .pc-strip__run { animation: none; } }
+/* the closing quote */
+.pc-quote { margin: 0 auto; padding: 18svh 0 14svh; max-width: 64rem; text-align: center; }
+.pc-quote > p { margin: 0; font-family: var(--f-cond); font-size: clamp(34px, 4.2vw, 76px); line-height: 1.05; text-transform: uppercase; }
+.pc-quote > footer { margin-top: 1.6em; opacity: .7; }
 .pc-frame__screen > video { width: 100%; height: 100%; object-fit: cover; }
 .pc-flow__center { position: absolute; left: 50%; top: 50%; margin: 0; width: min(62vw, calc(64svh * var(--r))); aspect-ratio: var(--r); transform: translate(-50%, -50%); }
 .pc-flow__center > img { display: block; width: 100%; height: 100%; }

@@ -604,9 +604,23 @@
       // one after another; the last one stops in the middle and the page
       // scrolls on
       // a screen held in a red [ ], as wide as the corners of the mark
-      if (r.kind === "frame") return `<div class="pc-frame" data-reveal><div class="pc-frame__box"><div class="pc-frame__screen">${r.video
+      if (r.kind === "frame") return `<div class="pc-frame${r.corners ? " pc-frame--corners" : ""}" data-reveal><div class="pc-frame__box">${r.corners ? "<i></i><i></i><i></i><i></i>" : ""}<div class="pc-frame__screen">${r.video
         ? `<video src="${r.video}" controls playsinline${r.poster ? ` poster="${r.poster}"` : ""}></video>`
         : `<p class="wk-small">${esc(r.label || "Video")}</p>`}</div></div></div>`;
+      // phones in a row, as in the social posts: notch, status bar, a clip
+      // or an empty screen with its label
+      if (r.kind === "handsets") return `<div class="pc-sets" style="--n:${r.items.length}">${r.items.map((m) => `<figure class="pc-set" data-reveal>${m.video
+        ? `<video src="${m.video}" autoplay muted loop playsinline${m.poster ? ` poster="${m.poster}"` : ""}></video>`
+        : m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}<span class="pc-set__notch" aria-hidden="true"></span>${PHONE_BAR.replace("9:45", "08:52")}</figure>`).join("")}</div>`;
+      // one piece in the middle of a black screen (a press clipping)
+      if (r.kind === "slot") return `<div class="pc-slot" data-reveal><figure style="aspect-ratio:${r.ratio || "4/3"};width:${r.w || "50vw"}">${r.src ? `<img src="${r.src}" alt="${esc(r.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(r.label || "")}</span>`}</figure></div>`;
+      // a band of pictures running sideways for ever
+      if (r.kind === "strip") {
+        const tiles = (r.items || []).map((m) => `<figure style="aspect-ratio:${m.ratio || "4/5"}">${m.src ? `<img src="${m.src}" alt="" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}</figure>`).join("");
+        return `<div class="pc-strip" aria-label="${esc(r.label || "")}"><div class="pc-strip__run">${tiles}${tiles}</div></div>`;
+      }
+      // a closing quote
+      if (r.kind === "quote") return `<blockquote class="pc-quote" data-reveal><p>${esc(r.text)}</p>${r.by ? `<footer class="wk-small">${esc(r.by)}</footer>` : ""}</blockquote>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`
         : `<figure class="pc-flow__center" style="--r:${r.center.ratio}"><img src="${r.center.src}" alt="${esc(r.center.alt)}"></figure>`) : ""}${r.items.map((m, i) => {
