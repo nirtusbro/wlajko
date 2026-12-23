@@ -1157,10 +1157,10 @@
       // screen width, the beat between the first and last frame of a screen,
       // the rest once a screen is in, the creep (units a second) and where it
       // starts, so it runs from a little right of the place to a little left
-      const W = 1840, S = .12, HOLD = 5, K = 16, B = 40;
+      const W = 1840, S = .12, HOLD = 5, K = 16, B = 62;
       // each frame hangs on a spring and is pulled by its target: quick off,
       // fast through, settling with the slightest overshoot
-      const OM = 6.2, ZE = .78, RAMP = .22;
+      const OM = 5.6, ZE = .9, RAMP = .26;
       const creep = (u) => (u > 0 ? K * (u - (1 - Math.exp(-u / .8)) * .8) : 0);
       // the next screen waits just past the edge of the page, not of the
       // picture, so nothing of it shows before the pull
@@ -1365,12 +1365,17 @@
     io.observe(el);
   }
 
+  // once the page is up, every picture further down is fetched at once,
+  // not when it is scrolled to, so nothing pops in on a quick scroll
+  addEventListener("load", () => document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = "eager"; }));
+
   function initReveal() {
     const els = document.querySelectorAll("[data-reveal]");
     if (reduced || !("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("is-in")); return; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    // half a screen ahead, so a part has come in before it is scrolled to
+    }, { threshold: 0, rootMargin: "0px 0px 50% 0px" });
     els.forEach((e) => io.observe(e));
   }
 
