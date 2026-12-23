@@ -201,12 +201,12 @@ window.SITE = {
           // the frames over and under the middle, drawn taller for their pictures
           // over the middle: the whole picture on the left, two small ones to come beside it
           { r: [475, -35, 919, 215], src: "assets/img/td-bfw-5.webp", alt: "Three women in front of the campaign wall of the Autonomous Women's Center, Belgrade" },
-          { r: [943, -35, 1182, 215] }, { r: [1206, -35, 1445, 215] },
+          { r: [943, -35, 1182, 215], src: "assets/img/td-bfw-7.webp", pos: "12% 50%", alt: "A camera screen recording a statement in front of the campaign wall" }, { r: [1206, -35, 1445, 215] },
           { r: [461, 271, 1459, 809] },
-          { r: [475, 865, 1445, 1253], src: "assets/img/td-bfw-4.webp", pos: "55% 40%", alt: "A model in a black gown walking among the guests and the cameras" },
+          { r: [475, 865, 1445, 1253], src: "assets/img/td-bfw-4.webp", pos: "55% 18%", alt: "A model in a black gown walking among the guests and the cameras" },
           // right: over and under
           { r: [1515, 45, 1875, 425], src: "assets/img/td-bfw-2.webp", pos: "50% 40%", alt: "A woman in a black satin gown on the runway holding a sign: Dok nas smrt ne rastavi" },
-          { r: [1515, 495, 1875, 1035] },
+          { r: [1515, 495, 1875, 1035], video: "assets/img/td-bfw-6.mp4", poster: "assets/img/td-bfw-6.jpg", pos: "50% 55%", alt: "The audience under a red vault, phones raised to the runway" },
         ] },
         // two photos on their own
         { kind: "duo", items: [{ label: "Fotografija 1" }, { label: "Fotografija 2" }] },

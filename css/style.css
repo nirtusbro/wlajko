@@ -538,7 +538,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-board__grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .pc-board__slot:empty { display: none; }
 .pc-board__slot { position: absolute; margin: 0; overflow: hidden; z-index: 3; }
-.pc-board__slot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pc-board__slot > img, .pc-board__slot > video { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* contain: the whole frame of the clip on screen, black above and below */
 .pc-set--contain { background: #000; }
 .pc-set--contain > video, .pc-set--contain > img { object-fit: contain; }
