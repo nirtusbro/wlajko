@@ -597,7 +597,7 @@
       // quarter, a pair of visuals side by side on a colour
       // a sky one screen a segment, the clouds drifting across it
       // a block a whole screen, waiting for its material
-      if (r.kind === "placeholder") return `<div class="pc-hold${r.fit === "contain" ? " pc-hold--contain" : ""}${r.join ? " pc-hold--join" : ""}${r.over ? " pc-hold--over" : ""}${r.cut ? " pc-hold--cut" : ""}" style="${[r.bg && `background:${r.bg}`, r.h && `height:${r.h}`, r.ratio && `height:auto;aspect-ratio:${r.ratio};max-height:100svh`, r.focus && `--focus:${r.focus}`].filter(Boolean).join(";")}" data-reveal>${r.video
+      if (r.kind === "placeholder") return `<div class="pc-hold${r.fit === "contain" ? " pc-hold--contain" : ""}${r.join ? " pc-hold--join" : ""}${r.over ? " pc-hold--over" : ""}${r.cut ? " pc-hold--cut" : ""}${r.headline ? " pc-hold--headline" : ""}" style="${[r.bg && `background:${r.bg}`, r.h && `height:${r.h}`, r.ratio && `height:auto;aspect-ratio:${r.ratio};max-height:100svh`, r.focus && `--focus:${r.focus}`].filter(Boolean).join(";")}" data-reveal>${r.video
         ? `<video src="${r.video}"${r.poster ? ` poster="${r.poster}"` : ""}${r.once ? ' preload="auto" data-once' : " autoplay"} muted${r.loop ? " loop" : ""} playsinline aria-label="${esc(r.label || "")}"></video>`
         : r.src ? `<img src="${r.src}" alt="${esc(r.alt || "")}">` : `<p class="wk-small">${esc(r.label || "Coming soon")}</p>`}</div>`;
       // flow: the screen holds still while the photos travel up through it,
@@ -1112,7 +1112,8 @@
         top.push(t);
       });
       const end = top[top.length - 1] + hs[hs.length - 1];
-      run = through ? end + H : end - H;
+      // through: a little past the top edge, so the last is surely gone
+      run = through ? end + H * 1.06 : end - H;
       // through: the screen stays held a moment after the last has gone
       el.style.height = `${H + Math.max(0, run) + (through ? H * .3 : 0)}px`;
     };
@@ -1126,6 +1127,10 @@
     };
     addEventListener("scroll", place, { passive: true });
     addEventListener("resize", () => { size(); place(); });
+    // measure again whenever a picture changes size (fonts, the scrollbar,
+    // the frame settling), so the run always takes the last one off screen
+    if ("ResizeObserver" in window) { let q = 0; const ro = new ResizeObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(() => { size(); place(); }); }); pics.forEach((pic) => ro.observe(pic)); }
+    addEventListener("load", () => { size(); place(); });
     size(); place();
   }
 

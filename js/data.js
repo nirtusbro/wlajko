@@ -152,7 +152,7 @@ window.SITE = {
       // last stops in the middle
       media: [
         // a quote, alone on the screen, after the about
-        { kind: "quote", text: "Citat", by: "Ime, uloga" },
+        { kind: "placeholder", headline: true, label: "Novinski naslov" },
         // the map of the Balkans, the NGOs that took part pinned on their cities
         { kind: "placeholder", cut: true, src: "assets/img/td-map.webp", alt: "Map of the Balkans with the women's organisations that took part: Ljubljana, Zagreb, Belgrade, Sarajevo, Podgorica, Tirana, Skopje and Sofia" },
         // the line being written, a whole screen; it plays once, when it

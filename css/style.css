@@ -473,6 +473,8 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* laid over the top of the block under it; its black drops out */
 .pc-hold--over { position: relative; z-index: 2; margin-bottom: -24svh; mix-blend-mode: screen; overflow: visible; }
 .pc-hold--join::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 22%; background: linear-gradient(#000, rgba(0, 0, 0, 0)); pointer-events: none; }
+/* headline: a placeholder for a newspaper headline, open to the page behind */
+.pc-hold--headline { background: transparent; outline: 1px dashed rgba(255,255,255,.18); outline-offset: -6vw; }
 /* cut: a picture cut to its own outline, standing on the page */
 .pc-hold--cut { background: transparent; }
 .pc-hold--cut > img { width: 86%; height: auto; max-height: 88%; object-fit: contain; }
