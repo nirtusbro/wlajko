@@ -126,7 +126,7 @@ window.SITE = {
       // the page as black as the rose photo, one piece with the hero
       pageBg: "#000",
       // the red haze of the case video behind the page, clear of the 8 black block
-      aura: { not: ".pc-flow" },
+      aura: { from: ".pc-grid", not: ".pc-flow" },
       size: "big", shape: "rect", bg: "#2E00FF", fg: "#D1FF00",
       text: [
         "Weddings in the Balkans are all joy and celebration. Yet for many women, that is exactly when the violence in the relationship begins, and it can end in death. In the past five years, <strong>more than 700 women</strong> across the Balkans have been killed by gender-based violence, <strong>69% of them by current or former partners</strong>. And violence rarely starts with a blow. It starts with jealousy, possessiveness, isolation and control: early warning signs that are still too often mistaken for love.",

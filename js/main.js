@@ -1129,76 +1129,95 @@
     size(); place();
   }
 
-  // a dark red haze behind the whole page, as in the case video's art
-  // direction: soft blots drift and sway, each at its own pace, spread
-  // down the page so it scrolls with it and no two screens look alike;
-  // black at the screen's edges, and gone where the page says (the 8 black
-  // block), fading out before it and back in after it. Drawn small and
-  // scaled up, which blurs it for nothing.
+  // a live dark red smoke behind the page, as in the case video's art
+  // direction: a few dense round masses, like slow magma, that drift,
+  // swell, meet and part all the time, even when the page stands still.
+  // They are spread down the page and scroll with it, so no two screens
+  // look alike; black at the screen's edges, and clear where the page says
+  // (before `from`, and in the `not` blocks), thinning in and out of those
+  // softly, row by row. Drawn small and scaled up, which blurs it for free.
   function aura(o) {
     const cv = document.createElement("canvas");
     cv.className = "pc-aura"; cv.setAttribute("aria-hidden", "true");
     document.body.appendChild(cv);
-    const cx = cv.getContext("2d"), K = 10;
-    const col = o.color || "125, 8, 22";
-    let blots = [], W = 0, H = 0, page = 0;
-    // a seeded random, so the haze is the same on every visit
-    let seed = 7;
+    const cx = cv.getContext("2d"), K = 6;
+    let W = 0, H = 0, img = null, balls = [];
+    let seed = 11;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    // a small tile of smooth noise for the smoke's grain
+    const N = 64, noise = new Float32Array(N * N);
+    { const g = new Float32Array(N * N).map(() => rnd());
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        let v = 0; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) v += g[((y + j + N) % N) * N + (x + i + N) % N];
+        noise[y * N + x] = v / 25; } }
+    const nz = (x, y) => {
+      const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi;
+      const a = noise[((yi % N + N) % N) * N + (xi % N + N) % N], b = noise[((yi % N + N) % N) * N + ((xi + 1) % N + N) % N];
+      const c = noise[(((yi + 1) % N + N) % N) * N + (xi % N + N) % N], d = noise[(((yi + 1) % N + N) % N) * N + ((xi + 1) % N + N) % N];
+      return (a + (b - a) * fx) + ((c + (d - c) * fx) - (a + (b - a) * fx)) * fy;
+    };
     const build = () => {
       W = Math.ceil(innerWidth / K); H = Math.ceil(innerHeight / K);
-      cv.width = W; cv.height = H;
-      page = document.documentElement.scrollHeight;
-      seed = 7; blots = [];
-      // three or four blots for every half screen of page
-      for (let y = -innerHeight * .3; y < page + innerHeight * .3; y += innerHeight * .5) {
-        const n = 3 + (rnd() > .5 ? 1 : 0);
-        for (let i = 0; i < n; i++) blots.push({
-          x: rnd(), y: y + rnd() * innerHeight * .5,
-          r: .18 + rnd() * .26, a: .45 + rnd() * .55,
-          fx: .00004 + rnd() * .00008, fy: .00003 + rnd() * .00007, fr: .00005 + rnd() * .0001,
-          px: rnd() * 6.3, py: rnd() * 6.3, pr: rnd() * 6.3,
-          ax: .06 + rnd() * .1, ay: .05 + rnd() * .1,
+      cv.width = W; cv.height = H; img = cx.createImageData(W, H);
+      const page = document.documentElement.scrollHeight, vh = innerHeight;
+      seed = 11; balls = [];
+      // a group of two or three masses about every 0.7 screen, circling
+      // each other so they keep meeting and parting
+      for (let y = 0; y < page + vh; y += vh * (.55 + rnd() * .3)) {
+        const cxp = .2 + rnd() * .6, n = 2 + (rnd() > .45 ? 1 : 0);
+        for (let i = 0; i < n; i++) balls.push({
+          x: cxp, y: y + rnd() * vh * .3, r: .07 + rnd() * .08,
+          ox: .06 + rnd() * .14, oy: .05 + rnd() * .12,
+          sx: (.00045 + rnd() * .0005) * (rnd() > .5 ? 1 : -1), sy: .0004 + rnd() * .0005, sr: .0007 + rnd() * .0006,
+          p: rnd() * 6.3, q: rnd() * 6.3,
         });
       }
     };
-    const gaps = () => [...document.querySelectorAll(o.not || ".pc-flow")].map((e) => {
-      const b = e.getBoundingClientRect(); return [b.top + scrollY, b.bottom + scrollY];
-    });
-    const fade = innerHeight * .6;
-    const strength = (y, gs) => {
-      let k = 1;
-      for (const [a, b] of gs) {
-        if (y > a && y < b) return 0;
-        const d = y <= a ? a - y : y - b;
-        k = Math.min(k, Math.min(1, d / fade));
-      }
-      return k * k * (3 - 2 * k);
+    const zones = () => {
+      const z = [];
+      const f = o.from && document.querySelector(o.from);
+      if (f) z.push([-1e9, f.getBoundingClientRect().top + scrollY]);
+      document.querySelectorAll(o.not || "x").forEach((e) => { const b = e.getBoundingClientRect(); z.push([b.top + scrollY, b.bottom + scrollY]); });
+      return z;
     };
     const draw = (t) => {
-      cx.globalCompositeOperation = "source-over";
-      cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H);
-      cx.globalCompositeOperation = "lighter";
-      const sy = scrollY, vh = innerHeight, gs = gaps();
-      for (const b of blots) {
-        const y = b.y + Math.sin(t * b.fy + b.py) * b.ay * vh;
-        const r = (b.r + Math.sin(t * b.fr + b.pr) * .05) * vh;
-        if (y + r < sy || y - r > sy + vh) continue;
-        // the haze's strength where the blot is on screen, so it thins
-        // as the 8 black block comes up and stays clear inside it
-        const k = strength(Math.min(Math.max(y, sy), sy + vh), gs) * Math.min(strength(sy, gs), strength(sy + vh, gs)) ** .5;
-        if (k <= 0) continue;
-        const x = (b.x + Math.sin(t * b.fx + b.px) * b.ax) * innerWidth;
-        const g = cx.createRadialGradient(x / K, (y - sy) / K, 0, x / K, (y - sy) / K, r / K);
-        g.addColorStop(0, `rgba(${col}, ${(.46 * b.a * k).toFixed(3)})`);
-        g.addColorStop(.55, `rgba(${col}, ${(.19 * b.a * k).toFixed(3)})`);
-        g.addColorStop(1, `rgba(${col}, 0)`);
-        cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+      const vh = innerHeight, vw = innerWidth, sy = scrollY, fade = vh * .55, z = zones();
+      // how strong the smoke is on each row of the screen
+      const row = new Float32Array(H);
+      for (let j = 0; j < H; j++) {
+        const y = sy + j * K; let k = 1;
+        for (const [a, b] of z) { if (y > a && y < b) { k = 0; break; } k = Math.min(k, (y <= a ? a - y : y - b) / fade); }
+        k = Math.max(0, Math.min(1, k)); row[j] = k * k * (3 - 2 * k);
       }
+      // the masses on screen now, where they are this moment
+      const on = [];
+      for (const b of balls) {
+        const x = (b.x + Math.sin(t * b.sx + b.p) * b.ox) * vw;
+        const y = b.y + Math.cos(t * b.sy + b.q) * b.oy * vh;
+        const r = (b.r + Math.sin(t * b.sr + b.p * 2) * .025) * vh;
+        if (y + r * 3 < sy || y - r * 3 > sy + vh) continue;
+        on.push([x / K, (y - sy) / K, (r / K) ** 2]);
+      }
+      const d = img.data, tt = t * .00004;
+      for (let j = 0, i = 0; j < H; j++) {
+        const k = row[j];
+        for (let x = 0; x < W; x++, i += 4) {
+          let f = 0;
+          if (k > 0) for (const [bx, by, rr] of on) { const dx = x - bx, dy = j - by; f += rr / (dx * dx + dy * dy + 1); }
+          // a dense body with a soft rim, a little grain of smoke inside
+          // the smoke churns: two drifting layers of grain bend the edges
+          // and cloud the inside, the core denser than the rim
+          if (f > .12) f *= .62 + .5 * nz(x * .07 + tt * 70, j * .07 - tt * 50) + .28 * nz(x * .19 - tt * 110, j * .19 + tt * 90);
+          let v = f > .3 ? Math.min(1, (f - .3) / 2.4) : 0;
+          v = Math.sqrt(v) * k;
+          const e = v * v * (3 - 2 * v);
+          d[i] = 112 * e; d[i + 1] = 7 * e; d[i + 2] = 19 * e; d[i + 3] = 255;
+        }
+      }
+      cx.putImageData(img, 0, 0);
     };
     build();
     addEventListener("resize", build);
-    // the page grows as its pieces load and size themselves
     setTimeout(build, 1500);
     if (reduced) { draw(0); addEventListener("scroll", () => draw(0), { passive: true }); return; }
     const loop = (t) => { if (!document.hidden) draw(t); requestAnimationFrame(loop); };
