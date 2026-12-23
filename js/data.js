@@ -192,7 +192,13 @@ window.SITE = {
         { kind: "placeholder", headline: true, label: "Novinski naslov" },
         { kind: "frame", corners: true, youtube: "3vQ9FghP8xM", label: "Till Death Do Us Part, case video" },
         // a collage, a whole screen
-        { kind: "placeholder", label: "Kolaž" },
+        // the Belgrade Fashion Week collage, on its grid of red brackets;
+        // the strips over and under the middle frame may run past their edge
+        { kind: "board", grid: "assets/img/td-bfw-grid.svg", label: "Belgrade Fashion Week", slots: [
+          { r: [31, 31, 419, 609] }, { r: [31, 651, 419, 1049] },
+          { r: [461, 31, 1459, 229], loose: true }, { r: [461, 271, 1459, 809] }, { r: [461, 851, 1459, 1049], loose: true },
+          { r: [1501, 31, 1889, 439] }, { r: [1501, 481, 1889, 1049] },
+        ] },
         // two photos on their own
         { kind: "duo", items: [{ label: "Fotografija 1" }, { label: "Fotografija 2" }] },
         // three phones

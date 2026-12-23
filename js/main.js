@@ -616,6 +616,10 @@
       if (r.kind === "handsets") return `<div class="pc-sets${r.sync ? " pc-sets--sync" : ""}${r.bare ? " pc-sets--bare" : ""}${r.corners ? " pc-sets--corners" : ""}" style="--n:${r.items.length}">${r.corners ? '<div class="pc-sets__box"><i></i><i></i><i></i><i></i>' : ""}${r.items.map((m) => `<figure class="pc-set${m.fit === "contain" ? " pc-set--contain" : ""}"${m.bg ? ` style="background:${m.bg};--ink:${m.ink || "#fff"}"` : ""} data-reveal>${m.video
         ? `<video src="${m.video}"${r.sync ? ' preload="auto"' : " autoplay loop"} muted playsinline${m.poster ? ` poster="${m.poster}"` : ""}></video>`
         : m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}${r.bare ? "" : `${r.notch === false ? "" : '<span class="pc-set__notch" aria-hidden="true"></span>'}${PHONE_BAR.replace("9:45", "08:52")}`}</figure>`).join("")}${r.corners ? "</div>" : ""}</div>`;
+      // board: a drawn grid of red brackets (an SVG on a 1920 x 1080 sheet)
+      // with a picture in each bracket; a slot marked loose may run a little
+      // past its bracket, up or down
+      if (r.kind === "board") return `<div class="pc-board" data-reveal><div class="pc-board__sheet">${r.slots.map((m) => `<figure class="pc-board__slot${m.loose ? " pc-board__slot--loose" : ""}" style="left:${(m.r[0] / 19.2).toFixed(3)}%;top:${(m.r[1] / 10.8).toFixed(3)}%;width:${((m.r[2] - m.r[0]) / 19.2).toFixed(3)}%;height:${((m.r[3] - m.r[1]) / 10.8).toFixed(3)}%">${m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : ""}</figure>`).join("")}<img class="pc-board__grid" src="${r.grid}" alt="${esc(r.label || "")}"></div></div>`;
       // one piece in the middle of a black screen (a press clipping)
       if (r.kind === "slot") return `<div class="pc-slot" data-reveal><figure style="aspect-ratio:${r.ratio || "4/3"};width:${r.w || "50vw"}">${r.src ? `<img src="${r.src}" alt="${esc(r.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(r.label || "")}</span>`}</figure></div>`;
       // a band of pictures running sideways for ever
