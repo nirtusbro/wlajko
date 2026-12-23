@@ -164,7 +164,7 @@ window.SITE = {
         // travel up over it, from the bottom edge out through the top
         { kind: "flow", through: true, center: { mark: true, src: "assets/img/td-8black.webp", ratio: "1775/192", alt: "8 black wedding dresses" }, items: [
           { src: "assets/img/td-01.webp", ratio: "1201/1800", x: -12, alt: "A bride in a black wedding dress and veil on a long white staircase, under a blue sky" },
-          { src: "assets/img/td-02.webp", ratio: "1800/1200", x: 10, g: .16, alt: "A black veil over a black satin halter dress, close up" },
+          { src: "assets/img/td-19.webp", ratio: "1800/1200", x: 10, g: .16, alt: "A black veil with a lace edge over a black strapless dress, close up" },
           { src: "assets/img/td-08.webp", ratio: "1200/827", x: -4, s: 1.15, alt: "A bride in a black gown with wide sleeves before the City Hall in Sarajevo" },
           { src: "assets/img/td-12.webp", ratio: "709/1024", x: 19, s: 1.15, g: .3, alt: "A bride in a black gown and hat alone on a square by a stone bridge" },
           { src: "assets/img/td-11.webp", ratio: "1800/1202", x: -11, alt: "A woman under a black lace veil, one eye covered" },
