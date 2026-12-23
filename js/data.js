@@ -126,7 +126,7 @@ window.SITE = {
       // the page as black as the rose photo, one piece with the hero
       pageBg: "#000",
       // the red smoke of the case video behind the page, clear of the 8 black block
-      aura: { video: "assets/img/td-smoke.mp4", from: ".pc-grid", not: ".pc-hold--cut, .pc-hold--over, .pc-hold--join, .pc-flow", to: ".pc-next" },
+      aura: { video: "assets/img/td-smoke.mp4", from: ".pc-grid", not: ".pc-hold--over, .pc-hold--join, .pc-flow", to: ".pc-next" },
       cover: "assets/img/td-cover.jpg",
       size: "big", shape: "rect", bg: "#2E00FF", fg: "#D1FF00",
       text: [
