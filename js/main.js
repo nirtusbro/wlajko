@@ -686,7 +686,10 @@
       </a>`;
     document.querySelectorAll(".pc-heroes").forEach(heroSlider);
     markSeen(p.slug);
-    document.body.style.background = p.pageBg || "";
+    // the page colour on the root, the body clear, so the smoke layer
+    // (behind everything) shows through it
+    document.documentElement.style.background = p.pageBg || "";
+    document.body.style.background = p.pageBg ? "transparent" : "";
     if (p.heroAnchor) heroAnchor(p.heroAnchor);
     document.querySelectorAll(".pc-sky").forEach(sky);
     document.querySelectorAll(".pc-flow").forEach(flow);

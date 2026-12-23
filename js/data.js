@@ -170,18 +170,18 @@ window.SITE = {
           { src: "assets/img/td-01.webp", ratio: "1201/1800", x: -12, alt: "A bride in a black wedding dress and veil on a long white staircase, under a blue sky" },
           { src: "assets/img/td-19.webp", ratio: "1800/1200", x: 10, g: .16, alt: "A black veil with a lace edge over a black strapless dress, close up" },
           { src: "assets/img/td-08.webp", ratio: "1200/827", x: -4, s: 1.15, alt: "A bride in a black gown with wide sleeves before the City Hall in Sarajevo" },
-          { src: "assets/img/td-12.webp", ratio: "709/1024", x: 19, s: 1.15, g: .3, alt: "A bride in a black gown and hat alone on a square by a stone bridge" },
-          { src: "assets/img/td-11.webp", ratio: "1800/1202", x: -11, alt: "A woman under a black lace veil, one eye covered" },
+          { src: "assets/img/td-12.webp", ratio: "709/1024", x: 17, s: 1.4, g: .3, alt: "A bride in a black gown and hat alone on a square by a stone bridge" },
+          { src: "assets/img/td-11.webp", ratio: "1800/1202", x: -11, g: .26, alt: "A woman under a black lace veil, one eye covered" },
           { src: "assets/img/td-09.webp", ratio: "1201/1800", x: 9, alt: "A bride under a long black veil by a street lamp, the veil held out in the wind" },
           { src: "assets/img/td-10.webp", ratio: "1800/1201", x: -12, alt: "A bride in a black gown, the veil flying, before a baroque doorway" },
           { src: "assets/img/td-04.webp", ratio: "936/1385", x: 11, alt: "Black and red roses held against a black wedding dress" },
-          { src: "assets/img/td-14.webp", ratio: "1024/683", x: -8, alt: "A bride in a black gown, the skirt flying, in a white colonnade" },
-          { src: "assets/img/td-18.webp", ratio: "1800/1200", x: 12, alt: "A bride in black, the veil streaming against a blue sky" },
+          { src: "assets/img/td-14.webp", ratio: "1024/683", x: -8, g: .38, alt: "A bride in a black gown, the skirt flying, in a white colonnade" },
+          { src: "assets/img/td-18.webp", ratio: "1800/1200", x: 12, g: .38, alt: "A bride in black, the veil streaming against a blue sky" },
           { src: "assets/img/td-16.webp", ratio: "1201/1800", x: -11, alt: "A bride in black satin crossing an empty boulevard, looking back" },
           { src: "assets/img/td-06.webp", ratio: "1800/1201", x: 9, s: 1.12, alt: "A bride in a black wedding dress, the veil caught by the wind, by a stone colonnade" },
-          { src: "assets/img/td-15.webp", ratio: "1800/1201", x: -10, s: 1.1, alt: "A woman under a black tulle veil on an empty city street" },
+          { src: "assets/img/td-15.webp", ratio: "1800/1201", x: 0, s: 1.1, g: .3, alt: "A woman under a black tulle veil on an empty city street" },
           { src: "assets/img/td-05.webp", ratio: "1201/1800", x: 12, alt: "A bride in a black wedding dress and a long veil walking down a staircase" },
-          { src: "assets/img/td-07.webp", ratio: "1800/1012", x: 0, s: 1.4, g: .14, near: true, alt: "A bride in a black wedding dress with a bouquet on an empty stone square" }
+          { src: "assets/img/td-07.webp", ratio: "1800/1012", x: 0, s: 1.4, g: .36, near: true, alt: "A bride in a black wedding dress with a bouquet on an empty stone square" }
         ] },
         // two clips on phone screens
         { kind: "handsets", sync: true, bare: true, corners: true, items: [
