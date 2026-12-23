@@ -532,7 +532,9 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-sets--corners .pc-set { --h: min(74svh, calc((var(--vw, 1vw) * 76 - (var(--n) - 1) * 2.2vw) / var(--n) / .5625)); }
 /* board: a collage laid out on a drawn grid, the width of the screen */
 .pc-board { width: calc(var(--vw, 1vw) * 100); margin-left: calc(50% - var(--vw, 1vw) * 50); min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
-.pc-board__sheet { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+/* the whole grid on screen when the section is full in view: no taller
+   than the screen, the strips over and under the middle near its edges */
+.pc-board__sheet { position: relative; width: min(100%, calc(97svh * 16 / 9)); aspect-ratio: 16 / 9; }
 .pc-board__grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .pc-board__slot { position: absolute; margin: 0; overflow: hidden; }
 .pc-board__slot--loose { overflow: visible; }
