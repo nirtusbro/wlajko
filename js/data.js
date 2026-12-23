@@ -195,9 +195,16 @@ window.SITE = {
         // the Belgrade Fashion Week collage, on its grid of red brackets;
         // the strips over and under the middle frame may run past their edge
         { kind: "board", grid: "assets/img/td-bfw-grid.svg", label: "Belgrade Fashion Week", slots: [
-          { r: [31, 31, 419, 609] }, { r: [31, 651, 419, 1049] },
-          { r: [461, 31, 1459, 229], loose: true }, { r: [461, 271, 1459, 809] }, { r: [461, 851, 1459, 1049], loose: true },
-          { r: [1501, 31, 1889, 439] }, { r: [1501, 481, 1889, 1049] },
+          // left: over and under
+          { r: [45, 45, 405, 595], src: "assets/img/td-bfw-1.webp", pos: "50% 35%", alt: "A bride under a black veil with a bouquet of red roses, between white columns" },
+          { r: [45, 665, 405, 1035], src: "assets/img/td-bfw-3.webp", pos: "72% 45%", alt: "A bride in a black gown and a long black veil before the Zagreb campaign banner" },
+          // the strips over and under the middle frame, a little past their brackets
+          { r: [475, 8, 1445, 250], src: "assets/img/td-bfw-5.webp", pos: "50% 38%", alt: "Three women in front of the campaign wall of the Autonomous Women's Center, Belgrade" },
+          { r: [461, 271, 1459, 809] },
+          { r: [475, 830, 1445, 1072], src: "assets/img/td-bfw-4.webp", pos: "55% 45%", alt: "A model in a black gown walking among the guests and the cameras" },
+          // right: over and under
+          { r: [1515, 45, 1875, 425], src: "assets/img/td-bfw-2.webp", pos: "50% 40%", alt: "A woman in a black satin gown on the runway holding a sign: Dok nas smrt ne rastavi" },
+          { r: [1515, 495, 1875, 1035] },
         ] },
         // two photos on their own
         { kind: "duo", items: [{ label: "Fotografija 1" }, { label: "Fotografija 2" }] },
