@@ -609,8 +609,10 @@
         : `<p class="wk-small">${esc(r.label || "Video")}</p>`}</div></div></div>`;
       // phones in a row, as in the social posts: notch, status bar, a clip
       // or an empty screen with its label
-      if (r.kind === "handsets") return `<div class="pc-sets" style="--n:${r.items.length}">${r.items.map((m) => `<figure class="pc-set" data-reveal>${m.video
-        ? `<video src="${m.video}" autoplay muted loop playsinline${m.poster ? ` poster="${m.poster}"` : ""}></video>`
+      // sync: the clips start together and start over together, so their
+      // thirds and their lines of text land at the same moment
+      if (r.kind === "handsets") return `<div class="pc-sets${r.sync ? " pc-sets--sync" : ""}" style="--n:${r.items.length}">${r.items.map((m) => `<figure class="pc-set${m.fit === "contain" ? " pc-set--contain" : ""}" data-reveal>${m.video
+        ? `<video src="${m.video}"${r.sync ? ' preload="auto"' : " autoplay loop"} muted playsinline${m.poster ? ` poster="${m.poster}"` : ""}></video>`
         : m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}<span class="pc-set__notch" aria-hidden="true"></span>${PHONE_BAR.replace("9:45", "08:52")}</figure>`).join("")}</div>`;
       // one piece in the middle of a black screen (a press clipping)
       if (r.kind === "slot") return `<div class="pc-slot" data-reveal><figure style="aspect-ratio:${r.ratio || "4/3"};width:${r.w || "50vw"}">${r.src ? `<img src="${r.src}" alt="${esc(r.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(r.label || "")}</span>`}</figure></div>`;
@@ -687,6 +689,7 @@
     document.querySelectorAll(".pc-sky").forEach(sky);
     document.querySelectorAll(".pc-flow").forEach(flow);
     if (p.aura) aura(p.aura);
+    document.querySelectorAll(".pc-sets--sync").forEach(syncSets);
     // a clip that plays once: when most of it is on screen, from the start,
     // and it stays on its last frame (reduced motion: straight to the end)
     document.querySelectorAll("video[data-once]").forEach((v) => {
@@ -1090,6 +1093,21 @@
   // its stage sticks to the screen and the photos move up a screen's
   // worth for every screen scrolled, the first in the middle at the start,
   // the last in the middle at the end
+  // clips that play as one: all start when the row comes into view, all
+  // start over when the longest is done, all stop when it leaves
+  function syncSets(el) {
+    const vs = [...el.querySelectorAll("video")];
+    if (!vs.length) return;
+    let on = false, done = 0;
+    const go = () => { done = 0; vs.forEach((v) => { v.currentTime = 0; v.play().catch(() => {}); }); };
+    vs.forEach((v) => v.addEventListener("ended", () => { if (++done >= vs.length && on) go(); }));
+    if (reduced) { vs.forEach((v) => { v.currentTime = 6; }); return; }
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !on) { on = true; go(); }
+      else if (!e.isIntersecting && on) { on = false; vs.forEach((v) => v.pause()); }
+    }, { threshold: .35 }).observe(el);
+  }
+
   function flow(el) {
     const pics = [...el.querySelectorAll(".pc-flow__pic")];
     const through = el.classList.contains("pc-flow--through");

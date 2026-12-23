@@ -180,7 +180,10 @@ window.SITE = {
           { src: "assets/img/td-07.webp", ratio: "1800/1012", x: 0, s: 1.4, g: .14, near: true, alt: "A bride in a black wedding dress with a bouquet on an empty stone square" }
         ] },
         // two clips on phone screens
-        { kind: "handsets", items: [{ label: "Video 1" }, { label: "Video 2" }] },
+        { kind: "handsets", sync: true, items: [
+          { video: "assets/img/td-phone-1.mp4", poster: "assets/img/td-phone-1.jpg", fit: "contain" },
+          { video: "assets/img/td-phone-2.mp4", poster: "assets/img/td-phone-2.jpg", fit: "contain" },
+        ] },
         // the case video, red corners round it
         { kind: "frame", corners: true, label: "Case video" },
         // a collage, a whole screen
