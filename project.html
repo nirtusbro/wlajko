@@ -17,11 +17,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Unbounded:wght@400;600;800&family=Darker+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Nunito:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script>
+  // the page's own colour from the first paint, before any picture loads
+  (function () { try {
+    var slug = new URLSearchParams(location.search).get("p");
+    var p = (window.SITE.projects || []).filter(function (x) { return x.slug === slug; })[0];
+    if (p && p.pageBg) document.documentElement.style.background = p.pageBg;
+  } catch (e) {} })();
+</script>
 </head>
 <body data-page="project">
 <div id="app"></div>
 <noscript><p style="padding:48px;font-size:24px">This portfolio needs JavaScript. Write to <a href="mailto:wladakondzulovic@yahoo.com">wladakondzulovic@yahoo.com</a>.</p></noscript>
-<script src="js/data.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

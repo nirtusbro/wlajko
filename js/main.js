@@ -667,7 +667,7 @@
 
     $("#app").innerHTML = `
       ${nav(heroDark ? "light" : "")}
-      <header class="pc-hero${onImage ? " pc-hero--image" : ""}" style="background:${p.bg};color:${onImage ? "var(--paper)" : p.fg}">
+      <header class="pc-hero${onImage ? " pc-hero--image" : ""}" style="background:${onImage && p.pageBg ? p.pageBg : p.bg};color:${onImage ? "var(--paper)" : p.fg}">
         ${p.heroVideo ? `<video src="${p.heroVideo}" poster="${p.hero}" autoplay muted loop playsinline aria-label="${esc(p.client)} — ${esc(p.title)}"></video>` : onImage ? `<img src="${p.hero}" alt="${esc(p.client)} — ${esc(p.title)}">` : ""}
         <div class="pc-hero__text">
           <h1 class="pc-title${p.heroLines ? " pc-title--lines" : ""}">${p.heroLines ? p.heroLines.map((l) => `<span>${esc(l)}</span>`).join("") : esc(p.title)}</h1>
