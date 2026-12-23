@@ -620,7 +620,11 @@
       // with a picture in each bracket, clear of its lines (r: the picture's
       // box on the sheet; the strips over and under the middle may run a
       // little past their brackets, up and down)
-      if (r.kind === "board") return `<div class="pc-board" data-reveal><div class="pc-board__sheet">${r.slots.map((m) => `<figure class="pc-board__slot" style="left:${(m.r[0] / 19.2).toFixed(3)}%;top:${(m.r[1] / 10.8).toFixed(3)}%;width:${((m.r[2] - m.r[0]) / 19.2).toFixed(3)}%;height:${((m.r[3] - m.r[1]) / 10.8).toFixed(3)}%">${m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy"${m.pos ? ` style="object-position:${m.pos}"` : ""}>` : ""}</figure>`).join("")}<img class="pc-board__grid" src="${r.grid}" alt="${esc(r.label || "")}"></div></div>`;
+      if (r.kind === "board") {
+        // sheet: the grid's own box, [left, top, width, height]
+        const [sx, sy, sw, sh] = r.sheet || [0, 0, 1920, 1080];
+        return `<div class="pc-board" data-reveal><div class="pc-board__sheet" style="--ar:${sw / sh}">${r.slots.map((m) => `<figure class="pc-board__slot" style="left:${((m.r[0] - sx) / sw * 100).toFixed(3)}%;top:${((m.r[1] - sy) / sh * 100).toFixed(3)}%;width:${((m.r[2] - m.r[0]) / sw * 100).toFixed(3)}%;height:${((m.r[3] - m.r[1]) / sh * 100).toFixed(3)}%">${m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy"${m.pos ? ` style="object-position:${m.pos}"` : ""}>` : ""}</figure>`).join("")}<img class="pc-board__grid" src="${r.grid}" alt="${esc(r.label || "")}"></div></div>`;
+      }
       // one piece in the middle of a black screen (a press clipping)
       if (r.kind === "slot") return `<div class="pc-slot" data-reveal><figure style="aspect-ratio:${r.ratio || "4/3"};width:${r.w || "50vw"}">${r.src ? `<img src="${r.src}" alt="${esc(r.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(r.label || "")}</span>`}</figure></div>`;
       // a band of pictures running sideways for ever

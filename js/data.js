@@ -194,14 +194,16 @@ window.SITE = {
         // a collage, a whole screen
         // the Belgrade Fashion Week collage, on its grid of red brackets;
         // the strips over and under the middle frame may run past their edge
-        { kind: "board", grid: "assets/img/td-bfw-grid.svg", label: "Belgrade Fashion Week", slots: [
+        { kind: "board", grid: "assets/img/td-bfw-grid.svg", sheet: [0, -80, 1920, 1378], label: "Belgrade Fashion Week", slots: [
           // left: over and under
           { r: [45, 45, 405, 595], src: "assets/img/td-bfw-1.webp", pos: "50% 35%", alt: "A bride under a black veil with a bouquet of red roses, between white columns" },
           { r: [45, 665, 405, 1035], src: "assets/img/td-bfw-3.webp", pos: "72% 45%", alt: "A bride in a black gown and a long black veil before the Zagreb campaign banner" },
-          // the strips over and under the middle frame, a little past their brackets
-          { r: [475, 8, 1445, 250], src: "assets/img/td-bfw-5.webp", pos: "50% 38%", alt: "Three women in front of the campaign wall of the Autonomous Women's Center, Belgrade" },
+          // the frames over and under the middle, drawn taller for their pictures
+          // over the middle: the whole picture on the left, two small ones to come beside it
+          { r: [475, -35, 919, 215], src: "assets/img/td-bfw-5.webp", alt: "Three women in front of the campaign wall of the Autonomous Women's Center, Belgrade" },
+          { r: [943, -35, 1182, 215] }, { r: [1206, -35, 1445, 215] },
           { r: [461, 271, 1459, 809] },
-          { r: [475, 830, 1445, 1072], src: "assets/img/td-bfw-4.webp", pos: "55% 45%", alt: "A model in a black gown walking among the guests and the cameras" },
+          { r: [475, 865, 1445, 1253], src: "assets/img/td-bfw-4.webp", pos: "55% 40%", alt: "A model in a black gown walking among the guests and the cameras" },
           // right: over and under
           { r: [1515, 45, 1875, 425], src: "assets/img/td-bfw-2.webp", pos: "50% 40%", alt: "A woman in a black satin gown on the runway holding a sign: Dok nas smrt ne rastavi" },
           { r: [1515, 495, 1875, 1035] },
