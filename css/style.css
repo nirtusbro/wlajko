@@ -528,8 +528,12 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-quote { margin: 0 auto; min-height: 100svh; max-width: 64rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
 .pc-quote > p { margin: 0; font-family: var(--f-cond); font-size: clamp(34px, 4.2vw, 76px); line-height: 1.05; text-transform: uppercase; }
 /* the red haze behind a page: fixed, under everything, black at the edges */
-.pc-aura { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 45%, transparent 100%); }
+/* the red smoke behind a page: a layer the length of the page, under
+   everything, black at the sides */
+.pc-aura { position: absolute; left: 0; top: 0; width: 100%; z-index: -1; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); }
+.pc-aura > canvas { position: absolute; left: 0; width: 100%; display: block; }
+.pc-aura__veil { position: absolute; left: 0; right: 0; display: block; }
 .pc-aura__src { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 /* the quote over a photo: a tall frame mid-screen, the photo darkened,
    the words in the middle, who said it near the foot */

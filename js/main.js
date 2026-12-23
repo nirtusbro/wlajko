@@ -1130,59 +1130,70 @@
   }
 
   // the case video's dark red smoke behind the page: the clip itself,
-  // played once and laid down the whole length of the page, every other
-  // copy mirrored so they meet without a seam. It belongs to the page and
-  // scrolls with it, while it keeps flowing; black at the screen's edges,
-  // and clear where the page says (before `from`, and in the `not`
-  // blocks), thinning in and out of those softly.
+  // laid down the whole length of the page in copies, every other one
+  // mirrored so they meet without a seam. The layer is part of the page
+  // (not pinned to the screen), so it scrolls with it while the smoke keeps
+  // flowing. It never meets a black edge in a straight line: it is clear
+  // where the page says (before `from`, over the `not` blocks, and from
+  // `to` on), and
+  // thins to black well before each of those. Black at the sides too.
+  // Sizes go by the page's width only, so it holds in any frame.
   function aura(o) {
-    const cv = document.createElement("canvas");
-    cv.className = "pc-aura"; cv.setAttribute("aria-hidden", "true");
+    const layer = document.createElement("div");
+    layer.className = "pc-aura"; layer.setAttribute("aria-hidden", "true");
     const v = document.createElement("video");
     Object.assign(v, { src: o.video, muted: true, loop: true, playsInline: true, autoplay: !reduced, preload: "auto" });
-    v.className = "pc-aura__src"; v.setAttribute("aria-hidden", "true");
-    document.body.append(cv, v);
-    const cx = cv.getContext("2d");
-    const size = () => { cv.width = Math.ceil(innerWidth / 2); cv.height = Math.ceil(innerHeight / 2); };
-    const zones = () => {
-      const z = [];
+    v.className = "pc-aura__src";
+    document.body.append(layer, v);
+    let tiles = [], shown = new Set(), sig = "";
+    const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) shown.add(e.target); else shown.delete(e.target);
+    }), { rootMargin: "200px 0px" }) : null;
+    const lay = () => {
+      const W = document.documentElement.clientWidth, page = document.documentElement.scrollHeight;
+      const th = Math.round(W * 9 / 16 * 1.25), F = Math.round(W * .42);
+      const zs = [];
       const f = o.from && document.querySelector(o.from);
-      if (f) z.push([-1e9, f.getBoundingClientRect().top + scrollY - innerHeight * .3]);
-      document.querySelectorAll(o.not || "x").forEach((e) => { const b = e.getBoundingClientRect(); z.push([b.top + scrollY, b.bottom + scrollY]); });
-      return z;
+      if (f) zs.push([-F, f.getBoundingClientRect().top + scrollY - W * .12]);
+      document.querySelectorAll(o.not || "x").forEach((e) => { const r = e.getBoundingClientRect(); zs.push([r.top + scrollY, r.bottom + scrollY]); });
+      // and clear from `to` to the end of the page
+      const end = o.to && document.querySelector(o.to);
+      if (end) zs.push([end.getBoundingClientRect().top + scrollY, page + F]);
+      const key = [W, page, ...zs.flat().map(Math.round)].join();
+      if (key === sig) return; sig = key;
+      layer.style.height = `${page}px`;
+      // the copies of the clip, down the page
+      const n = Math.ceil(page / th) + 1;
+      while (tiles.length < n) { const c = document.createElement("canvas"); c.width = 640; tiles.push(c); layer.appendChild(c); io && io.observe(c); }
+      tiles.forEach((c, i) => {
+        c.hidden = i >= n; c.height = Math.round(640 * th / W);
+        Object.assign(c.style, { top: `${i * th}px`, height: `${th}px`, transform: i % 2 ? "scaleY(-1)" : "" });
+      });
+      // black over the clear parts, thinning out over F on each side
+      layer.querySelectorAll(".pc-aura__veil").forEach((d) => d.remove());
+      zs.forEach(([t, u]) => {
+        const d = document.createElement("i"); d.className = "pc-aura__veil";
+        Object.assign(d.style, { top: `${t - F}px`, height: `${u - t + 2 * F}px`,
+          background: `linear-gradient(transparent, #000 ${F}px, #000 calc(100% - ${F}px), transparent)` });
+        layer.appendChild(d);
+      });
     };
-    const draw = () => {
-      const W = cv.width, H = cv.height, sc = H / innerHeight, sy = scrollY;
-      cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H);
-      if (v.readyState >= 2) {
-        // one copy a little taller than the screen, wide enough to fill it
-        const th = innerHeight * 1.15, tw = Math.max(innerWidth, th * 16 / 9);
-        const first = Math.floor(sy / th), last = Math.floor((sy + innerHeight) / th);
-        for (let i = first; i <= last; i++) {
-          const top = (i * th - sy) * sc, h = th * sc, w = tw * sc, x = (W - w) / 2;
-          if (i % 2) { cx.save(); cx.translate(0, top + h); cx.scale(1, -1); cx.drawImage(v, x, 0, w, h); cx.restore(); }
-          else cx.drawImage(v, x, top, w, h);
-        }
-      }
-      // black over the parts that stay clear, with soft edges
-      const fade = innerHeight * .6;
-      for (const [a, b] of zones()) {
-        const t = (a - sy) * sc, u = (b - sy) * sc, f = fade * sc;
-        if (u + f < 0 || t - f > H) continue;
-        const g = cx.createLinearGradient(0, t - f, 0, u + f);
-        const span = u - t + 2 * f;
-        g.addColorStop(0, "rgba(0,0,0,0)");
-        g.addColorStop(Math.max(0, Math.min(1, f / span)), "#000");
-        g.addColorStop(Math.max(0, Math.min(1, (f + u - t) / span)), "#000");
-        g.addColorStop(1, "rgba(0,0,0,0)");
-        cx.fillStyle = g; cx.fillRect(0, Math.max(0, t - f), W, Math.min(H, u + f) - Math.max(0, t - f));
-      }
+    const draw = (c) => {
+      const cx = c.getContext("2d"), vw = v.videoWidth || 16, vh = v.videoHeight || 9;
+      // cover: the clip fills the copy, cropped at the sides if need be
+      const r = Math.max(c.width / vw, c.height / vh), w = vw * r, h = vh * r;
+      cx.drawImage(v, (c.width - w) / 2, (c.height - h) / 2, w, h);
     };
-    size();
-    addEventListener("resize", size);
-    if (reduced) { v.addEventListener("loadeddata", draw); addEventListener("scroll", draw, { passive: true }); return; }
+    lay();
+    addEventListener("resize", lay);
+    addEventListener("load", lay);
+    if ("ResizeObserver" in window) new ResizeObserver(lay).observe(document.body);
+    if (reduced) { v.addEventListener("loadeddata", () => tiles.forEach(draw)); return; }
     v.play().catch(() => {});
-    const loop = () => { if (!document.hidden) draw(); requestAnimationFrame(loop); };
+    const loop = () => {
+      if (!document.hidden && v.readyState >= 2) (io ? shown : tiles).forEach(draw);
+      requestAnimationFrame(loop);
+    };
     requestAnimationFrame(loop);
   }
 
