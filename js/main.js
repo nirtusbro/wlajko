@@ -1129,42 +1129,21 @@
     size(); place();
   }
 
-  // a dark red light behind the page, as in the case video's art
-  // direction: wide, irregular washes that spill and fold into each other,
-  // slowly and calmly, alive even when the page stands still. The pattern
-  // belongs to the page, so it scrolls with it and no two screens look
-  // alike; black at the screen's edges, and clear where the page says
-  // (before `from`, and in the `not` blocks), thinning in and out of those
-  // softly, row by row. Drawn small and scaled up, which blurs it for free.
+  // the case video's dark red smoke behind the page: the clip itself,
+  // played once and laid down the whole length of the page, every other
+  // copy mirrored so they meet without a seam. It belongs to the page and
+  // scrolls with it, while it keeps flowing; black at the screen's edges,
+  // and clear where the page says (before `from`, and in the `not`
+  // blocks), thinning in and out of those softly.
   function aura(o) {
     const cv = document.createElement("canvas");
     cv.className = "pc-aura"; cv.setAttribute("aria-hidden", "true");
-    document.body.appendChild(cv);
-    const cx = cv.getContext("2d"), K = 8;
-    let W = 0, H = 0, img = null;
-    // a tile of smooth noise, spread to the full 0..1
-    let seed = 11;
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const N = 64, noise = new Float32Array(N * N);
-    { const g = new Float32Array(N * N).map(() => rnd());
-      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-        let v = 0; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) v += g[((y + j + N) % N) * N + (x + i + N) % N];
-        noise[y * N + x] = v / 25; }
-      let lo = 1, hi = 0; noise.forEach((v) => { lo = Math.min(lo, v); hi = Math.max(hi, v); });
-      noise.forEach((v, i) => { noise[i] = (v - lo) / (hi - lo); }); }
-    const m = (v) => ((v % N) + N) % N;
-    const nz = (x, y) => {
-      const xi = Math.floor(x), yi = Math.floor(y); let fx = x - xi, fy = y - yi;
-      fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
-      const x0 = m(xi), x1 = m(xi + 1), y0 = m(yi) * N, y1 = m(yi + 1) * N;
-      const a = noise[y0 + x0], b = noise[y0 + x1], c = noise[y1 + x0], d = noise[y1 + x1];
-      return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
-    };
-    const fbm = (x, y) => .55 * nz(x, y) + .3 * nz(x * 2.03 + 17, y * 2.03 + 5) + .15 * nz(x * 4.1 + 3, y * 4.1 + 29);
-    const build = () => {
-      W = Math.ceil(innerWidth / K); H = Math.ceil(innerHeight / K);
-      cv.width = W; cv.height = H; img = cx.createImageData(W, H);
-    };
+    const v = document.createElement("video");
+    Object.assign(v, { src: o.video, muted: true, loop: true, playsInline: true, autoplay: !reduced, preload: "auto" });
+    v.className = "pc-aura__src"; v.setAttribute("aria-hidden", "true");
+    document.body.append(cv, v);
+    const cx = cv.getContext("2d");
+    const size = () => { cv.width = Math.ceil(innerWidth / 2); cv.height = Math.ceil(innerHeight / 2); };
     const zones = () => {
       const z = [];
       const f = o.from && document.querySelector(o.from);
@@ -1172,35 +1151,38 @@
       document.querySelectorAll(o.not || "x").forEach((e) => { const b = e.getBoundingClientRect(); z.push([b.top + scrollY, b.bottom + scrollY]); });
       return z;
     };
-    const draw = (t) => {
-      const vh = innerHeight, vw = innerWidth, sy = scrollY, fade = vh * .6, z = zones();
-      const S = 2.4 / vh;        // the pattern's scale: a few washes a screen
-      const a = t * .000016, b = t * .000011;
-      const d = img.data;
-      for (let j = 0, i = 0; j < H; j++) {
-        const Y = sy + j * K;
-        let k = 1;
-        for (const [p, q] of z) { if (Y > p && Y < q) { k = 0; break; } k = Math.min(k, (Y <= p ? p - Y : Y - q) / fade); }
-        k = Math.max(0, Math.min(1, k)); k = k * k * (3 - 2 * k);
-        for (let x = 0; x < W; x++, i += 4) {
-          let e = 0;
-          if (k > 0) {
-            const u = x * K * S, w = Y * S;
-            // the light spills: the field is bent by a slower field of its own
-            const qx = fbm(u + a, w - b), qy = fbm(u + 5.2 - b, w + 1.3 + a);
-            const n = fbm(u + 1.8 * qx + b, w + 1.8 * qy - a);
-            let v = (n - .4) / .32; v = v < 0 ? 0 : v > 1 ? 1 : v;
-            e = v * v * (3 - 2 * v) * k;
-          }
-          d[i] = 132 * e; d[i + 1] = 9 * e; d[i + 2] = 24 * e; d[i + 3] = 255;
+    const draw = () => {
+      const W = cv.width, H = cv.height, sc = H / innerHeight, sy = scrollY;
+      cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H);
+      if (v.readyState >= 2) {
+        // one copy a little taller than the screen, wide enough to fill it
+        const th = innerHeight * 1.15, tw = Math.max(innerWidth, th * 16 / 9);
+        const first = Math.floor(sy / th), last = Math.floor((sy + innerHeight) / th);
+        for (let i = first; i <= last; i++) {
+          const top = (i * th - sy) * sc, h = th * sc, w = tw * sc, x = (W - w) / 2;
+          if (i % 2) { cx.save(); cx.translate(0, top + h); cx.scale(1, -1); cx.drawImage(v, x, 0, w, h); cx.restore(); }
+          else cx.drawImage(v, x, top, w, h);
         }
       }
-      cx.putImageData(img, 0, 0);
+      // black over the parts that stay clear, with soft edges
+      const fade = innerHeight * .6;
+      for (const [a, b] of zones()) {
+        const t = (a - sy) * sc, u = (b - sy) * sc, f = fade * sc;
+        if (u + f < 0 || t - f > H) continue;
+        const g = cx.createLinearGradient(0, t - f, 0, u + f);
+        const span = u - t + 2 * f;
+        g.addColorStop(0, "rgba(0,0,0,0)");
+        g.addColorStop(Math.max(0, Math.min(1, f / span)), "#000");
+        g.addColorStop(Math.max(0, Math.min(1, (f + u - t) / span)), "#000");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        cx.fillStyle = g; cx.fillRect(0, Math.max(0, t - f), W, Math.min(H, u + f) - Math.max(0, t - f));
+      }
     };
-    build();
-    addEventListener("resize", build);
-    if (reduced) { draw(0); addEventListener("scroll", () => draw(0), { passive: true }); return; }
-    const loop = (t) => { if (!document.hidden) draw(t); requestAnimationFrame(loop); };
+    size();
+    addEventListener("resize", size);
+    if (reduced) { v.addEventListener("loadeddata", draw); addEventListener("scroll", draw, { passive: true }); return; }
+    v.play().catch(() => {});
+    const loop = () => { if (!document.hidden) draw(); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
   }
 

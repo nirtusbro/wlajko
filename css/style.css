@@ -530,6 +530,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* the red haze behind a page: fixed, under everything, black at the edges */
 .pc-aura { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none;
   -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 45%, transparent 100%); }
+.pc-aura__src { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 /* the quote over a photo: a tall frame mid-screen, the photo darkened,
    the words in the middle, who said it near the foot */
 .pc-quote--photo { max-width: none; padding: 0; }
