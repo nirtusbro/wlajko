@@ -125,6 +125,8 @@ window.SITE = {
       heroLines: ["Till Death", "Do Us Part"],
       // the page as black as the rose photo, one piece with the hero
       pageBg: "#000",
+      // the red haze of the case video behind the page, clear of the 8 black block
+      aura: { not: ".pc-flow" },
       size: "big", shape: "rect", bg: "#2E00FF", fg: "#D1FF00",
       text: [
         "Weddings in the Balkans are all joy and celebration. Yet for many women, that is exactly when the violence in the relationship begins, and it can end in death. In the past five years, <strong>more than 700 women</strong> across the Balkans have been killed by gender-based violence, <strong>69% of them by current or former partners</strong>. And violence rarely starts with a blow. It starts with jealousy, possessiveness, isolation and control: early warning signs that are still too often mistaken for love.",
@@ -189,10 +191,9 @@ window.SITE = {
         { kind: "placeholder", label: "Kolaž" },
         // a collage rolling sideways, the width of the screen
         { kind: "strip", label: "Kolaž, rolna", items: [{ label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "1/1" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "1/1" }] },
-        // the closing quote over the photo of the one who said it, the
-        // words lettered as in the campaign
+        // the closing quote alone on the screen, lettered as in the campaign
         { kind: "quote", text: "Because love should never wear the colors of remorse.", by: "Nataša Pirc Musar, President of Slovenia",
-          img: "assets/img/td-quote.webp", byImg: "assets/img/td-quote-by.webp", photo: "", label: "Fotografija: Nataša Pirc Musar govori na otvaranju" }
+          img: "assets/img/td-quote.webp", byImg: "assets/img/td-quote-by.webp" }
       ]
     },
     {

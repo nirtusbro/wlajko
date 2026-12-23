@@ -622,7 +622,7 @@
       // two photos on their own, side by side on a black screen
       if (r.kind === "duo") return `<div class="pc-duo">${r.items.map((m) => `<figure style="aspect-ratio:${m.ratio || "4/5"}" data-reveal>${m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}</figure>`).join("")}</div>`;
       // a closing quote
-      if (r.kind === "quote" && r.img) return `<figure class="pc-quote pc-quote--photo" data-reveal><div class="pc-quote__frame">${r.photo ? `<img class="pc-quote__photo" src="${r.photo}" alt="" loading="lazy">` : `<span class="wk-small pc-quote__hold">${esc(r.label || "")}</span>`}<img class="pc-quote__words" src="${r.img}" alt="${esc(r.text)}"><img class="pc-quote__by" src="${r.byImg}" alt="${esc(r.by)}"></div></figure>`;
+      if (r.kind === "quote" && r.img) return `<figure class="pc-quote pc-quote--photo" data-reveal><div class="pc-quote__frame">${r.photo ? `<img class="pc-quote__photo" src="${r.photo}" alt="" loading="lazy">` : ""}<img class="pc-quote__words" src="${r.img}" alt="${esc(r.text)}"><img class="pc-quote__by" src="${r.byImg}" alt="${esc(r.by)}"></div></figure>`;
       if (r.kind === "quote") return `<blockquote class="pc-quote" data-reveal><p>${esc(r.text)}</p>${r.by ? `<footer class="wk-small">${esc(r.by)}</footer>` : ""}</blockquote>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`
@@ -686,6 +686,7 @@
     if (p.heroAnchor) heroAnchor(p.heroAnchor);
     document.querySelectorAll(".pc-sky").forEach(sky);
     document.querySelectorAll(".pc-flow").forEach(flow);
+    if (p.aura) aura(p.aura);
     // a clip that plays once: when most of it is on screen, from the start,
     // and it stays on its last frame (reduced motion: straight to the end)
     document.querySelectorAll("video[data-once]").forEach((v) => {
@@ -1126,6 +1127,82 @@
     addEventListener("scroll", place, { passive: true });
     addEventListener("resize", () => { size(); place(); });
     size(); place();
+  }
+
+  // a dark red haze behind the whole page, as in the case video's art
+  // direction: soft blots drift and sway, each at its own pace, spread
+  // down the page so it scrolls with it and no two screens look alike;
+  // black at the screen's edges, and gone where the page says (the 8 black
+  // block), fading out before it and back in after it. Drawn small and
+  // scaled up, which blurs it for nothing.
+  function aura(o) {
+    const cv = document.createElement("canvas");
+    cv.className = "pc-aura"; cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    const cx = cv.getContext("2d"), K = 10;
+    const col = o.color || "125, 8, 22";
+    let blots = [], W = 0, H = 0, page = 0;
+    // a seeded random, so the haze is the same on every visit
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const build = () => {
+      W = Math.ceil(innerWidth / K); H = Math.ceil(innerHeight / K);
+      cv.width = W; cv.height = H;
+      page = document.documentElement.scrollHeight;
+      seed = 7; blots = [];
+      // three or four blots for every half screen of page
+      for (let y = -innerHeight * .3; y < page + innerHeight * .3; y += innerHeight * .5) {
+        const n = 3 + (rnd() > .5 ? 1 : 0);
+        for (let i = 0; i < n; i++) blots.push({
+          x: rnd(), y: y + rnd() * innerHeight * .5,
+          r: .18 + rnd() * .26, a: .45 + rnd() * .55,
+          fx: .00004 + rnd() * .00008, fy: .00003 + rnd() * .00007, fr: .00005 + rnd() * .0001,
+          px: rnd() * 6.3, py: rnd() * 6.3, pr: rnd() * 6.3,
+          ax: .06 + rnd() * .1, ay: .05 + rnd() * .1,
+        });
+      }
+    };
+    const gaps = () => [...document.querySelectorAll(o.not || ".pc-flow")].map((e) => {
+      const b = e.getBoundingClientRect(); return [b.top + scrollY, b.bottom + scrollY];
+    });
+    const fade = innerHeight * .6;
+    const strength = (y, gs) => {
+      let k = 1;
+      for (const [a, b] of gs) {
+        if (y > a && y < b) return 0;
+        const d = y <= a ? a - y : y - b;
+        k = Math.min(k, Math.min(1, d / fade));
+      }
+      return k * k * (3 - 2 * k);
+    };
+    const draw = (t) => {
+      cx.globalCompositeOperation = "source-over";
+      cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H);
+      cx.globalCompositeOperation = "lighter";
+      const sy = scrollY, vh = innerHeight, gs = gaps();
+      for (const b of blots) {
+        const y = b.y + Math.sin(t * b.fy + b.py) * b.ay * vh;
+        const r = (b.r + Math.sin(t * b.fr + b.pr) * .05) * vh;
+        if (y + r < sy || y - r > sy + vh) continue;
+        // the haze's strength where the blot is on screen, so it thins
+        // as the 8 black block comes up and stays clear inside it
+        const k = strength(Math.min(Math.max(y, sy), sy + vh), gs) * Math.min(strength(sy, gs), strength(sy + vh, gs)) ** .5;
+        if (k <= 0) continue;
+        const x = (b.x + Math.sin(t * b.fx + b.px) * b.ax) * innerWidth;
+        const g = cx.createRadialGradient(x / K, (y - sy) / K, 0, x / K, (y - sy) / K, r / K);
+        g.addColorStop(0, `rgba(${col}, ${(.46 * b.a * k).toFixed(3)})`);
+        g.addColorStop(.55, `rgba(${col}, ${(.19 * b.a * k).toFixed(3)})`);
+        g.addColorStop(1, `rgba(${col}, 0)`);
+        cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+      }
+    };
+    build();
+    addEventListener("resize", build);
+    // the page grows as its pieces load and size themselves
+    setTimeout(build, 1500);
+    if (reduced) { draw(0); addEventListener("scroll", () => draw(0), { passive: true }); return; }
+    const loop = (t) => { if (!document.hidden) draw(t); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
   }
 
   /* ------------------------------------------------------------ helpers */
