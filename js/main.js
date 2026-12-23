@@ -597,9 +597,9 @@
       // quarter, a pair of visuals side by side on a colour
       // a sky one screen a segment, the clouds drifting across it
       // a block a whole screen, waiting for its material
-      if (r.kind === "placeholder") return `<div class="pc-hold${r.fit === "contain" ? " pc-hold--contain" : ""}${r.join ? " pc-hold--join" : ""}${r.over ? " pc-hold--over" : ""}" style="${[r.bg && `background:${r.bg}`, r.h && `height:${r.h}`, r.ratio && `height:auto;aspect-ratio:${r.ratio};max-height:100svh`, r.focus && `--focus:${r.focus}`].filter(Boolean).join(";")}" data-reveal>${r.video
+      if (r.kind === "placeholder") return `<div class="pc-hold${r.fit === "contain" ? " pc-hold--contain" : ""}${r.join ? " pc-hold--join" : ""}${r.over ? " pc-hold--over" : ""}${r.soft ? " pc-hold--soft" : ""}" style="${[r.bg && `background:${r.bg}`, r.h && `height:${r.h}`, r.ratio && `height:auto;aspect-ratio:${r.ratio};max-height:100svh`, r.focus && `--focus:${r.focus}`].filter(Boolean).join(";")}" data-reveal>${r.video
         ? `<video src="${r.video}"${r.poster ? ` poster="${r.poster}"` : ""}${r.once ? ' preload="auto" data-once' : " autoplay"} muted${r.loop ? " loop" : ""} playsinline aria-label="${esc(r.label || "")}"></video>`
-        : r.src ? `<img src="${r.src}" alt="">` : `<p class="wk-small">${esc(r.label || "Coming soon")}</p>`}</div>`;
+        : r.src ? `<img src="${r.src}" alt="${esc(r.alt || "")}">` : `<p class="wk-small">${esc(r.label || "Coming soon")}</p>`}</div>`;
       // flow: the screen holds still while the photos travel up through it,
       // one after another; the last one stops in the middle and the page
       // scrolls on
