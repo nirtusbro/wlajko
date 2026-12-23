@@ -619,6 +619,8 @@
         const tiles = (r.items || []).map((m) => `<figure style="aspect-ratio:${m.ratio || "4/5"}">${m.src ? `<img src="${m.src}" alt="" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}</figure>`).join("");
         return `<div class="pc-strip" aria-label="${esc(r.label || "")}"><div class="pc-strip__run">${tiles}${tiles}</div></div>`;
       }
+      // two photos on their own, side by side on a black screen
+      if (r.kind === "duo") return `<div class="pc-duo">${r.items.map((m) => `<figure style="aspect-ratio:${m.ratio || "4/5"}" data-reveal>${m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}</figure>`).join("")}</div>`;
       // a closing quote
       if (r.kind === "quote") return `<blockquote class="pc-quote" data-reveal><p>${esc(r.text)}</p>${r.by ? `<footer class="wk-small">${esc(r.by)}</footer>` : ""}</blockquote>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
@@ -1109,7 +1111,8 @@
       });
       const end = top[top.length - 1] + hs[hs.length - 1];
       run = through ? end + H : end - H;
-      el.style.height = `${H + Math.max(0, run)}px`;
+      // through: the screen stays held a moment after the last has gone
+      el.style.height = `${H + Math.max(0, run) + (through ? H * .3 : 0)}px`;
     };
     const place = () => {
       const b = el.getBoundingClientRect();

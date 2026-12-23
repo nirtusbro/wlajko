@@ -148,6 +148,10 @@ window.SITE = {
       // it (x = a nudge left or right, in % of the screen's width); the
       // last stops in the middle
       media: [
+        // a quote, alone on the screen, after the about
+        { kind: "quote", text: "Citat", by: "Ime, uloga" },
+        // the map of the Balkans, the NGOs that took part pinned on their cities
+        { kind: "placeholder", label: "Mapa Balkana sa NGO organizacijama" },
         // the line being written, a whole screen; it plays once, when it
         // comes into view, and stays on its last frame
         { kind: "placeholder", label: "Smrt, death, in the languages of the region, written by hand, ending in Till death do us part", video: "assets/img/td-ispis.mp4", once: true, h: "54svh", focus: "50% 46%", over: true, bg: "#000" },
@@ -170,24 +174,22 @@ window.SITE = {
           { src: "assets/img/td-06.webp", ratio: "1800/1201", x: 9, s: 1.12, alt: "A bride in a black wedding dress, the veil caught by the wind, by a stone colonnade" },
           { src: "assets/img/td-15.webp", ratio: "1800/1201", x: -10, s: 1.1, alt: "A woman under a black tulle veil on an empty city street" },
           { src: "assets/img/td-05.webp", ratio: "1201/1800", x: 12, alt: "A bride in a black wedding dress and a long veil walking down a staircase" },
-          { src: "assets/img/td-07.webp", ratio: "1800/1012", x: 0, s: 1.4, g: .05, near: true, alt: "A bride in a black wedding dress with a bouquet on an empty stone square" }
+          { src: "assets/img/td-07.webp", ratio: "1800/1012", x: 0, s: 1.4, g: .14, near: true, alt: "A bride in a black wedding dress with a bouquet on an empty stone square" }
         ] },
-        { kind: "frame", label: "TVC", video: "assets/img/td-tvc.mp4", poster: "assets/img/td-tvc.jpg" },
-        // a press piece
-        { kind: "slot", label: "PR objava", ratio: "4/3", w: "52vw" },
         // two clips on phone screens
         { kind: "handsets", items: [{ label: "Video 1" }, { label: "Video 2" }] },
         // the case video, red corners round it
         { kind: "frame", corners: true, label: "Case video" },
         // a collage, a whole screen
         { kind: "placeholder", label: "Kolaž" },
-        // two phones, then three, then a collage
-        { kind: "handsets", items: [{ label: "Ekran 1" }, { label: "Ekran 2" }] },
+        // two photos on their own
+        { kind: "duo", items: [{ label: "Fotografija 1" }, { label: "Fotografija 2" }] },
+        // three phones
         { kind: "handsets", items: [{ label: "Ekran 1" }, { label: "Ekran 2" }, { label: "Ekran 3" }] },
         { kind: "placeholder", label: "Kolaž" },
-        // a collage running sideways
-        { kind: "strip", label: "Kolaž, traka", items: [{ label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "1/1" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "1/1" }] },
-        // the closing quote
+        // a collage rolling sideways, the width of the screen
+        { kind: "strip", label: "Kolaž, rolna", items: [{ label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "1/1" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "1/1" }] },
+        // the closing quote, alone on the screen
         { kind: "quote", text: "Citat", by: "Ime, uloga" }
       ]
     },
