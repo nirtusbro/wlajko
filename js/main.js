@@ -597,21 +597,23 @@
       // quarter, a pair of visuals side by side on a colour
       // a sky one screen a segment, the clouds drifting across it
       // a block a whole screen, waiting for its material
-      if (r.kind === "placeholder") return `<div class="pc-hold${r.fit === "contain" ? " pc-hold--contain" : ""}${r.join ? " pc-hold--join" : ""}${r.over ? " pc-hold--over" : ""}${r.cut ? " pc-hold--cut" : ""}${r.headline ? " pc-hold--headline" : ""}" style="${[r.bg && `background:${r.bg}`, r.h && `height:${r.h}`, r.ratio && `height:auto;aspect-ratio:${r.ratio};max-height:100svh`, r.focus && `--focus:${r.focus}`].filter(Boolean).join(";")}" data-reveal>${r.video
+      if (r.kind === "placeholder") return `<div class="pc-hold${r.fit === "contain" ? " pc-hold--contain" : ""}${r.join ? " pc-hold--join" : ""}${r.over ? " pc-hold--over" : ""}${r.cut ? " pc-hold--cut" : ""}${r.headline ? " pc-hold--headline" : ""}${r.lead ? " pc-hold--lead" : ""}" style="${[r.bg && `background:${r.bg}`, r.h && `height:${r.h}`, r.ratio && `height:auto;aspect-ratio:${r.ratio};max-height:100svh`, r.focus && `--focus:${r.focus}`].filter(Boolean).join(";")}" data-reveal>${r.video
         ? `<video src="${r.video}"${r.poster ? ` poster="${r.poster}"` : ""}${r.once ? ' preload="auto" data-once' : " autoplay"} muted${r.loop ? " loop" : ""} playsinline aria-label="${esc(r.label || "")}"></video>`
         : r.src ? `<img src="${r.src}" alt="${esc(r.alt || "")}">` : `<p class="wk-small">${esc(r.label || "Coming soon")}</p>`}</div>`;
       // flow: the screen holds still while the photos travel up through it,
       // one after another; the last one stops in the middle and the page
       // scrolls on
       // a screen held in a red [ ], as wide as the corners of the mark
-      if (r.kind === "frame") return `<div class="pc-frame${r.corners ? " pc-frame--corners" : ""}" data-reveal><div class="pc-frame__box">${r.corners ? "<i></i><i></i><i></i><i></i>" : ""}<div class="pc-frame__screen">${r.video
+      if (r.kind === "frame") return `<div class="pc-frame${r.corners ? " pc-frame--corners" : ""}" data-reveal><div class="pc-frame__box">${r.corners ? "<i></i><i></i><i></i><i></i>" : ""}<div class="pc-frame__screen">${r.youtube
+        ? `<iframe src="https://www.youtube-nocookie.com/embed/${r.youtube}?rel=0&modestbranding=1&playsinline=1" title="${esc(r.label || "Video")}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+        : r.video
         ? `<video src="${r.video}" controls playsinline${r.poster ? ` poster="${r.poster}"` : ""}></video>`
         : `<p class="wk-small">${esc(r.label || "Video")}</p>`}</div></div></div>`;
       // phones in a row, as in the social posts: notch, status bar, a clip
       // or an empty screen with its label
       // sync: the clips start together and start over together, so their
       // thirds and their lines of text land at the same moment
-      if (r.kind === "handsets") return `<div class="pc-sets${r.sync ? " pc-sets--sync" : ""}${r.bare ? " pc-sets--bare" : ""}${r.corners ? " pc-sets--corners" : ""}" style="--n:${r.items.length}">${r.corners ? '<div class="pc-sets__box"><i></i><i></i><i></i><i></i>' : ""}${r.items.map((m) => `<figure class="pc-set${m.fit === "contain" ? " pc-set--contain" : ""}" data-reveal>${m.video
+      if (r.kind === "handsets") return `<div class="pc-sets${r.sync ? " pc-sets--sync" : ""}${r.bare ? " pc-sets--bare" : ""}${r.corners ? " pc-sets--corners" : ""}" style="--n:${r.items.length}">${r.corners ? '<div class="pc-sets__box"><i></i><i></i><i></i><i></i>' : ""}${r.items.map((m) => `<figure class="pc-set${m.fit === "contain" ? " pc-set--contain" : ""}"${m.bg ? ` style="background:${m.bg};--ink:${m.ink || "#fff"}"` : ""} data-reveal>${m.video
         ? `<video src="${m.video}"${r.sync ? ' preload="auto"' : " autoplay loop"} muted playsinline${m.poster ? ` poster="${m.poster}"` : ""}></video>`
         : m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}${r.bare ? "" : `<span class="pc-set__notch" aria-hidden="true"></span>${PHONE_BAR.replace("9:45", "08:52")}`}</figure>`).join("")}${r.corners ? "</div>" : ""}</div>`;
       // one piece in the middle of a black screen (a press clipping)

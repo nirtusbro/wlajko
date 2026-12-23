@@ -156,7 +156,7 @@ window.SITE = {
       // last stops in the middle
       media: [
         // a quote, alone on the screen, after the about
-        { kind: "placeholder", headline: true, src: "assets/img/td-headline.webp", alt: "“The region united in the fight against femicide.” N1" },
+        { kind: "placeholder", headline: true, lead: true, src: "assets/img/td-headline.webp", alt: "“The region united in the fight against femicide.” N1" },
         // the map of the Balkans, the NGOs that took part pinned on their cities
         { kind: "placeholder", cut: true, src: "assets/img/td-map.webp", alt: "Map of the Balkans with the women's organisations that took part: Ljubljana, Zagreb, Belgrade, Sarajevo, Podgorica, Tirana, Skopje and Sofia" },
         // the line being written, a whole screen; it plays once, when it
@@ -189,13 +189,18 @@ window.SITE = {
           { video: "assets/img/td-phone-2.mp4", poster: "assets/img/td-phone-2.jpg" },
         ] },
         // the case video, red corners round it
-        { kind: "frame", corners: true, label: "Case video" },
+        { kind: "placeholder", headline: true, label: "Novinski naslov" },
+        { kind: "frame", corners: true, youtube: "3vQ9FghP8xM", label: "Till Death Do Us Part, case video" },
         // a collage, a whole screen
         { kind: "placeholder", label: "Kolaž" },
         // two photos on their own
         { kind: "duo", items: [{ label: "Fotografija 1" }, { label: "Fotografija 2" }] },
         // three phones
-        { kind: "handsets", items: [{ label: "Ekran 1" }, { label: "Ekran 2" }, { label: "Ekran 3" }] },
+        { kind: "handsets", items: [
+          { src: "assets/img/td-post-1.webp", alt: "Over 27k cases of domestic violence reported each year", fit: "contain", bg: "#1D1D1B" },
+          { src: "assets/img/td-post-2.webp", alt: "Over 69% of femicides are committed by intimate partners", fit: "contain", bg: "#D4C8BE", ink: "#1D1D1B" },
+          { src: "assets/img/td-post-3.webp", alt: "In nearly 50% of cases, previous violence wasn’t reported", fit: "contain", bg: "#710014" },
+        ] },
         { kind: "placeholder", label: "Kolaž" },
         // a collage rolling sideways, the width of the screen
         { kind: "strip", label: "Kolaž, rolna", items: [{ label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "1/1" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "1/1" }] },

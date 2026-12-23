@@ -477,9 +477,12 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-hold--headline { background: transparent; outline: 1px dashed rgba(255,255,255,.18); outline-offset: -6vw; }
 .pc-hold--headline:has(> img) { outline: 0; }
 .pc-hold--headline > img { width: min(72vw, 1200px); height: auto; }
+/* the headline that opens the page sits low, so the map comes close under it */
+.pc-hold--headline.pc-hold--lead { height: 74svh; align-items: end; padding-bottom: 7svh; }
+.pc-hold--cut { height: auto; padding: 2svh 0 10svh; }
 /* cut: a picture cut to its own outline, standing on the page */
 .pc-hold--cut { background: transparent; }
-.pc-hold--cut > img { width: 86%; height: auto; max-height: 88%; object-fit: contain; }
+.pc-hold--cut > img { width: 86%; height: auto; max-height: 86svh; object-fit: contain; }
 .pc-hold--contain > img, .pc-hold--contain > video { object-fit: contain; }
 /* flow: a sticky stage the photos travel up through (flow(), main.js) */
 .pc-flow { position: relative; width: calc(var(--vw, 1vw) * 100); margin: 0 0 0 calc(50% - var(--vw, 1vw) * 50); height: calc(100svh + (var(--n) - 1) * 60svh); }
@@ -527,7 +530,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-sets--corners .pc-set { --h: min(74svh, calc((var(--vw, 1vw) * 76 - (var(--n) - 1) * 2.2vw) / var(--n) / .5625)); }
 /* contain: the whole frame of the clip on screen, black above and below */
 .pc-set--contain { background: #000; }
-.pc-set--contain > video { object-fit: contain; }
+.pc-set--contain > video, .pc-set--contain > img { object-fit: contain; }
 .pc-set__notch { position: absolute; top: 0; left: 50%; width: 42%; height: 7.6cqi; transform: translateX(-50%); background: #000; border-radius: 0 0 5cqi 5cqi; }
 .pc-set .pc-phone__bar { padding: 2.6cqi 7cqi 0 7.5cqi; font-size: 4cqi; }
 /* a press clipping in the middle of a black screen */
@@ -566,6 +569,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-quote__by { position: absolute; left: 50%; top: 90%; width: 34%; transform: translate(-50%, -50%); }
 .pc-quote > footer { margin-top: 1.6em; opacity: .7; }
 .pc-frame__screen > video { width: 100%; height: 100%; object-fit: cover; }
+.pc-frame__screen > iframe { width: 100%; height: 100%; border: 0; display: block; }
 .pc-flow__center { position: absolute; left: 50%; top: 50%; margin: 0; width: min(62vw, calc(64svh * var(--r))); aspect-ratio: var(--r); transform: translate(-50%, -50%); }
 .pc-flow__center > img { display: block; width: 100%; height: 100%; }
 .pc-flow__pic { position: absolute; left: 50%; top: 50%; margin: 0; height: min(58svh, calc(var(--vw, 1vw) * 46 / var(--r))); aspect-ratio: var(--r); will-change: transform; }
@@ -596,7 +600,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-row--phones { --ph: min(calc(72svh * 9 / 16), calc((100vw - 2 * var(--pad) - 3 * clamp(24px, 3vw, 56px)) / 4)); grid-template-columns: repeat(4, var(--ph)); column-gap: clamp(24px, 3vw, 56px); justify-content: center; }
 .pc-row--phones .pc-media { aspect-ratio: 9 / 16; position: relative; container-type: inline-size; border-radius: 11% / 6.2%; background: #111; }
 .pc-row--phones .pc-media:hover img { transform: none; }
-.pc-phone__bar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 4.2cqi 8cqi 0 9cqi; color: #fff; font: 600 4.4cqi/1 -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: .01em; }
+.pc-phone__bar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 4.2cqi 8cqi 0 9cqi; color: var(--ink, #fff); font: 600 4.4cqi/1 -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: .01em; }
 .pc-phone__bar svg { width: 15cqi; height: auto; fill: currentColor; }
 .pc-phone__bar svg rect:last-child { fill: currentColor; }
 .pc-phone__home { position: absolute; left: 50%; bottom: 2.4cqi; width: 36cqi; height: 1.3cqi; margin-left: -18cqi; border-radius: 1cqi; background: #fff; }
