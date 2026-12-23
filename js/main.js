@@ -622,6 +622,7 @@
       // two photos on their own, side by side on a black screen
       if (r.kind === "duo") return `<div class="pc-duo">${r.items.map((m) => `<figure style="aspect-ratio:${m.ratio || "4/5"}" data-reveal>${m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}</figure>`).join("")}</div>`;
       // a closing quote
+      if (r.kind === "quote" && r.img) return `<figure class="pc-quote pc-quote--photo" data-reveal><div class="pc-quote__frame">${r.photo ? `<img class="pc-quote__photo" src="${r.photo}" alt="" loading="lazy">` : `<span class="wk-small pc-quote__hold">${esc(r.label || "")}</span>`}<img class="pc-quote__words" src="${r.img}" alt="${esc(r.text)}"><img class="pc-quote__by" src="${r.byImg}" alt="${esc(r.by)}"></div></figure>`;
       if (r.kind === "quote") return `<blockquote class="pc-quote" data-reveal><p>${esc(r.text)}</p>${r.by ? `<footer class="wk-small">${esc(r.by)}</footer>` : ""}</blockquote>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`

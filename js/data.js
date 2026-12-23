@@ -189,8 +189,10 @@ window.SITE = {
         { kind: "placeholder", label: "Kolaž" },
         // a collage rolling sideways, the width of the screen
         { kind: "strip", label: "Kolaž, rolna", items: [{ label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "1/1" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "4/5" }, { label: "Kolaž", ratio: "3/2" }, { label: "Kolaž", ratio: "1/1" }] },
-        // the closing quote, alone on the screen
-        { kind: "quote", text: "Citat", by: "Ime, uloga" }
+        // the closing quote over the photo of the one who said it, the
+        // words lettered as in the campaign
+        { kind: "quote", text: "Because love should never wear the colors of remorse.", by: "Nataša Pirc Musar, President of Slovenia",
+          img: "assets/img/td-quote.webp", byImg: "assets/img/td-quote-by.webp", photo: "", label: "Fotografija: Nataša Pirc Musar govori na otvaranju" }
       ]
     },
     {
