@@ -191,11 +191,6 @@ window.SITE = {
         // the case video, red corners round it
         { kind: "placeholder", headline: true, src: "assets/img/td-headline-2.webp", alt: "“Have you spotted the mysterious woman in a black wedding dress on the streets of Belgrade?” Nedeljnik" },
         { kind: "frame", corners: true, youtube: "3vQ9FghP8xM", label: "Till Death Do Us Part, case video" },
-        // two cards from the campaign, one under the other
-        { kind: "cards", items: [
-          { src: "assets/img/td-card-1.webp", alt: "More than 120 children have been left without their mother" },
-          { src: "assets/img/td-card-2.webp", alt: "Your reaction can save a life" },
-        ] },
         // a collage, a whole screen
         // the Belgrade Fashion Week collage, on its grid of red brackets;
         // the strips over and under the middle frame may run past their edge
@@ -212,6 +207,11 @@ window.SITE = {
           // right: over and under
           { r: [1515, 45, 1875, 425], src: "assets/img/td-bfw-2.webp", pos: "50% 40%", alt: "A woman in a black satin gown on the runway holding a sign: Dok nas smrt ne rastavi" },
           { r: [1515, 495, 1875, 1035], video: "assets/img/td-bfw-6.mp4", poster: "assets/img/td-bfw-6.jpg", pos: "50% 55%", alt: "The audience under a red vault, phones raised to the runway" },
+        ] },
+        // two cards from the campaign, one under the other
+        { kind: "cards", items: [
+          { src: "assets/img/td-card-1.webp", alt: "More than 120 children have been left without their mother" },
+          { src: "assets/img/td-card-2.webp", alt: "Your reaction can save a life" },
         ] },
         // two photos on their own
         { kind: "duo", items: [{ label: "Fotografija 1" }, { label: "Fotografija 2" }] },
