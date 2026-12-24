@@ -48,3 +48,8 @@ When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in 
 - A photograph is treated once, whole, from its untouched source (kept in a `src/` folder); each piece cut from it then takes the treated pixels under its own alpha, at its place in the source. That keeps a photo and its cutout identical in grade, grain and softness, so put the cutout back and the photo is whole again. Never treat a cutout on its own.
 - A new photograph: put the source (and the alpha of each piece, with its x, y in the source) in `src/`, add it to the manifest, run the script, use the `-analog` files with `class="analog-photo"`. The class adds no filter: the site's shadows stay as the light system makes them.
 - Not treated: the mat and grid, type, nav, crumbs, the product render (hero biscuits), the KV prints, UI, shadows.
+
+## Billboard
+
+- `css/plazma/billboard/`: `photo.webp` (the golden-hour photo with the billboard's hole), `billboard.webp` (the billboard cut out of it, from the rectangle 382,224,816,800 of the photo) and `billboard.css`, loaded after `city.css`. The markup is the `billboard` row in `renderProject`, after the citylight in `js/data.js`.
+- Photo on top, cutout under it, at every width; all coordinates scale together. Both pictures come with the analog treatment already in them: don't run them through `tools/analog` again. Shadows from `billboard.css`; no automatic cast, no animation.

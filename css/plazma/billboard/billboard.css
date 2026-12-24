@@ -1,0 +1,5 @@
+.pl-bb{position:relative;isolation:isolate;container-type:inline-size;width:100%;max-width:1800px;aspect-ratio:1800/2240;margin:auto;background:transparent}
+.pl-bb img[data-cast]{position:absolute;display:block;height:auto;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;filter:none}
+.pl-bb .bb-bits{left:88.88889%;top:41.60714%;width:8.38889%}
+.pl-bb img.bb-photo{left:calc(13200% / 1800);top:calc(10500% / 2240);width:calc(153600% / 1800);filter:drop-shadow(1px 1.73px 1.5px #2c000467)}
+.pl-bb img.bb-sign{left:calc(51400% / 1800);top:calc(125000% / 2240);width:calc(81600% / 1800);filter:drop-shadow(2cqw 3.4641cqw .7222cqw #270009d4)}

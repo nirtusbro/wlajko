@@ -678,6 +678,14 @@
       // casting as a title
       // crumbs in the title's own shadow (tcrumbs, in % of the lettering)
       if (r.kind === "line") return `<div class="pc-on">${bits(r)}<div class="pc-tc pc-tc--line">${(r.tcrumbs || []).map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:${c.x}%;top:${c.y}%"></span>`).join("")}<h2 class="pc-title pc-title--lines pc-line">${r.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</h2></div></div>`;
+      // the billboard, still (css/plazma/billboard): the photo with the hole
+      // the billboard left (the mat shows through), the billboard cut out
+      // under it, crumbs 06 beside. Shadows and the analog grain come with it
+      if (r.kind === "billboard") return `<section class="pl-bb" aria-label="Plazma billboard">
+        <img data-cast="none" class="bb-bits" src="css/plazma/crumbs/crumbs-06.png?v=2" alt="">
+        <img data-cast="none" class="bb-photo analog-photo" src="css/plazma/billboard/photo.webp" alt="Fotografija u zlatni sat sa otvorom u obliku bilborda.">
+        <img data-cast="none" class="bb-sign analog-photo" src="css/plazma/billboard/billboard.webp" alt="Plazma — All you need! is a crumb of patience…">
+      </section>`;
       if (r.kind === "space") return `<div class="pc-space pc-on" style="height:${r.h}" aria-hidden="true">${bits(r)}</div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`
