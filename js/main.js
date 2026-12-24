@@ -1154,21 +1154,26 @@
         o.likeAt = at + .2;
         return o;
       }) }));
-      // a screen (its frames and one gap; all four are the same width, so
-      // together they make one even strip), the beat between one frame
-      // leaving and the next, the rest once a screen is in, the creep (units
-      // a second) and where it starts, so it runs from a little right of the
-      // place to a little left of it
-      const P = 1844, BEAT = .055, HOLD = 4.4, K = 10, B = 30;
+      // the four screens are one strip, the same width each (P: 1812 of
+      // frames and a gap that keeps the next one just out of sight while
+      // this one rests), going round for ever. Each cycle the whole strip is pulled
+      // one screen to the left; between pulls it keeps gliding slowly on, so
+      // it never stops: the pull takes over from the glide and gives way to
+      // it again. The frames go one beat apart, column by column, top to
+      // bottom, the leaving screen's first and the coming one right behind
+      const P = 1992, BEAT = .055, TC = 9, K = 6, B = 27;
       // the pull, measured off the reference film: a slow gathering, a hard
       // pull through the middle, then a long glide to rest, no recoil
       const T = 3.6, LUT = [0,.0032,.009,.0179,.0306,.0484,.0731,.1069,.1545,.2245,.3249,.4406,.5397,.6166,.6765,.7249,.7644,.7975,.8258,.8502,.8712,.8893,.9051,.9189,.9311,.9417,.9514,.9597,.9668,.9731,.9784,.983,.987,.9902,.9929,.9952,.9971,.9984,.9993,.9998,1];
       const curve = (u) => { const q = Math.min(1, Math.max(0, u / T)) * 40, k = Math.min(39, Math.floor(q)); return LUT[k] + (LUT[k + 1] - LUT[k]) * (q - k); };
-      // frames go column by column, top to bottom in each: one beat apart
-      scr.forEach((sc) => sc.fr.sort((p, q) => p.x - q.x || p.y - q.y));
-      const creep = (u) => (u > 0 ? K * (u - (1 - Math.exp(-u / .8)) * .8) : 0);
-      const show = (s, on) => { s.g.style.display = on ? "" : "none"; };
+      const speed = (u) => (curve(u + .02) - curve(u - .02)) / .04 / 1.15;
+      const PULL = P - K * TC;
+      scr.forEach((sc) => {
+        sc.fr.sort((p, q) => p.x - q.x || p.y - q.y);
+        sc.fr.forEach((o) => { const r = o.f.querySelector("rect"); o.w = +r.getAttribute("width") + 2; o.h = +r.getAttribute("height") + 2; });
+      });
       const clear = (s) => s.fr.forEach((o) => {
+        o.typeAt = -1;
         o.plan.forEach((p) => { if (p.t) p.t.textContent = p.at < 0 ? p.t.dataset.t : ""; else p.e.classList.toggle("is-on", p.at < 0); });
         o.like.forEach((e) => e.classList.remove("is-on"));
       });
@@ -1176,7 +1181,11 @@
         o.plan.forEach((p) => { if (p.t) p.t.textContent = p.t.dataset.t; else p.e.classList.add("is-on"); });
         o.like.forEach((e) => e.classList.add("is-on"));
       });
-      const place = (o, dx) => o.f.setAttribute("transform", `translate(${(o.x + dx).toFixed(2)} ${o.y})`);
+      // a frame shrinks a touch while it is pulled hardest, as if it lifts
+      const place = (o, dx, v) => {
+        const k = 1 - .035 * Math.min(1, v);
+        o.f.setAttribute("transform", `translate(${(o.x + dx + o.w * (1 - k) / 2).toFixed(2)} ${(o.y + o.h * (1 - k) / 2).toFixed(2)})${k < .9995 ? ` scale(${k.toFixed(4)})` : ""}`);
+      };
       const type = (o, u) => {
         o.plan.forEach((p) => {
           if (p.at < 0) return;
@@ -1187,40 +1196,40 @@
         });
         o.like.forEach((e) => e.classList.toggle("is-on", u >= o.likeAt));
       };
-      scr.forEach((s) => { clear(s); show(s, false); });
+      // the strip runs the full width of the page and fades out at its edges
+      const svgEl = el.querySelector("svg");
+      const fit = () => {
+        const pw = el.clientWidth || innerWidth, h = Math.min(innerHeight * .9, pw * 940 / 2072), vw = pw * 940 / h;
+        svgEl.setAttribute("viewBox", `${(922 - vw / 2).toFixed(1)} 0 ${vw.toFixed(1)} 940`);
+        svgEl.style.height = `${h}px`;
+      };
+      fit(); addEventListener("resize", fit);
+      scr.forEach(clear);
+      const N = scr.length;
       if (reduced) {
         let i = 0;
-        const step = () => { scr.forEach((s, k) => show(s, k === i)); full(scr[i]); i = (i + 1) % scr.length; };
+        const step = () => { scr.forEach((s, k) => { s.g.style.display = k === i ? "" : "none"; }); full(scr[i]); scr[i].fr.forEach((o) => place(o, 0, 0)); i = (i + 1) % N; };
         step(); setInterval(step, 8000);
         return;
       }
-      // from the moment the page opens: the first screen already in place
-      let a = -1, b = 0, clock = 0, last = performance.now(), lag = 0;
-      let t0 = -(T + scr[0].fr.length * BEAT);
-      show(scr[0], true);
-      scr[0].fr.forEach((o) => { o.typeAt = -1; });
+      // where each screen sits this cycle: -1 just gone, 0 leaving, 1 coming,
+      // 2 next after; the first screen starts already in, being typed
+      let cur = N - 1, clock = 0, last = performance.now(), t0 = -(T + 1.5);
       const tick = (now) => {
         clock += Math.min(.1, (now - last) / 1000); last = now;
-        const t = clock - t0, na = a >= 0 ? scr[a].fr.length : 0;
-        // the leaving screen, frame by frame, one beat apart
-        if (a >= 0) scr[a].fr.forEach((o, i) => place(o, B - o.lag - P * curve(t - i * BEAT)));
-        // the coming one right behind it, as one strip, a frame's gap on
-        scr[b].fr.forEach((o, i) => {
-          const d = (na + i) * BEAT;
-          o.arr = t0 + d + T * .55;
-          const c = curve(t - d);
-          place(o, B + (P - lag) * (1 - c) - creep(clock - o.arr));
-          if (o.typeAt < 0 && t - d > T * .6) o.typeAt = clock;
-          if (o.typeAt >= 0) type(o, clock - o.typeAt);
-        });
-        const spread = (na + scr[b].fr.length) * BEAT;
-        if (a >= 0 && t > na * BEAT + T) { show(scr[a], false); clear(scr[a]); a = -1; }
-        if (t > spread + T * .6 + HOLD) {
-          a = b; b = (b + 1) % scr.length; t0 = clock;
-          scr[a].fr.forEach((o) => { o.lag = creep(clock - o.arr); });
-          lag = scr[a].fr[scr[a].fr.length - 1].lag;
-          show(scr[b], true);
-          scr[b].fr.forEach((o) => { o.typeAt = -1; place(o, B + P - lag); });
+        let t = clock - t0;
+        if (t >= TC) { t0 += TC; t -= TC; cur = (cur + 1) % N; scr[(cur + 2) % N] && clear(scr[(cur + 2) % N]); }
+        let rank = 0;
+        for (let r = -1; r <= 2; r++) {
+          const s = scr[(cur + r + N) % N];
+          s.fr.forEach((o) => {
+            const d = r < 0 ? 0 : rank++ * BEAT;
+            place(o, r * P + B - K * t - PULL * curve(t - d), speed(t - d));
+            if (r === 1) {
+              if (o.typeAt < 0 && t - d > T * .6) o.typeAt = clock;
+              if (o.typeAt >= 0) type(o, clock - o.typeAt);
+            }
+          });
         }
         requestAnimationFrame(tick);
       };
