@@ -681,7 +681,7 @@
       // the billboard, still (css/plazma/billboard): the photo with the hole
       // the billboard left (the mat shows through), the billboard cut out
       // under it, crumbs 06 beside. Shadows and the analog grain come with it
-      if (r.kind === "billboard") return `<section class="pl-bb" aria-label="Plazma billboard">
+      if (r.kind === "billboard") return `<section class="pl-bb" aria-label="Plazma billboard">${(r.inCrumbs || []).map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:${c.x}%;top:${c.y}%"></span>`).join("")}
         <img data-cast="none" class="bb-bits" src="css/plazma/crumbs/crumbs-06.png?v=2" alt="">
         <img data-cast="none" class="bb-photo analog-photo" src="css/plazma/billboard/photo.webp?v=4" alt="Fotografija u zlatni sat sa otvorom u obliku bilborda.">
         <img data-cast="none" class="bb-sign analog-photo" src="css/plazma/billboard/billboard.webp?v=4" alt="Plazma — All you need! is a crumb of patience…">
