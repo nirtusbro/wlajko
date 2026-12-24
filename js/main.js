@@ -651,13 +651,15 @@
       if (r.kind === "quote" && r.img) return `<figure class="pc-quote pc-quote--photo" data-reveal><div class="pc-quote__frame">${r.photo ? `<img class="pc-quote__photo" src="${r.photo}" alt="" loading="lazy">` : ""}<img class="pc-quote__words" src="${r.img}" alt="${esc(r.text)}"><img class="pc-quote__by" src="${r.byImg}" alt="${esc(r.by)}"></div></figure>`;
       if (r.kind === "quote") return `<blockquote class="pc-quote" data-reveal><p>${esc(r.text)}</p>${r.by ? `<footer class="wk-small">${esc(r.by)}</footer>` : ""}</blockquote>`;
       // empty room on the page's own ground, as tall as it says
+      // crumbs laid on the mat round a row, each at its place in % of the row
+      const bits = (r) => (r.crumbs || []).map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:${c.x}%;top:${c.y}%"></span>`).join("");
       // crumbs scattered by hand over a stretch of the mat (each a layout
       // from css/plazma/crumbs, at its place in % of the stretch)
       if (r.kind === "crumbs") return `<div class="pc-scatter" style="height:${r.h}" aria-hidden="true">${r.items.map((c) => `<span data-crumbs="${c.n}" style="left:${c.x}%;top:${c.y}%"></span>`).join("")}</div>`;
       // the key visual, still (css/plazma/kv): the crumb contour of the missing
       // biscuit (it lies on the mat, no cast) and the lines printed over it,
       // each with the one title shadow of kv-static.css
-      if (r.kind === "kv") return `<section class="pl-still" aria-label="Plazma – Mrvica strpljenja"><div class="kv-art">
+      if (r.kind === "kv") return `<section class="pl-still pc-on" aria-label="Plazma – Mrvica strpljenja">${bits(r)}<div class="kv-art">
         <img class="kv-contour" src="css/plazma/kv/contour.webp" data-cast="none" alt="Kontura Plazma keksa od mrvica">
         ${[["sve.png", "Sve što ti treba!", 11.363636363636363, 31.166666666666668], ["mrvica.png", "je mrvica strpljenja...", 23.90909090909091, 58.833333333333336], ["uskoro.png", "Vidimo se uskoro!", 81.81818181818181, 46.666666666666664, 50], ["plazma.png", "Plazma", 92.0909090909091, 18.25, 50]]
           // up: lifted by a few px, a little under half a cell of the 120 px grid
@@ -666,14 +668,14 @@
       // the citylight, still (css/plazma/city): the street photo with the
       // hole the citylight left (the mat shows through it), the citylight
       // itself beside it, and crumbs 06 under the photo. Shadows from city.css
-      if (r.kind === "city") return `<section class="pl-city" aria-label="Plazma Citylight">
+      if (r.kind === "city") return `${r.crumbs ? `<div class="pc-on pc-on--flat">${bits(r)}</div>` : ""}<section class="pl-city" aria-label="Plazma Citylight">
         <img class="pl-bits" data-cast="none" src="css/plazma/crumbs/crumbs-06.png?v=2" alt="">
         <div class="pl-street"><img data-cast="none" src="css/plazma/city/street.webp" alt="Fotografija ulice sa otvorom u obliku citylighta uz stablo."></div>
         <img class="pl-sign" data-cast="none" src="css/plazma/city/citylight.webp" alt="Plazma — All you need! is a crumb of patience…">
       </section>`;
       // a big written line, in the face, size and white of the project title,
       // casting as a title
-      if (r.kind === "line") return `<h2 class="pc-title pc-title--lines pc-line">${r.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</h2>`;
+      if (r.kind === "line") return `<div class="pc-on">${bits(r)}<h2 class="pc-title pc-title--lines pc-line">${r.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</h2></div>`;
       if (r.kind === "space") return `<div class="pc-space" style="height:${r.h}" aria-hidden="true"></div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`

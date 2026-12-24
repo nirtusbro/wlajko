@@ -1001,3 +1001,6 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 /* its crumbs moved right, off the photo's edge, onto the open mat */
 .plazma-light .pl-city .pl-bits { left: 52%; }
 @media (max-width: 700px) and (orientation: portrait) { .plazma-light .pl-city .pl-bits { left: 83%; } }
+/* rows with crumbs laid round them */
+.pc-on { position: relative; }
+.pc-on--flat { height: 0; }
