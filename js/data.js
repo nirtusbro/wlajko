@@ -320,6 +320,10 @@ window.SITE = {
       heroFg: "#fff", heroDark: true,
       // the title in the hero, line by line
       heroLines: ["The Crumb", "of Patience"],
+      // the two biscuits hover over the mat, low in the hero, reaching into the About block
+      heroObject: { src: "assets/img/cp-hero-plazma.webp", alt: "Two Plazma biscuits, one across the other" },
+      // the About text as if on a clear foil over the mat
+      foil: true,
       size: "big", shape: "arch", bg: "#FEC5E8", fg: "#013A17",
       text: [
         "When a fire at the Bambi factory brought production to a halt, our task was to find the best possible way to break the news to an entire country. Serbia was about to face something it had never quite imagined. <strong>Life without Plazma.</strong>",

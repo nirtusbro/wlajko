@@ -691,14 +691,15 @@
 
     $("#app").innerHTML = `
       ${nav(heroDark ? "light" : "")}
-      <header class="pc-hero${onImage ? " pc-hero--image" : ""}" style="background:${p.pageBg ? "transparent" : p.bg};color:${onImage || p.heroFg ? (p.heroFg || "var(--paper)") : p.fg}">
+      <header class="pc-hero${onImage ? " pc-hero--image" : ""}${p.heroObject ? " pc-hero--object" : ""}" style="background:${p.pageBg ? "transparent" : p.bg};color:${onImage || p.heroFg ? (p.heroFg || "var(--paper)") : p.fg}">
         ${p.heroVideo ? `<video src="${p.heroVideo}" poster="${p.hero}" autoplay muted loop playsinline aria-label="${esc(p.client)} — ${esc(p.title)}"></video>` : onImage ? `<img src="${p.hero}" alt="${esc(p.client)} — ${esc(p.title)}">` : ""}
+        ${p.heroObject ? `<div class="pc-hover" aria-hidden="false"><img class="pc-hover__shadow" src="${p.heroObject.src}" alt="" aria-hidden="true"><img class="pc-hover__obj" src="${p.heroObject.src}" alt="${esc(p.heroObject.alt || "")}"></div>` : ""}
         <div class="pc-hero__text">
           <h1 class="pc-title${p.heroLines ? " pc-title--lines" : ""}">${p.heroLines ? p.heroLines.map((l) => `<span>${esc(l)}</span>`).join("") : esc(p.title)}</h1>
           <p class="wk-small pc-hero__sub">${p.localAbove ? `${esc(p.local)}<br>${esc(p.partner || p.client)}` : `${esc(p.partner || p.client)}${p.local && p.local !== p.title && p.slug !== "misc" ? ` <i>•</i> ${esc(p.local)}` : ""}`}</p>
         </div>
       </header>
-      <main class="pc">
+      <main class="pc${p.foil ? " pc--foil" : ""}">
         <section class="pc-body">${story}${side}</section>
         ${misc}
         ${media ? `<div class="wk-grid pc-grid">${media}</div>` : ""}
@@ -721,6 +722,7 @@
     document.querySelectorAll(".pc-sets--sync").forEach(syncSets);
     document.querySelectorAll(".pc-social").forEach(social);
     document.querySelectorAll(".pc-deck").forEach(deck);
+    document.querySelectorAll(".pc-hover").forEach(hover);
     // a clip that plays once: when most of it is on screen, from the start,
     // and it stays on its last frame (reduced motion: straight to the end)
     document.querySelectorAll("video[data-once]").forEach((v) => {
@@ -1348,6 +1350,24 @@
     set(true);
     if (reduced) return;
     setInterval(() => { cur = (cur + 1) % N; set(false); }, BEAT);
+  }
+
+  // An object held over the mat, some 30 cm up: its shadow lies on the mat
+  // and goes with the page, the object itself rides a little slower than
+  // the page as it scrolls, as something nearer the eye would; the gap
+  // between the two opens as it goes up, so it reads as lifted off the mat
+  function hover(el) {
+    const obj = el.querySelector(".pc-hover__obj"), sh = el.querySelector(".pc-hover__shadow");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let q = 0;
+    const set = () => {
+      q = 0;
+      const y = Math.min(scrollY, innerHeight * 1.5);
+      obj.style.transform = `translate3d(0, ${(y * .1).toFixed(1)}px, 0)`;
+      sh.style.transform = `translate3d(${(y * .02).toFixed(1)}px, ${(y * .05).toFixed(1)}px, 0)`;
+    };
+    addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(set); }, { passive: true });
+    set();
   }
 
   function flow(el) {
