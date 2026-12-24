@@ -229,7 +229,7 @@ window.SITE = {
           { src: "assets/img/td-deck-longer.webp", alt: "The longer violence goes unreported, the greater the risk of femicide" },
           { src: "assets/img/td-deck-smrt.webp", alt: "Till death do us part — let’s prevent femicide together" },
           { src: "assets/img/td-deck-support.webp", alt: "How to support a woman experiencing violence" },
-          { src: "assets/img/td-post-3.webp", alt: "In nearly 50% of cases, previous violence wasn’t reported" },
+          { src: "assets/img/td-deck-50.webp", alt: "In nearly 50% of cases, previous violence wasn’t reported" },
           { src: "assets/img/td-deck-prevent.webp", alt: "Let’s prevent femicide together. Call SOS Hotline: 0800 100 007" },
           { src: "assets/img/td-deck-120.webp", alt: "More than 120 children have been left without their mother" },
           { src: "assets/img/td-deck-reakcija.webp", alt: "Your reaction can save a life" },
