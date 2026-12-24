@@ -694,6 +694,7 @@
       ${p.light ? `<div class="${p.light}">` : ""}
       <header class="pc-hero${onImage ? " pc-hero--image" : ""}${p.heroObject ? " pc-hero--object" : ""}" style="background:${p.pageBg || p.light ? "transparent" : p.bg};color:${onImage || p.heroFg ? (p.heroFg || "var(--paper)") : p.fg}">
         ${p.heroVideo ? `<video src="${p.heroVideo}" poster="${p.hero}" autoplay muted loop playsinline aria-label="${esc(p.client)} — ${esc(p.title)}"></video>` : onImage ? `<img src="${p.hero}" alt="${esc(p.client)} — ${esc(p.title)}">` : ""}
+        ${p.heroObject && p.heroObject.crumbs ? `<div class="pc-crumbs" aria-hidden="true">${p.heroObject.crumbs.map((c) => `<span data-crumbs="${c.n}" class="pc-crumb pc-crumb--${c.at}"></span>`).join("")}</div>` : ""}
         ${p.heroObject ? `<div class="pc-hover" data-cast="object"><img class="pc-hover__obj" src="${p.heroObject.src}" alt="${esc(p.heroObject.alt || "")}"></div>` : ""}
         <div class="pc-hero__text">
           <h1 class="pc-title${p.heroLines ? " pc-title--lines" : ""}">${p.heroLines ? p.heroLines.map((l) => `<span>${esc(l)}</span>`).join("") : esc(p.title)}</h1>

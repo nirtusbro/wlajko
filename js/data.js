@@ -323,7 +323,10 @@ window.SITE = {
       // the title in the hero, line by line
       heroLines: ["The Crumb", "of Patience"],
       // the two biscuits hover over the mat, low in the hero, reaching into the About block
-      heroObject: { src: "assets/img/cp-hero-plazma.webp", alt: "Two Plazma biscuits, one across the other" },
+      // crumbs on the mat beside them: pick from "01" to "10" (css/plazma/crumbs),
+      // placed left or right of the biscuits (at), only the one on the left on a phone
+      heroObject: { src: "assets/img/cp-hero-plazma.webp", alt: "Two Plazma biscuits, one across the other",
+        crumbs: [{ n: "01", at: "left" }, { n: "02", at: "right" }] },
       size: "big", shape: "arch", bg: "#FEC5E8", fg: "#013A17",
       text: [
         "When a fire at the Bambi factory brought production to a halt, our task was to find the best possible way to break the news to an entire country. Serbia was about to face something it had never quite imagined. <strong>Life without Plazma.</strong>",

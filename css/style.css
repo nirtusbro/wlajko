@@ -961,6 +961,17 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 .pc-hero--object .pc-hero__text { display: flex; flex-direction: column; align-items: center; }
 .pc-hero--object .pc-hero__sub { position: static; order: -1; margin-bottom: clamp(14px, 3svh, 36px); }
 .pc-hover { --w: clamp(min(280px, 80vw), 46vw, 76svh); position: absolute; left: calc(50% - var(--w) / 2); bottom: -9svh; width: var(--w); aspect-ratio: 1723 / 855; z-index: 3; pointer-events: none; }
+/* the crumbs lie on the mat beside the biscuits, in a clear box the size
+   of theirs (outside the object, so they take no shadow of its own; their
+   PNGs carry their short contact shadows). They sit under everything raised
+   and clear of the title. The pictures keep their natural width */
+.pc-crumbs { position: absolute; left: calc(50% - var(--w) / 2); bottom: -9svh; width: var(--w); aspect-ratio: 1723 / 855; pointer-events: none; --w: clamp(min(280px, 80vw), 46vw, 76svh); }
+.pc-crumb--left { right: calc(100% + 2.2vw); top: 70%; }
+.pc-crumb--right { left: calc(100% + 1.2vw); top: 52%; }
+@media (max-width: 760px) {
+  .plazma-light .pc-crumbs .pc-crumb--right { display: none; }
+  .pc-crumb--left { right: auto; left: 0; top: 102%; }
+}
 /* it stays where it is, like everything else on the page: it only fades in */
 .pc-hover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: pcHoverIn 1.2s var(--ease) both; }
 @keyframes pcHoverIn { from { opacity: 0; } to { opacity: 1; } }
