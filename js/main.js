@@ -683,8 +683,8 @@
       // under it, crumbs 06 beside. Shadows and the analog grain come with it
       if (r.kind === "billboard") return `<section class="pl-bb" aria-label="Plazma billboard">
         <img data-cast="none" class="bb-bits" src="css/plazma/crumbs/crumbs-06.png?v=2" alt="">
-        <img data-cast="none" class="bb-photo analog-photo" src="css/plazma/billboard/photo.webp?v=2" alt="Fotografija u zlatni sat sa otvorom u obliku bilborda.">
-        <img data-cast="none" class="bb-sign analog-photo" src="css/plazma/billboard/billboard.webp?v=2" alt="Plazma — All you need! is a crumb of patience…">
+        <img data-cast="none" class="bb-photo analog-photo" src="css/plazma/billboard/photo.webp?v=3" alt="Fotografija u zlatni sat sa otvorom u obliku bilborda.">
+        <img data-cast="none" class="bb-sign analog-photo" src="css/plazma/billboard/billboard.webp?v=3" alt="Plazma — All you need! is a crumb of patience…">
       </section>`;
       if (r.kind === "space") return `<div class="pc-space pc-on" style="height:${r.h}" aria-hidden="true">${bits(r)}</div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
