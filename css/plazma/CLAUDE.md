@@ -51,5 +51,5 @@ When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in 
 
 ## Billboard
 
-- `css/plazma/billboard/`: `photo.webp` (the golden-hour photo with the billboard's hole; the right leg stays in the photo, only the left one is cut out with the board; the kit originals are in `src/`), `billboard.webp` (the billboard cut out of it, from the rectangle 382,224,816,800 of the photo) and `billboard.css`, loaded after `city.css`. The markup is the `billboard` row in `renderProject`, after the citylight in `js/data.js`.
+- `css/plazma/billboard/`: `photo.webp` (the golden-hour photo with the billboard's hole; the kit originals are also kept in `src/`), `billboard.webp` (the billboard cut out of it, from the rectangle 382,224,816,800 of the photo) and `billboard.css`, loaded after `city.css`. The markup is the `billboard` row in `renderProject`, after the citylight in `js/data.js`.
 - Photo on top, cutout under it, at every width; all coordinates scale together. Both pictures come with the analog treatment already in them: don't run them through `tools/analog` again. Shadows from `billboard.css`; no automatic cast, no animation.
