@@ -981,3 +981,6 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 /* a stretch of mat with crumbs on it, placed by hand */
 .pc-scatter { position: relative; width: 100%; }
 .pc-line { text-align: center; margin: 0; padding: 4svh 0; color: #fff; }
+/* the street photo is glued to the mat: it casts like the crumbs lying on it,
+   a dark contact edge and a short shadow towards 5 o'clock */
+.plazma-light .pl-city .pl-street { filter: drop-shadow(1px 1.73px 1px rgb(39 0 9 / .6)) drop-shadow(3px 5.2px 5px rgb(39 0 9 / .45)); }
