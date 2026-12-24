@@ -1168,6 +1168,9 @@
         if (m.marks && marks.length) {
           const pts = marks.map((pa) => pa.getAttribute("transform").match(/translate\(([-\d.]+) ([-\d.]+)/).slice(1).map(Number));
           const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+          // marks on one side only: the other side mirrors them
+          if (Math.min(...xs) === Math.max(...xs)) xs.push(w + 2 - xs[0]);
+          if (Math.min(...ys) === Math.max(...ys)) ys.push(h + 2 - ys[0]);
           box = [Math.min(...xs) + pad, Math.min(...ys) + pad, Math.max(...xs) - Math.min(...xs) - 2 * pad, Math.max(...ys) - Math.min(...ys) - 2 * pad];
           rad = 6;
         } else marks.forEach((pa) => pa.remove());
