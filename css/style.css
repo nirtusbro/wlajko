@@ -960,6 +960,7 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 /* the source line in the flow, right over the title, so the two never meet */
 .pc-hero--object .pc-hero__text { display: flex; flex-direction: column; align-items: center; }
 .pc-hero--object .pc-hero__sub { position: static; order: -1; margin-bottom: clamp(14px, 3svh, 36px); }
-.pc-hover { --w: clamp(min(280px, 80vw), 46vw, 76svh); position: absolute; left: calc(50% - var(--w) / 2); bottom: -9svh; width: var(--w); aspect-ratio: 1723 / 855; z-index: 3; pointer-events: none; will-change: transform; }
-.pc-hover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: pcHoverIn 1.6s var(--ease) both; }
-@keyframes pcHoverIn { from { opacity: 0; scale: 1.08; translate: 0 -4svh; } to { opacity: 1; scale: 1; translate: 0 0; } }
+.pc-hover { --w: clamp(min(280px, 80vw), 46vw, 76svh); position: absolute; left: calc(50% - var(--w) / 2); bottom: -9svh; width: var(--w); aspect-ratio: 1723 / 855; z-index: 3; pointer-events: none; }
+/* it stays where it is, like everything else on the page: it only fades in */
+.pc-hover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: pcHoverIn 1.2s var(--ease) both; }
+@keyframes pcHoverIn { from { opacity: 0; } to { opacity: 1; } }

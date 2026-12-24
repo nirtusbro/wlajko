@@ -724,7 +724,6 @@
     document.querySelectorAll(".pc-sets--sync").forEach(syncSets);
     document.querySelectorAll(".pc-social").forEach(social);
     document.querySelectorAll(".pc-deck").forEach(deck);
-    document.querySelectorAll(".pc-hover").forEach(hover);
     // a clip that plays once: when most of it is on screen, from the start,
     // and it stays on its last frame (reduced motion: straight to the end)
     document.querySelectorAll("video[data-once]").forEach((v) => {
@@ -1352,21 +1351,6 @@
     set(true);
     if (reduced) return;
     setInterval(() => { cur = (cur + 1) % N; set(false); }, BEAT);
-  }
-
-  // An object held over the page's ground: its shadow comes from the light
-  // of the page (one drop-shadow on the group); on scroll the whole group
-  // rides a little slower than the page, as something nearer the eye would
-  function hover(el) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let q = 0;
-    const set = () => {
-      q = 0;
-      const y = Math.min(scrollY, innerHeight * 1.5);
-      el.style.transform = `translate3d(0, ${(y * .1).toFixed(1)}px, 0)`;
-    };
-    addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(set); }, { passive: true });
-    set();
   }
 
   function flow(el) {

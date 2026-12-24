@@ -39,3 +39,9 @@
 .plazma-light :where(nav,[data-cast="none"],[data-cast="title"],[data-cast="object"],h1,h2,h3,.pl-title) :where(p,li,figcaption,blockquote,dt,dd,h1,h2,h3,h4,h5,h6,.pl-title,.pl-label,.pl-about,.pl-awards,.pl-biscuits,img,video,[data-cast]) {
   text-shadow:none;filter:none;
 }
+/* Thin running text (About) throws as much shadow as the heavy Accolades
+   lines: denser and a little tighter, same light, same offset. */
+.plazma-light :where(.pc-text p) {
+  text-shadow:var(--pl-x) var(--pl-y) calc(var(--pl-soft) * 1.25) rgb(46 0 6 / var(--pl-copy-ink-thin,1)),
+    var(--pl-x) var(--pl-y) calc(var(--pl-soft) * 2.2) rgb(46 0 6 / .45);
+}
