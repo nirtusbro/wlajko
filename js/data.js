@@ -235,10 +235,11 @@ window.SITE = {
         // comments of support, four screens pulled in one after another for ever
         { kind: "social", src: "assets/img/td-social.svg", label: "Comments of support on social media",
           // pictures in the empty frames: screen, frame (in the drawing's order);
-          // pad: how far the picture stands clear of the frame's line
+          // pad: how far the picture stands clear of the frame's line; marks: it
+          // sits inside the frame's corner marks
           fill: [
             { s: 0, f: 0, video: "assets/img/td-social-1.mp4", poster: "assets/img/td-social-1.jpg", pad: 0 },
-            { s: 0, f: 1, video: "assets/img/td-social-4.mp4", poster: "assets/img/td-social-4.jpg", pad: 16 },
+            { s: 0, f: 1, video: "assets/img/td-social-4.mp4", poster: "assets/img/td-social-4.jpg", marks: true, pad: 10 },
             { s: 0, f: 5, pad: 16, src: "assets/img/td-social-2.webp", alt: "A story: 69% of the women were killed by their partners" },
             { s: 0, f: 6, pad: 16, src: "assets/img/td-social-3.webp", alt: "A story from the show: why the black wedding dress" },
           ] },

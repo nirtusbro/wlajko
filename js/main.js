@@ -1144,35 +1144,54 @@
   function social(el) {
     fetch(el.dataset.src).then((r) => r.text()).then((svg) => {
       el.innerHTML = svg;
-      // the frames given a picture or a film. These are not drawn in the
-      // SVG but laid over it, each its own layer moved along with its frame,
-      // so a playing film costs the drawing nothing as the strip moves. A
-      // picture may fill its frame (pad 0) or stand clear of the red line by
-      // pad (in the drawing's units); the corner marks that stood for it go
+      // every frame is lifted out of the drawing into a small picture of its
+      // own, moved as a layer of its own (translate3d): the strip then slides
+      // without the browser drawing the whole collage over again each frame
       const svg0 = el.querySelector("svg");
-      const stage = document.createElement("div"), over = document.createElement("div");
-      stage.className = "pc-social__stage"; over.className = "pc-social__over";
-      svg0.before(stage); stage.append(svg0, over);
-      const scrs = [...el.querySelectorAll(".sg-scr")];
+      const stage = document.createElement("div"), tiles = document.createElement("div"), over = document.createElement("div");
+      stage.className = "pc-social__stage"; tiles.className = "pc-social__tiles"; over.className = "pc-social__over";
+      stage.setAttribute("role", "img"); stage.setAttribute("aria-label", svg0.getAttribute("aria-label") || "");
+      svg0.before(stage); stage.append(tiles, over);
+      const U = (v) => `${(v / 2072 * 100).toFixed(4)}cqw`;
+      const scrs = [...svg0.querySelectorAll(".sg-scr")];
+      // the frames given a picture or a film, laid over their frame: a
+      // picture fills its frame (pad 0) or stands clear of the red line by
+      // pad (in the drawing's units); the corner marks that stood for it go,
+      // unless marks is set: then it sits inside them
       JSON.parse(el.dataset.fill || "[]").forEach((m) => {
         const f = scrs[m.s] && scrs[m.s].querySelectorAll(".sg-fr")[m.f];
         if (!f) return;
         const r = f.querySelector("rect"), w = +r.getAttribute("width"), h = +r.getAttribute("height"), rx = +r.getAttribute("rx");
-        f.querySelectorAll(":scope > path").forEach((pa) => pa.remove());
+        const marks = [...f.querySelectorAll(":scope > path")];
         const pad = m.pad ?? 0;
+        let box = [2 + pad, 2 + pad, w - 2 - 2 * pad, h - 2 - 2 * pad], rad = Math.max(12, rx - pad * .6);
+        if (m.marks && marks.length) {
+          const pts = marks.map((pa) => pa.getAttribute("transform").match(/translate\(([-\d.]+) ([-\d.]+)/).slice(1).map(Number));
+          const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+          box = [Math.min(...xs) + pad, Math.min(...ys) + pad, Math.max(...xs) - Math.min(...xs) - 2 * pad, Math.max(...ys) - Math.min(...ys) - 2 * pad];
+          rad = 6;
+        } else marks.forEach((pa) => pa.remove());
         const pic = m.video ? document.createElement("video") : document.createElement("img");
-        if (m.video) { pic.src = m.video; if (m.poster) pic.poster = m.poster; pic.muted = true; pic.loop = true; pic.autoplay = true; pic.playsInline = true; pic.preload = "auto"; }
+        if (m.video) { pic.src = m.video; if (m.poster) pic.poster = m.poster; pic.muted = true; pic.playsInline = true; pic.preload = "auto"; }
         else { pic.src = m.src; pic.alt = m.alt || ""; }
-        const u = (v) => `${(v / 2072 * 100).toFixed(4)}cqw`;
-        Object.assign(pic.style, { width: u(w - 2 - 2 * pad), height: u(h - 2 - 2 * pad), borderRadius: u(Math.max(12, rx - pad * .6)) });
+        Object.assign(pic.style, { width: U(box[2]), height: U(box[3]), borderRadius: U(rad) });
         over.append(pic);
-        f._pic = { pic, pad: 2 + pad };
+        f._pic = { pic, x: box[0], y: box[1] };
       });
+      scrs.forEach((g) => g.querySelectorAll(".sg-fr").forEach((f) => {
+        f._scr = g;
+        const r = f.querySelector("rect"), w = +r.getAttribute("width") + 2, h = +r.getAttribute("height") + 2;
+        const t = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        t.setAttribute("viewBox", `0 0 ${w} ${h}`); t.setAttribute("class", "sg-tile"); t.setAttribute("fill", svg0.getAttribute("fill") || "white");
+        Object.assign(t.style, { width: U(w), height: U(h) });
+        f.removeAttribute("transform"); t.append(f); tiles.append(t);
+        f._tile = t;
+      }));
       // the typing speed (seconds a letter); an emoji takes a little longer
       const R = .024, RE = .05;
       const tx = (g) => +g.getAttribute("transform").match(/translate\(([-\d.]+)/)[1];
-      const scr = [...el.querySelectorAll(".sg-scr")].map((g) => ({ g, fr: [...g.querySelectorAll(".sg-fr")].map((f) => {
-        const o = { f, pic: f._pic, x: +f.dataset.x, y: +f.dataset.y, c: +f.dataset.x + (+f.querySelector("rect").getAttribute("width") + 2) / 2, arr: 0, plan: [], like: [...f.querySelectorAll(".sg-like")], likeAt: 0 };
+      const scr = scrs.map((g) => ({ g, fr: [...el.querySelectorAll(`.sg-tile > .sg-fr`)].filter((f) => f._scr === g).map((f) => {
+        const o = { f, tile: f._tile, pic: f._pic, x: +f.dataset.x, y: +f.dataset.y, c: +f.dataset.x + (+f.querySelector("rect").getAttribute("width") + 2) / 2, arr: 0, plan: [], like: [...f.querySelectorAll(".sg-like")], likeAt: 0 };
         // what is typed when: the user name stands from the start, and so do
         // the emoji of a comment that is only emoji; a comment's words come a
         // letter at a time and its emoji one by one after them; the like
@@ -1215,11 +1234,12 @@
         o.plan.forEach((p) => { if (p.t) p.t.textContent = p.t.dataset.t; else p.e.classList.add("is-on"); });
         o.like.forEach((e) => e.classList.add("is-on"));
       });
-      // a frame shrinks a touch while it is pulled hardest, as if it lifts
-      const place = (o, dx, v) => {
-        const k = 1 - .035 * Math.min(1, v);
-        o.f.setAttribute("transform", `translate(${(o.x + dx + o.w * (1 - k) / 2).toFixed(2)} ${(o.y + o.h * (1 - k) / 2).toFixed(2)})${k < .9995 ? ` scale(${k.toFixed(4)})` : ""}`);
-        if (o.pic) o.pic.pic.style.transform = `translate3d(${((o.x + dx + o.pic.pad + 114) / 2072 * 100).toFixed(4)}cqw, ${((o.y + o.pic.pad) / 2072 * 100).toFixed(4)}cqw, 0)`;
+      const place = (o, dx) => {
+        const x = o.x + dx;
+        if (x === o.lx) return;
+        o.lx = x;
+        o.tile.style.transform = `translate3d(${U(x + 114)}, ${U(o.y)}, 0)`;
+        if (o.pic) o.pic.pic.style.transform = `translate3d(${U(x + o.pic.x + 114)}, ${U(o.y + o.pic.y)}, 0)`;
       };
       const type = (o, u) => {
         o.plan.forEach((p) => {
@@ -1234,13 +1254,17 @@
       // one screen fills the picture (its size is set in CSS: as wide as the
       // page allows and no taller than the screen); frames fade out at its
       // edges as they go
-      const svgEl = el.querySelector("svg");
-      svgEl.setAttribute("viewBox", "-114 0 2072 940");
+      svg0.remove();
       scr.forEach(clear);
+      // the films of a screen start from their beginning each time it comes
+      // in, so it is always the same part seen, and stop once it has gone
+      scr.forEach((sc) => { sc.vids = sc.fr.filter((o) => o.pic && o.pic.pic.tagName === "VIDEO").map((o) => o.pic.pic); });
+      const start = (sc) => sc.vids.forEach((v) => { v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); });
+      const stop = (sc) => sc.vids.forEach((v) => v.pause());
       const N = scr.length;
       if (reduced) {
         let i = 0;
-        const step = () => { scr.forEach((s, k) => { s.g.style.display = k === i ? "" : "none"; }); full(scr[i]); scr[i].fr.forEach((o) => place(o, 0, 0)); i = (i + 1) % N; };
+        const step = () => { scr.forEach((s, k) => s.fr.forEach((o) => { o.tile.style.display = k === i ? "" : "none"; if (o.pic) o.pic.pic.style.display = k === i ? "" : "none"; })); full(scr[i]); scr[i].fr.forEach((o) => place(o, 0)); i = (i + 1) % N; };
         step(); setInterval(step, 8000);
         return;
       }
@@ -1260,13 +1284,14 @@
         });
       };
       wave();
+      start(scr[(cur + 1) % N]);
       const tick = (now) => {
         clock += Math.min(.1, (now - last) / 1000); last = now;
         let t = clock - t0;
-        if (t >= TC) { t0 += TC; t -= TC; cur = (cur + 1) % N; clear(scr[(cur + 2) % N]); wave(); }
+        if (t >= TC) { t0 += TC; t -= TC; cur = (cur + 1) % N; clear(scr[(cur + 2) % N]); wave(); stop(scr[(cur - 1 + N) % N]); start(scr[(cur + 1) % N]); }
         for (let r = -1; r <= 2; r++) {
           scr[(cur + r + N) % N].fr.forEach((o) => {
-            place(o, r * P - P * curve(t - o.d), 0);
+            place(o, r * P - P * curve(t - o.d));
             if (r === 1) {
               if (o.typeAt < 0 && t - o.d > T * .6) o.typeAt = clock;
               if (o.typeAt >= 0) type(o, clock - o.typeAt);
@@ -1410,11 +1435,19 @@
     if ("ResizeObserver" in window) new ResizeObserver(lay).observe(document.body);
     if (reduced) { v.addEventListener("loadeddata", () => tiles.forEach(draw)); return; }
     v.play().catch(() => {});
-    const loop = () => {
-      if (!document.hidden && v.readyState >= 2) (io ? shown : tiles).forEach(draw);
+    // the copies are drawn once per new frame of the clip, not on every
+    // refresh of the screen (two to five times as often), which spares the
+    // rest of the page, its moving parts above all
+    const paint = () => { if (!document.hidden && v.readyState >= 2) (io ? shown : tiles).forEach(draw); };
+    if ("requestVideoFrameCallback" in v) {
+      const each = () => { paint(); v.requestVideoFrameCallback(each); };
+      v.requestVideoFrameCallback(each);
+      if (io) new IntersectionObserver(() => paint()).observe(layer);
+    } else {
+      let lt = -1;
+      const loop = () => { if (v.currentTime !== lt) { lt = v.currentTime; paint(); } requestAnimationFrame(loop); };
       requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
+    }
   }
 
   /* ------------------------------------------------------------ helpers */
