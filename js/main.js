@@ -636,9 +636,8 @@
       }
       // two photos on their own, side by side on a black screen
       if (r.kind === "duo") return `<div class="pc-duo">${r.items.map((m) => `<figure style="aspect-ratio:${m.ratio || "4/5"}" data-reveal>${m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}</figure>`).join("")}</div>`;
-      // two phones afloat, turned toward each other: the body is a stack of
-      // thin layers, so its edge shows as it turns
-      if (r.kind === "float") return `<div class="pc-float" data-reveal>${r.items.map((m) => `<figure class="pc-float__ph">${"<b></b>".repeat(10)}<div class="pc-float__face" style="background:${m.bg || "#111"}"><img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy"><span class="pc-float__island"></span>${PHONE_BAR.replace("9:45", "08:52")}</div></figure>`).join("")}</div>`;
+      // two cards afloat, turned toward each other, the second over the first
+      if (r.kind === "float") return `<div class="pc-float" data-reveal>${r.items.map((m) => `<figure class="pc-float__card"><img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy"></figure>`).join("")}</div>`;
       // one picture the full width of the page, as tall as it may be on the screen
       if (r.kind === "wide") return `<figure class="pc-wide" data-reveal${r.turn ? ` style="--turn:${r.turn}deg;--grow:${r.grow || 1}"` : ""}><img src="${r.src}" alt="${esc(r.alt || "")}" loading="lazy"></figure>`;
       // pictures one under the other, each with rounded corners

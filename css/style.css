@@ -569,24 +569,15 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-duo > figure { margin: 0; height: 70svh; display: grid; place-items: center; background: #161616; color: rgba(244, 242, 238, .45); overflow: hidden; }
 .pc-duo > figure > img { width: 100%; height: 100%; object-fit: cover; }
 /* a quote, alone on the screen */
-/* two phones afloat at an angle, the way a mock-up shows them */
-.pc-float { --h: min(70svh, 40vw); min-height: 100svh; display: flex; justify-content: center; align-items: center; gap: calc(var(--h) * .02); perspective: 1800px; padding: 6svh 0; }
-.pc-float__ph { position: relative; height: var(--h); aspect-ratio: .486; margin: 0; transform-style: preserve-3d; animation: pc-bob 7s ease-in-out infinite; }
-.pc-float__ph:nth-child(1) { --t: rotateX(10deg) rotateY(24deg) rotateZ(-15deg); transform: translateY(-7%) var(--t); }
-.pc-float__ph:nth-child(2) { --t: rotateX(10deg) rotateY(-24deg) rotateZ(13deg); transform: translateY(9%) var(--t); animation-delay: -3.5s; }
-@keyframes pc-bob { 50% { translate: 0 -1.6%; } }
-.pc-float__ph > b { position: absolute; inset: 0; border-radius: 15% / 7.2%; background: linear-gradient(100deg, #2b2b2d, #0c0c0d 30%, #3a3a3c 55%, #101011 80%, #2e2e30); }
-.pc-float__ph > b:nth-child(1) { transform: translateZ(-1px); } .pc-float__ph > b:nth-child(2) { transform: translateZ(-2.5px); }
-.pc-float__ph > b:nth-child(3) { transform: translateZ(-4px); } .pc-float__ph > b:nth-child(4) { transform: translateZ(-5.5px); }
-.pc-float__ph > b:nth-child(5) { transform: translateZ(-7px); } .pc-float__ph > b:nth-child(6) { transform: translateZ(-8.5px); }
-.pc-float__ph > b:nth-child(7) { transform: translateZ(-10px); } .pc-float__ph > b:nth-child(8) { transform: translateZ(-11.5px); }
-.pc-float__ph > b:nth-child(9) { transform: translateZ(-13px); } .pc-float__ph > b:nth-child(10) { transform: translateZ(-14px); box-shadow: 0 3vh 6vh rgba(0, 0, 0, .55); }
-.pc-float__face { position: absolute; inset: 1.6%; border-radius: 13.4% / 6.3%; overflow: hidden; container-type: inline-size; color: #fff; box-shadow: 0 0 0 calc(var(--h) * .006) #050505, inset 0 0 0 1px rgba(255, 255, 255, .05); }
-.pc-float__face > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.pc-float__face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0) 38%); pointer-events: none; }
-.pc-float__island { position: absolute; top: 2.4%; left: 50%; width: 30%; height: 3.6%; transform: translateX(-50%); background: #000; border-radius: 99px; z-index: 2; }
-.pc-float .pc-phone__bar { padding: 3.6cqi 9cqi 0 10cqi; font-size: 4cqi; }
-@media (prefers-reduced-motion: reduce) { .pc-float__ph { animation: none; } }
+/* two cards afloat at an angle, the second laid a little over the first,
+   each with a soft shadow under it */
+.pc-float { --h: min(64svh, 44vw); min-height: 100svh; display: flex; justify-content: center; align-items: center; perspective: 1800px; padding: 6svh 0; }
+.pc-float__card { position: relative; height: var(--h); aspect-ratio: 482 / 653; margin: 0; border-radius: 6.5% / 4.8%; overflow: hidden; animation: pc-bob 8s ease-in-out infinite; box-shadow: 0 2.4vh 5vh rgba(0, 0, 0, .55), 0 .6vh 1.4vh rgba(0, 0, 0, .35); }
+.pc-float__card > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pc-float__card:nth-child(1) { transform: translateY(-9%) rotateX(9deg) rotateY(22deg) rotateZ(-13deg); }
+.pc-float__card:nth-child(2) { z-index: 1; margin-left: calc(var(--h) * -.02); transform: translateY(12%) rotateX(9deg) rotateY(-22deg) rotateZ(11deg); animation-delay: -4s; }
+@keyframes pc-bob { 50% { translate: 0 -.7%; } }
+@media (prefers-reduced-motion: reduce) { .pc-float__card { animation: none; } }
 /* one picture across the page, its edges running off it */
 .pc-wide { width: calc(var(--vw, 1vw) * 100); margin: 0 0 0 calc(50% - var(--vw, 1vw) * 50); min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
 .pc-wide > img { display: block; width: min(100%, calc(96svh * 16 / 9)); height: auto; transform: rotate(var(--turn, 0deg)) scale(var(--grow, 1)); }
