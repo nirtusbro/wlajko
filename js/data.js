@@ -219,6 +219,8 @@ window.SITE = {
         { kind: "placeholder", label: "Kolaž" },
         // comments of support, four screens pulled in one after another for ever
         { kind: "social", src: "assets/img/td-social.svg", label: "Comments of support on social media" },
+        // a press quote, smaller, leading into the closing one
+        { kind: "press", src: "assets/img/td-vogue.webp", alt: "“The black wedding dress is not a provocation, but a call to open our eyes.” Vogue" },
         // the closing quote alone on the screen, lettered as in the campaign
         { kind: "quote", text: "Because love should never wear the colors of remorse.", by: "Nataša Pirc Musar, President of Slovenia",
           img: "assets/img/td-quote.webp", byImg: "assets/img/td-quote-by.webp" }
