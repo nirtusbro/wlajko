@@ -234,11 +234,12 @@ window.SITE = {
         ] },
         // comments of support, four screens pulled in one after another for ever
         { kind: "social", src: "assets/img/td-social.svg", label: "Comments of support on social media",
-          // pictures in the empty frames: screen, frame (in the drawing's order)
+          // pictures in the empty frames: screen, frame (in the drawing's order);
+          // pad: how far the picture stands clear of the frame's line
           fill: [
-            { s: 0, f: 0, video: "assets/img/td-social-1.mp4", poster: "assets/img/td-social-1.jpg" },
-            { s: 0, f: 5, src: "assets/img/td-social-2.webp", alt: "A story: 69% of the women were killed by their partners" },
-            { s: 0, f: 6, src: "assets/img/td-social-3.webp", alt: "A story from the show: why the black wedding dress" },
+            { s: 0, f: 0, video: "assets/img/td-social-1.mp4", poster: "assets/img/td-social-1.jpg", pad: 0 },
+            { s: 0, f: 5, pad: 16, src: "assets/img/td-social-2.webp", alt: "A story: 69% of the women were killed by their partners" },
+            { s: 0, f: 6, pad: 16, src: "assets/img/td-social-3.webp", alt: "A story from the show: why the black wedding dress" },
           ] },
         // a press quote, smaller, leading into the closing one
         { kind: "press", src: "assets/img/td-vogue-quote.webp", alt: "“The black wedding dress is not a provocation, but a call to open our eyes.”", logo: "assets/img/td-vogue-logo.webp", by: "Vogue" },

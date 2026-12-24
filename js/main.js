@@ -1144,36 +1144,35 @@
   function social(el) {
     fetch(el.dataset.src).then((r) => r.text()).then((svg) => {
       el.innerHTML = svg;
-      // the frames given a picture or a film: it fills the frame under its
-      // red line, rounded as the frame is, and the corner marks that stood
-      // for it go
-      const NS = "http://www.w3.org/2000/svg", scrs = [...el.querySelectorAll(".sg-scr")];
-      JSON.parse(el.dataset.fill || "[]").forEach((m, n) => {
+      // the frames given a picture or a film. These are not drawn in the
+      // SVG but laid over it, each its own layer moved along with its frame,
+      // so a playing film costs the drawing nothing as the strip moves. A
+      // picture may fill its frame (pad 0) or stand clear of the red line by
+      // pad (in the drawing's units); the corner marks that stood for it go
+      const svg0 = el.querySelector("svg");
+      const stage = document.createElement("div"), over = document.createElement("div");
+      stage.className = "pc-social__stage"; over.className = "pc-social__over";
+      svg0.before(stage); stage.append(svg0, over);
+      const scrs = [...el.querySelectorAll(".sg-scr")];
+      JSON.parse(el.dataset.fill || "[]").forEach((m) => {
         const f = scrs[m.s] && scrs[m.s].querySelectorAll(".sg-fr")[m.f];
         if (!f) return;
         const r = f.querySelector("rect"), w = +r.getAttribute("width"), h = +r.getAttribute("height"), rx = +r.getAttribute("rx");
         f.querySelectorAll(":scope > path").forEach((pa) => pa.remove());
-        let pic;
-        if (m.video) {
-          pic = document.createElementNS(NS, "foreignObject");
-          pic.innerHTML = `<video xmlns="http://www.w3.org/1999/xhtml" src="${m.video}"${m.poster ? ` poster="${m.poster}"` : ""} autoplay muted loop playsinline preload="auto" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:${rx - 1}px"></video>`;
-        } else {
-          const id = `sg-pic-${n}`;
-          const cp = document.createElementNS(NS, "clipPath"); cp.id = id;
-          cp.innerHTML = `<rect x="1" y="1" width="${w}" height="${h}" rx="${rx}"/>`;
-          f.prepend(cp);
-          pic = document.createElementNS(NS, "image");
-          pic.setAttribute("href", m.src); pic.setAttribute("preserveAspectRatio", "xMidYMid slice"); pic.setAttribute("clip-path", `url(#${id})`);
-          if (m.alt) pic.setAttribute("aria-label", m.alt);
-        }
-        [["x", 1], ["y", 1], ["width", w], ["height", h]].forEach(([k, v]) => pic.setAttribute(k, v));
-        r.before(pic);
+        const pad = m.pad ?? 0;
+        const pic = m.video ? document.createElement("video") : document.createElement("img");
+        if (m.video) { pic.src = m.video; if (m.poster) pic.poster = m.poster; pic.muted = true; pic.loop = true; pic.autoplay = true; pic.playsInline = true; pic.preload = "auto"; }
+        else { pic.src = m.src; pic.alt = m.alt || ""; }
+        const u = (v) => `${(v / 2072 * 100).toFixed(4)}cqw`;
+        Object.assign(pic.style, { width: u(w - 2 - 2 * pad), height: u(h - 2 - 2 * pad), borderRadius: u(Math.max(12, rx - pad * .6)) });
+        over.append(pic);
+        f._pic = { pic, pad: 2 + pad };
       });
       // the typing speed (seconds a letter); an emoji takes a little longer
       const R = .024, RE = .05;
       const tx = (g) => +g.getAttribute("transform").match(/translate\(([-\d.]+)/)[1];
       const scr = [...el.querySelectorAll(".sg-scr")].map((g) => ({ g, fr: [...g.querySelectorAll(".sg-fr")].map((f) => {
-        const o = { f, x: +f.dataset.x, y: +f.dataset.y, c: +f.dataset.x + (+f.querySelector("rect").getAttribute("width") + 2) / 2, arr: 0, plan: [], like: [...f.querySelectorAll(".sg-like")], likeAt: 0 };
+        const o = { f, pic: f._pic, x: +f.dataset.x, y: +f.dataset.y, c: +f.dataset.x + (+f.querySelector("rect").getAttribute("width") + 2) / 2, arr: 0, plan: [], like: [...f.querySelectorAll(".sg-like")], likeAt: 0 };
         // what is typed when: the user name stands from the start, and so do
         // the emoji of a comment that is only emoji; a comment's words come a
         // letter at a time and its emoji one by one after them; the like
@@ -1220,6 +1219,7 @@
       const place = (o, dx, v) => {
         const k = 1 - .035 * Math.min(1, v);
         o.f.setAttribute("transform", `translate(${(o.x + dx + o.w * (1 - k) / 2).toFixed(2)} ${(o.y + o.h * (1 - k) / 2).toFixed(2)})${k < .9995 ? ` scale(${k.toFixed(4)})` : ""}`);
+        if (o.pic) o.pic.pic.style.transform = `translate3d(${((o.x + dx + o.pic.pad + 114) / 2072 * 100).toFixed(4)}cqw, ${((o.y + o.pic.pad) / 2072 * 100).toFixed(4)}cqw, 0)`;
       };
       const type = (o, u) => {
         o.plan.forEach((p) => {
