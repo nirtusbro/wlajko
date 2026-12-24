@@ -638,6 +638,8 @@
       if (r.kind === "duo") return `<div class="pc-duo">${r.items.map((m) => `<figure style="aspect-ratio:${m.ratio || "4/5"}" data-reveal>${m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}</figure>`).join("")}</div>`;
       // two cards afloat, turned toward each other, the second over the first
       if (r.kind === "float") return `<div class="pc-float" data-reveal>${r.items.map((m) => `<figure class="pc-float__card"><img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy"></figure>`).join("")}</div>`;
+      // a deck of cards, flipped through by deck()
+      if (r.kind === "deck") return `<div class="pc-deck" data-reveal><div class="pc-deck__stack">${r.items.map((m) => `<figure class="pc-deck__card"><img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy"></figure>`).join("")}</div></div>`;
       // one picture the full width of the page, as tall as it may be on the screen
       if (r.kind === "wide") return `<figure class="pc-wide" data-reveal${r.turn ? ` style="--turn:${r.turn}deg;--grow:${r.grow || 1}"` : ""}><img src="${r.src}" alt="${esc(r.alt || "")}" loading="lazy"></figure>`;
       // pictures one under the other, each with rounded corners
@@ -715,6 +717,7 @@
     if (p.aura) aura(p.aura);
     document.querySelectorAll(".pc-sets--sync").forEach(syncSets);
     document.querySelectorAll(".pc-social").forEach(social);
+    document.querySelectorAll(".pc-deck").forEach(deck);
     // a clip that plays once: when most of it is on screen, from the start,
     // and it stays on its last frame (reduced motion: straight to the end)
     document.querySelectorAll("video[data-once]").forEach((v) => {
@@ -1249,6 +1252,32 @@
       };
       requestAnimationFrame(tick);
     });
+  }
+
+  // a deck of cards, as in the reference film: the card in front, the next
+  // three peeking out above it, each a step smaller and darker, the two just
+  // shown peeking out below. Every beat the front card drops down behind and
+  // the next one snaps forward over it; the card at the very bottom fades
+  // away and comes round to the top of the deck unseen
+  function deck(el) {
+    const cards = [...el.querySelectorAll(".pc-deck__card")], N = cards.length, BEAT = 1100;
+    let cur = 0;
+    const set = (first) => cards.forEach((c, i) => {
+      let p = (i - cur + N) % N;
+      if (p >= N - 3) p -= N;
+      const was = +(c.dataset.p ?? p);
+      const q = Math.max(-3, Math.min(4, p)), a = Math.abs(q), k = 1 - .075 * a;
+      const ty = q >= 0 ? -q * 7 - (1 - k) * 50 : a * 7 + (1 - k) * 50;
+      c.style.transition = first || p > was ? "none" : "";
+      c.style.transform = `translateY(${ty.toFixed(2)}%) scale(${k.toFixed(3)})`;
+      c.style.setProperty("--shade", Math.min(.8, a * .24).toFixed(2));
+      c.style.opacity = q === 4 || q === -3 ? 0 : 1;
+      c.style.zIndex = p === 0 ? 20 : 10 - a;
+      c.dataset.p = p;
+    });
+    set(true);
+    if (reduced) return;
+    setInterval(() => { cur = (cur + 1) % N; set(false); }, BEAT);
   }
 
   function flow(el) {

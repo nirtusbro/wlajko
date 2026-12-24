@@ -218,7 +218,19 @@ window.SITE = {
           { src: "assets/img/td-post-1.webp", alt: "Over 27k cases of domestic violence reported each year", bg: "#1D1D1B" },
           { src: "assets/img/td-post-3.webp", alt: "In nearly 50% of cases, previous violence wasn’t reported", bg: "#710014" },
         ] },
-        { kind: "wide", src: "assets/img/td-collage.webp", turn: 7.7, grow: 1.08, alt: "The campaign posts laid out in rows: the stats, the calls to act, the black wedding dress" },
+        // the campaign posts as a deck: one in front, the next peeking out above,
+        // the last ones below, flipped through one after another
+        { kind: "deck", items: [
+          { src: "assets/img/td-deck-1.webp", alt: "Breaking the silence saves lives" },
+          { src: "assets/img/td-deck-2.webp", alt: "In nearly 50% of cases, previous violence wasn’t reported" },
+          { src: "assets/img/td-deck-3.webp", alt: "Till death do us part — let’s stop femicide together" },
+          { src: "assets/img/td-deck-4.webp", alt: "More than 120 children have been left without their mother" },
+          { src: "assets/img/td-deck-5.webp", alt: "The woman in the black wedding dress" },
+          { src: "assets/img/td-deck-6.webp", alt: "Your reaction can save a life" },
+          { src: "assets/img/td-deck-7.webp", alt: "How to report violence that is happening right now" },
+          { src: "assets/img/td-deck-8.webp", alt: "Over 69% of femicides are committed by intimate partners" },
+          { src: "assets/img/td-deck-9.webp", alt: "Till death do us part, on the streets of Belgrade" },
+        ] },
         // comments of support, four screens pulled in one after another for ever
         { kind: "social", src: "assets/img/td-social.svg", label: "Comments of support on social media" },
         // a press quote, smaller, leading into the closing one
