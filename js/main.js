@@ -1162,18 +1162,17 @@
       }) }));
       // the four screens are one strip, the same width each (P: 1812 of
       // frames and a gap that keeps the next one just out of sight while
-      // this one rests), going round for ever. Each cycle the whole strip is pulled
-      // one screen to the left; between pulls it keeps gliding slowly on, so
-      // it never stops: the pull takes over from the glide and gives way to
-      // it again. The frames go one beat apart, column by column, top to
-      // bottom, the leaving screen's first and the coming one right behind
-      const P = 1992, BEAT = .055, TC = 9, K = 6, B = -12;
+      // this one rests), going round for ever. Each cycle the strip is pulled
+      // one screen to the left and comes to a full rest. As in the reference
+      // film the pull runs as a wave across the strip, from the top down
+      // (SPAN: the delay from the top edge to the bottom), but a frame never
+      // starts before one beside it on its left (it follows a hair after,
+      // LAG), so none can run into another
+      const P = 1992, TC = 7.2, SPAN = .26, LAG = .03;
       // the pull, measured off the reference film: a slow gathering, a hard
       // pull through the middle, then a long glide to rest, no recoil
-      const T = 3.6, LUT = [0,.0032,.009,.0179,.0306,.0484,.0731,.1069,.1545,.2245,.3249,.4406,.5397,.6166,.6765,.7249,.7644,.7975,.8258,.8502,.8712,.8893,.9051,.9189,.9311,.9417,.9514,.9597,.9668,.9731,.9784,.983,.987,.9902,.9929,.9952,.9971,.9984,.9993,.9998,1];
+      const T = 3.5, LUT = [0,.0032,.009,.0179,.0306,.0484,.0731,.1069,.1545,.2245,.3249,.4406,.5397,.6166,.6765,.7249,.7644,.7975,.8258,.8502,.8712,.8893,.9051,.9189,.9311,.9417,.9514,.9597,.9668,.9731,.9784,.983,.987,.9902,.9929,.9952,.9971,.9984,.9993,.9998,1];
       const curve = (u) => { const q = Math.min(1, Math.max(0, u / T)) * 40, k = Math.min(39, Math.floor(q)); return LUT[k] + (LUT[k + 1] - LUT[k]) * (q - k); };
-      const speed = (u) => (curve(u + .02) - curve(u - .02)) / .04 / 1.15;
-      const PULL = P - K * TC;
       scr.forEach((sc) => {
         sc.fr.sort((p, q) => p.x - q.x || p.y - q.y);
         sc.fr.forEach((o) => { const r = o.f.querySelector("rect"); o.w = +r.getAttribute("width") + 2; o.h = +r.getAttribute("height") + 2; });
@@ -1218,18 +1217,28 @@
       // where each screen sits this cycle: -1 just gone, 0 leaving, 1 coming,
       // 2 next after; the first screen starts already in, being typed
       let cur = N - 1, clock = 0, last = performance.now(), t0 = -(T + 1.5);
+      const wave = () => {
+        const all = [];
+        for (let r = -1; r <= 2; r++) scr[(cur + r + N) % N].fr.forEach((o) => { o.r = r; o.gx = o.x + r * P; all.push(o); });
+        all.sort((p, q) => p.gx - q.gx);
+        all.forEach((o, i) => {
+          o.d = (o.y + o.h / 2) / 940 * SPAN;
+          for (let j = 0; j < i; j++) {
+            const l = all[j];
+            if (l.gx + l.w <= o.gx + 1 && l.y < o.y + o.h && o.y < l.y + l.h) o.d = Math.max(o.d, l.d + LAG);
+          }
+        });
+      };
+      wave();
       const tick = (now) => {
         clock += Math.min(.1, (now - last) / 1000); last = now;
         let t = clock - t0;
-        if (t >= TC) { t0 += TC; t -= TC; cur = (cur + 1) % N; scr[(cur + 2) % N] && clear(scr[(cur + 2) % N]); }
-        let rank = 0;
+        if (t >= TC) { t0 += TC; t -= TC; cur = (cur + 1) % N; clear(scr[(cur + 2) % N]); wave(); }
         for (let r = -1; r <= 2; r++) {
-          const s = scr[(cur + r + N) % N];
-          s.fr.forEach((o) => {
-            const d = r < 0 ? 0 : rank++ * BEAT;
-            place(o, r * P + B - K * t - PULL * curve(t - d), speed(t - d));
+          scr[(cur + r + N) % N].fr.forEach((o) => {
+            place(o, r * P - P * curve(t - o.d), 0);
             if (r === 1) {
-              if (o.typeAt < 0 && t - d > T * .6) o.typeAt = clock;
+              if (o.typeAt < 0 && t - o.d > T * .6) o.typeAt = clock;
               if (o.typeAt >= 0) type(o, clock - o.typeAt);
             }
           });
