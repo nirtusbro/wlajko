@@ -219,17 +219,20 @@ window.SITE = {
           { src: "assets/img/td-post-3.webp", alt: "In nearly 50% of cases, previous violence wasn’t reported", bg: "#710014" },
         ] },
         // the campaign posts as a deck: one in front, the next peeking out above,
-        // the last ones below, flipped through one after another
+        // the last ones below, flipped through one after another; no two of one
+        // colour follow each other, round the whole deck too
         { kind: "deck", items: [
-          { src: "assets/img/td-deck-1.webp", alt: "Breaking the silence saves lives" },
-          { src: "assets/img/td-deck-2.webp", alt: "In nearly 50% of cases, previous violence wasn’t reported" },
-          { src: "assets/img/td-deck-3.webp", alt: "Till death do us part — let’s stop femicide together" },
-          { src: "assets/img/td-deck-4.webp", alt: "More than 120 children have been left without their mother" },
-          { src: "assets/img/td-deck-5.webp", alt: "The woman in the black wedding dress" },
-          { src: "assets/img/td-deck-6.webp", alt: "Your reaction can save a life" },
-          { src: "assets/img/td-deck-7.webp", alt: "How to report violence that is happening right now" },
-          { src: "assets/img/td-deck-8.webp", alt: "Over 69% of femicides are committed by intimate partners" },
-          { src: "assets/img/td-deck-9.webp", alt: "Till death do us part, on the streets of Belgrade" },
+          { src: "assets/img/td-deck-bride.webp", alt: "The woman in the black wedding dress on a Belgrade street" },
+          { src: "assets/img/td-deck-report.webp", alt: "How to report violence that is happening right now" },
+          { src: "assets/img/td-deck-breaking.webp", alt: "Breaking the silence saves lives" },
+          { src: "assets/img/td-post-2.webp", alt: "Over 69% of femicides are committed by intimate partners" },
+          { src: "assets/img/td-deck-longer.webp", alt: "The longer violence goes unreported, the greater the risk of femicide" },
+          { src: "assets/img/td-deck-smrt.webp", alt: "Till death do us part — let’s prevent femicide together" },
+          { src: "assets/img/td-deck-support.webp", alt: "How to support a woman experiencing violence" },
+          { src: "assets/img/td-post-3.webp", alt: "In nearly 50% of cases, previous violence wasn’t reported" },
+          { src: "assets/img/td-deck-prevent.webp", alt: "Let’s prevent femicide together. Call SOS Hotline: 0800 100 007" },
+          { src: "assets/img/td-deck-120.webp", alt: "More than 120 children have been left without their mother" },
+          { src: "assets/img/td-deck-reakcija.webp", alt: "Your reaction can save a life" },
         ] },
         // comments of support, four screens pulled in one after another for ever
         { kind: "social", src: "assets/img/td-social.svg", label: "Comments of support on social media" },
