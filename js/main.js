@@ -1196,12 +1196,13 @@
         });
         o.like.forEach((e) => e.classList.toggle("is-on", u >= o.likeAt));
       };
-      // the strip runs the full width of the page and fades out at its edges
+      // one screen fills the picture, as wide as the page allows and no
+      // taller than the screen; frames fade out at its edges as they go
       const svgEl = el.querySelector("svg");
+      svgEl.setAttribute("viewBox", "-114 0 2072 940");
       const fit = () => {
-        const pw = el.clientWidth || innerWidth, h = Math.min(innerHeight * .9, pw * 940 / 2072), vw = pw * 940 / h;
-        svgEl.setAttribute("viewBox", `${(922 - vw / 2).toFixed(1)} 0 ${vw.toFixed(1)} 940`);
-        svgEl.style.height = `${h}px`;
+        const pw = el.clientWidth || innerWidth, w = Math.min(pw, innerHeight * .9 * 2072 / 940);
+        svgEl.style.width = `${w}px`; svgEl.style.height = `${w * 940 / 2072}px`;
       };
       fit(); addEventListener("resize", fit);
       scr.forEach(clear);
