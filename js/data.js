@@ -317,6 +317,8 @@ window.SITE = {
       // css/plazma/plazma.css (see css/plazma/CLAUDE.md); the page round it
       // in the mat's own red
       light: "plazma-light",
+      // everything stays where it is: no reveal on scroll anywhere on the page
+      still: true,
       pageBg: "#cb1720",
       // the mat runs under the hero too, the title in white on it
       heroFg: "#fff", heroDark: true,

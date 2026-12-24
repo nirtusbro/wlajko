@@ -728,6 +728,8 @@
     // the page colour on the root, the body clear, so the smoke layer
     // (behind everything) shows through it
     document.documentElement.style.background = p.pageBg || "";
+    // a page that stands still: nothing on it slides or fades in on scroll
+    document.documentElement.classList.toggle("is-still", !!p.still);
     document.body.style.background = p.pageBg ? "transparent" : "";
     if (p.heroAnchor) heroAnchor(p.heroAnchor);
     document.querySelectorAll(".pc-sky").forEach(sky);
