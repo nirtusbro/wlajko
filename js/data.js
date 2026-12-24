@@ -316,6 +316,8 @@ window.SITE = {
       // the 12 px grid over the roll's light and shadow, both scrolling with
       // the page from its top, so every cut-out shows the same grid in step
       pageBg: "url(assets/img/cp-grid-12.svg) left top / 120px 120px repeat, url(assets/img/cp-pvc-roll.webp) center top / 100% 10080px repeat-y #d51a22",
+      // the mat runs under the hero too, the title in white on it
+      heroFg: "#fff", heroDark: true,
       size: "big", shape: "arch", bg: "#FEC5E8", fg: "#013A17",
       text: [], contribution: [], media: []
     },
