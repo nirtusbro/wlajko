@@ -202,7 +202,9 @@ window.SITE = {
           // over the middle: the whole picture on the left, two small ones to come beside it
           { r: [475, -35, 919, 215], src: "assets/img/td-bfw-5.webp", alt: "Three women in front of the campaign wall of the Autonomous Women's Center, Belgrade" },
           { r: [943, -35, 1182, 215], src: "assets/img/td-bfw-8.webp", pos: "50% 40%", alt: "A model in a wide black hat and long black gloves backstage" }, { r: [1206, -35, 1445, 215], src: "assets/img/td-bfw-7.webp", pos: "12% 50%", alt: "A camera screen recording a statement in front of the campaign wall" },
-          { r: [461, 271, 1459, 809] },
+          // the runway film, looping; the title moved down to its left corner
+          // so the runway and the screens over it are clear
+          { r: [475, 285, 1445, 795], video: "assets/img/td-bfw-9.mp4", poster: "assets/img/td-bfw-9.jpg", alt: "The runway of Belgrade Fashion Week under red light, the campaign film on the screens above" },
           { r: [475, 865, 1445, 1253], src: "assets/img/td-bfw-4.webp", pos: "55% 18%", alt: "A model in a black gown walking among the guests and the cameras" },
           // right: over and under
           { r: [1515, 45, 1875, 425], src: "assets/img/td-bfw-2.webp", pos: "50% 40%", alt: "A woman in a black satin gown on the runway holding a sign: Dok nas smrt ne rastavi" },
