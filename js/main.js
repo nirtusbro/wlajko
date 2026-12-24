@@ -637,7 +637,7 @@
       // two photos on their own, side by side on a black screen
       if (r.kind === "duo") return `<div class="pc-duo">${r.items.map((m) => `<figure style="aspect-ratio:${m.ratio || "4/5"}" data-reveal>${m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}</figure>`).join("")}</div>`;
       // a press quote, smaller, set just before the closing one
-      if (r.kind === "press") return `<figure class="pc-press" data-reveal><img src="${r.src}" alt="${esc(r.alt || "")}" loading="lazy"></figure>`;
+      if (r.kind === "press") return `<figure class="pc-press" data-reveal><img class="pc-press__words" src="${r.src}" alt="${esc(r.alt || "")}" loading="lazy">${r.logo ? `<i></i><img class="pc-press__logo" src="${r.logo}" alt="${esc(r.by || "")}" loading="lazy">` : ""}</figure>`;
       // a closing quote
       if (r.kind === "quote" && r.img) return `<figure class="pc-quote pc-quote--photo" data-reveal><div class="pc-quote__frame">${r.photo ? `<img class="pc-quote__photo" src="${r.photo}" alt="" loading="lazy">` : ""}<img class="pc-quote__words" src="${r.img}" alt="${esc(r.text)}"><img class="pc-quote__by" src="${r.byImg}" alt="${esc(r.by)}"></div></figure>`;
       if (r.kind === "quote") return `<blockquote class="pc-quote" data-reveal><p>${esc(r.text)}</p>${r.by ? `<footer class="wk-small">${esc(r.by)}</footer>` : ""}</blockquote>`;
@@ -1163,7 +1163,7 @@
       // it never stops: the pull takes over from the glide and gives way to
       // it again. The frames go one beat apart, column by column, top to
       // bottom, the leaving screen's first and the coming one right behind
-      const P = 1992, BEAT = .055, TC = 9, K = 6, B = 27;
+      const P = 1992, BEAT = .055, TC = 9, K = 6, B = -12;
       // the pull, measured off the reference film: a slow gathering, a hard
       // pull through the middle, then a long glide to rest, no recoil
       const T = 3.6, LUT = [0,.0032,.009,.0179,.0306,.0484,.0731,.1069,.1545,.2245,.3249,.4406,.5397,.6166,.6765,.7249,.7644,.7975,.8258,.8502,.8712,.8893,.9051,.9189,.9311,.9417,.9514,.9597,.9668,.9731,.9784,.983,.987,.9902,.9929,.9952,.9971,.9984,.9993,.9998,1];
