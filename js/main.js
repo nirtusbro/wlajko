@@ -1174,7 +1174,7 @@
         const pic = m.video ? document.createElement("video") : document.createElement("img");
         if (m.video) { pic.src = m.video; if (m.poster) pic.poster = m.poster; pic.muted = true; pic.playsInline = true; pic.preload = "auto"; }
         else { pic.src = m.src; pic.alt = m.alt || ""; }
-        Object.assign(pic.style, { width: U(box[2]), height: U(box[3]), borderRadius: U(rad) });
+        Object.assign(pic.style, { width: U(box[2]), height: U(box[3]), borderRadius: U(rad), objectPosition: m.pos || "" });
         over.append(pic);
         f._pic = { pic, x: box[0], y: box[1] };
       });
