@@ -246,6 +246,8 @@ window.SITE = {
             { s: 2, f: 1, pad: 12, src: "assets/img/td-social-8.webp", alt: "A story: the performer bent over on the stage" },
             { s: 2, f: 2, pad: 10, src: "assets/img/td-social-6.webp", alt: "ELLE Serbia: “Never close the door on her”, on the launch of the campaign" },
             { s: 2, f: 6, pad: 0, src: "assets/img/td-social-9.webp", pos: "64% 50%", alt: "The black wedding dress, close up: the embroidered cape, the hands, the bouquet" },
+            { s: 1, f: 0, pad: 2, fit: "contain", src: "assets/img/td-social-10.webp", alt: "“A black wedding dress mourns and warns.” — Ona" },
+            { s: 3, f: 6, pad: 2, fit: "contain", src: "assets/img/td-social-11.webp", alt: "Gloria: “Till death do us part”, when a symbol of love becomes a symbol of the fight" },
             { s: 3, f: 2, pad: 12, src: "assets/img/td-social-7.webp", alt: "An art performance to raise awareness of femicide" },
           ] },
         // a press quote, smaller, leading into the closing one
