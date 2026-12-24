@@ -1262,8 +1262,15 @@
       // the films of a screen start from their beginning each time it comes
       // in, so it is always the same part seen, and stop once it has gone
       scr.forEach((sc) => { sc.vids = sc.fr.filter((o) => o.pic && o.pic.pic.tagName === "VIDEO").map((o) => o.pic.pic); });
-      const start = (sc) => sc.vids.forEach((v) => { v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); });
+      // A film is wound back to its start a whole cycle ahead, while its
+      // screen is still out of sight, so that when the screen is pulled in it
+      // only has to start: winding back (a seek and a fresh decode) at that
+      // moment held up the pull itself
+      const ready = (sc) => sc.vids.forEach((v) => { v.pause(); if (v.currentTime) v.currentTime = 0; });
+      const start = (sc) => sc.vids.forEach((v) => { const p = v.play(); if (p) p.catch(() => {}); });
       const stop = (sc) => sc.vids.forEach((v) => v.pause());
+      // and the pictures are decoded up front, not when they first come in
+      over.querySelectorAll("img").forEach((i) => i.decode && i.decode().catch(() => {}));
       const N = scr.length;
       if (reduced) {
         let i = 0;
@@ -1287,11 +1294,13 @@
         });
       };
       wave();
-      start(scr[(cur + 1) % N]);
+      start(scr[(cur + 1) % N]); ready(scr[(cur + 2) % N]); ready(scr[cur]);
       const tick = (now) => {
         clock += Math.min(.1, (now - last) / 1000); last = now;
         let t = clock - t0;
         if (t >= TC) { t0 += TC; t -= TC; cur = (cur + 1) % N; clear(scr[(cur + 2) % N]); wave(); stop(scr[(cur - 1 + N) % N]); start(scr[(cur + 1) % N]); }
+        // the screen next after wound back once the one before it has gone
+        else if (t > T + 1 && !scr[(cur + 2) % N].wound) { scr.forEach((x) => { x.wound = false; }); scr[(cur + 2) % N].wound = true; ready(scr[(cur + 2) % N]); }
         for (let r = -1; r <= 2; r++) {
           scr[(cur + r + N) % N].fr.forEach((o) => {
             place(o, r * P - P * curve(t - o.d));
