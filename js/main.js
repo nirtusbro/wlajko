@@ -1293,18 +1293,19 @@
         });
       };
       wave();
-      scr[(cur + 1) % N].on = true; start(scr[(cur + 1) % N]); ready(scr[(cur + 2) % N]); ready(scr[cur]);
+      start(scr[(cur + 1) % N]); ready(scr[(cur + 2) % N]); ready(scr[cur]);
+      let gone = false, cued = false;
       const tick = (now) => {
         clock += Math.min(.1, (now - last) / 1000); last = now;
         let t = clock - t0;
-        if (t >= TC) { t0 += TC; t -= TC; cur = (cur + 1) % N; clear(scr[(cur + 2) % N]); wave(); stop(scr[cur]); scr[(cur + 1) % N].on = false; }
-        // a screen's films hold still while it is pulled in, and play once
-        // it has come to rest; the leaving screen's films stop as it goes.
-        // Films decoding while the strip moves held the pull up
-        const inc = scr[(cur + 1) % N];
-        if (!inc.on && t > T * .92) { inc.on = true; start(inc); }
-        // the screen next after wound back once the one before it has gone
-        else if (t > T + 1 && !scr[(cur + 2) % N].wound) { scr.forEach((x) => { x.wound = false; }); scr[(cur + 2) % N].wound = true; ready(scr[(cur + 2) % N]); }
+        if (t >= TC) { t0 += TC; t -= TC; cur = (cur + 1) % N; clear(scr[(cur + 2) % N]); wave(); gone = cued = false; }
+        // Films play all the way through their screen's pull in, its rest
+        // and its pull out; but every start, stop and winding back is done
+        // while the strip stands still, never in a pull: those were what
+        // held the pull up. A screen's films start just before it is pulled
+        // in, and stop and wind back once it has gone
+        if (!gone && t > T + .2) { gone = true; ready(scr[cur]); }
+        if (!cued && t > TC - .25) { cued = true; start(scr[(cur + 2) % N]); }
         for (let r = -1; r <= 2; r++) {
           scr[(cur + r + N) % N].fr.forEach((o) => {
             place(o, r * P - P * curve(t - o.d));
