@@ -40,7 +40,7 @@ When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in 
 ## Citylight
 
 - `css/plazma/city/`: `street.webp` (the whole street photo with the citylight's hole, alpha kept), `citylight.webp` (the citylight cut out of it) and `city.css`. That CSS is loaded in `project.html` after the KV's. The markup is the `city` row in `renderProject`, right after the KV in `js/data.js`. Its crumbs are `crumbs-06.png` from `css/plazma/crumbs/`.
-- The pictures in `.pl-city` take no automatic cast (`data-cast="none"`). The street photo floats at foil level (object shadow, set in `css/style.css`, it falls into its hole too); the citylight has its one shadow from `city.css`, towards 5 o'clock. Keep the 510 : 1152 width ratio and the vertical place on desktop. No animation. Don't rebuild a frame round the hole.
+- The pictures in `.pl-city` take no automatic cast (`data-cast="none"`). Layers: the mat; photographic prints resting on it (contact shadow like the crumbs, set in `css/style.css` for the street and billboard photos); cutouts floating at foil level with the big shadow towards 5 o'clock (`city.css`, `billboard.css`). Keep the 510 : 1152 width ratio and the vertical place on desktop. No animation. Don't rebuild a frame round the hole.
 
 ## Analog photographs
 
