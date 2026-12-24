@@ -338,8 +338,17 @@ window.SITE = {
         "When production finally resumed, the very first batches were donated to kindergartens across Serbia. After all, we knew exactly who had the least patience to wait."
       ],
       contribution: [],
-      // for now the whole roll, top to bottom, to look the mat over
-      media: [{ kind: "space", h: "9000px" }]
+      media: [
+        // crumbs over a screen and a half of mat, placed by hand, then the line
+        { kind: "crumbs", h: "150svh", items: [
+          { n: "03", x: 9, y: 4 }, { n: "06", x: 71, y: 10 }, { n: "10", x: 40, y: 22 },
+          { n: "05", x: 88, y: 37 }, { n: "07", x: 16, y: 45 }, { n: "01", x: 58, y: 55 },
+          { n: "08", x: 84, y: 66 }, { n: "04", x: 30, y: 78 }, { n: "09", x: 62, y: 90 },
+        ] },
+        { kind: "kv", lines: ["All you need", "is a crumb", "of patience."] },
+        // the rest of the roll, for now
+        { kind: "space", h: "60svh" }
+      ]
     },
     {
       slug: "5ica-postpaid", client: "mts", title: "5ica Postpaid", local: "5ica",
