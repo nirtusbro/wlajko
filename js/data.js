@@ -321,7 +321,16 @@ window.SITE = {
       // the title in the hero, line by line
       heroLines: ["The Crumb", "of Patience"],
       size: "big", shape: "arch", bg: "#FEC5E8", fg: "#013A17",
-      text: [], contribution: [],
+      text: [
+        "When a fire at the Bambi factory brought production to a halt, our task was to find the best possible way to break the news to an entire country. Serbia was about to face something it had never quite imagined. <strong>Life without Plazma.</strong>",
+        "For generations, Serbia’s most beloved biscuit has been part of our childhoods, our daily rituals and our collective memory. And as the last packs disappeared from store shelves, we were left with nothing but crumbs.",
+        "Fortunately, in a country where ground Plazma is just as loved as the biscuit itself, even the crumbs are an iconic brand asset.",
+        "We arranged a handful of them around the unmistakable silhouette of the missing biscuit and gave the brand’s long-standing tagline, “All you need,” a new ending.",
+        "<strong>ALL YOU NEED IS A CRUMB OF PATIENCE.</strong>",
+        "At a time when the wrong words could easily have sparked panic, we stayed true to the warmth and optimism that had made Plazma a household favourite for generations. We wanted to inspire empathy and solidarity, reminding people just how much we all had in common with a biscuit we were suddenly missing.",
+        "When production finally resumed, the very first batches were donated to kindergartens across Serbia. After all, we knew exactly who had the least patience to wait."
+      ],
+      contribution: [],
       // for now the whole roll, top to bottom, to look the mat over
       media: [{ kind: "space", h: "9000px" }]
     },
