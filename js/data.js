@@ -319,6 +319,8 @@ window.SITE = {
       light: "plazma-light",
       // everything stays where it is: no reveal on scroll anywhere on the page
       still: true,
+      // crumbs lying in the big title's shadow (% of the lettering)
+      titleCrumbs: [{ n: "01", x: 22, y: 41 }, { n: "06", x: 62, y: 40 }, { n: "05", x: 3, y: 96 }, { n: "10", x: 90, y: 97 }, { n: "02", x: 4, y: 42 }, { n: "05", x: 95, y: 36 }, { n: "01", x: 46, y: 99 }],
       // crumbs on the mat right of About, under Accolades (% of that column)
       sideCrumbs: [{ n: "07", x: 8, y: 52 }, { n: "03", x: 62, y: 60 }, { n: "10", x: 30, y: 78 }, { n: "05", x: 78, y: 88 }],
       pageBg: "#cb1720",
@@ -351,10 +353,10 @@ window.SITE = {
           { n: "08", x: 84, y: 66 }, { n: "04", x: 30, y: 78 }, { n: "09", x: 62, y: 90 },
         ] },
         // "KV" written big, over the KV
-        { kind: "line", lines: ["KV"], crumbs: [{ n: "03", x: 12, y: 20 }, { n: "10", x: 66, y: 8 }, { n: "06", x: 84, y: 62 }, { n: "01", x: 26, y: 78 }] },
+        { kind: "line", lines: ["KV"], tcrumbs: [{ n: "05", x: 40, y: 86 }, { n: "01", x: 88, y: 78 }, { n: "10", x: 8, y: 92 }], crumbs: [{ n: "03", x: 12, y: 20 }, { n: "10", x: 66, y: 8 }, { n: "06", x: 84, y: 62 }, { n: "01", x: 26, y: 78 }] },
         { kind: "kv", crumbs: [{ n: "02", x: 8, y: 30 }, { n: "08", x: 88, y: 58 }, { n: "09", x: 74, y: 12 }, { n: "07", x: 12, y: 70 }, { n: "05", x: 90, y: 88 }, { n: "10", x: 22, y: 6 }] },
         // "OOH" written big between the KV and the mockup
-        { kind: "line", lines: ["OOH"], crumbs: [{ n: "05", x: 20, y: 40 }, { n: "04", x: 70, y: 70 }, { n: "01", x: 8, y: 10 }, { n: "03", x: 86, y: 18 }, { n: "06", x: 36, y: 82 }] },
+        { kind: "line", lines: ["OOH"], tcrumbs: [{ n: "10", x: 26, y: 86 }, { n: "05", x: 92, y: 70 }, { n: "01", x: 58, y: 88 }], crumbs: [{ n: "05", x: 20, y: 40 }, { n: "04", x: 70, y: 70 }, { n: "01", x: 8, y: 10 }, { n: "03", x: 86, y: 18 }, { n: "06", x: 36, y: 82 }] },
         // the citylight cut out of its street
         { kind: "city", crumbs: [{ n: "02", x: 52, y: 6 }, { n: "08", x: 88, y: 12 }, { n: "07", x: 60, y: 46 }, { n: "09", x: 70, y: 92 }, { n: "10", x: 2, y: 96 }] },
         // the rest of the roll, for now

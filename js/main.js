@@ -676,7 +676,8 @@
       </section></div>`;
       // a big written line, in the face, size and white of the project title,
       // casting as a title
-      if (r.kind === "line") return `<div class="pc-on">${bits(r)}<h2 class="pc-title pc-title--lines pc-line">${r.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</h2></div>`;
+      // crumbs in the title's own shadow (tcrumbs, in % of the lettering)
+      if (r.kind === "line") return `<div class="pc-on">${bits(r)}<div class="pc-tc pc-tc--line">${(r.tcrumbs || []).map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:${c.x}%;top:${c.y}%"></span>`).join("")}<h2 class="pc-title pc-title--lines pc-line">${r.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</h2></div></div>`;
       if (r.kind === "space") return `<div class="pc-space pc-on" style="height:${r.h}" aria-hidden="true">${bits(r)}</div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`
@@ -723,7 +724,9 @@
         ${p.heroObject && p.heroObject.crumbs ? `<div class="pc-crumbs" aria-hidden="true">${p.heroObject.crumbs.map((c) => `<span data-crumbs="${c.n}" class="pc-crumb pc-crumb--${c.at}"></span>`).join("")}</div>` : ""}
         ${p.heroObject ? `<div class="pc-hover" data-cast="object"><img class="pc-hover__obj" src="${p.heroObject.src}" alt="${esc(p.heroObject.alt || "")}"></div>` : ""}
         <div class="pc-hero__text">
+          ${p.titleCrumbs ? `<div class="pc-tc">${p.titleCrumbs.map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:${c.x}%;top:${c.y}%"></span>`).join("")}` : ""}
           <h1 class="pc-title${p.heroLines ? " pc-title--lines" : ""}">${p.heroLines ? p.heroLines.map((l) => `<span>${esc(l)}</span>`).join("") : esc(p.title)}</h1>
+          ${p.titleCrumbs ? "</div>" : ""}
           <p class="wk-small pc-hero__sub">${p.localAbove ? `${esc(p.local)}<br>${esc(p.partner || p.client)}` : `${esc(p.partner || p.client)}${p.local && p.local !== p.title && p.slug !== "misc" ? ` <i>•</i> ${esc(p.local)}` : ""}`}</p>
         </div>
       </header>
