@@ -356,7 +356,7 @@ window.SITE = {
         // the citylight cut out of its street
         { kind: "city", crumbs: [{ n: "02", x: 52, y: 6 }, { n: "08", x: 88, y: 12 }, { n: "07", x: 60, y: 46 }, { n: "09", x: 70, y: 92 }, { n: "10", x: 2, y: 96 }] },
         // the rest of the roll, for now
-        { kind: "space", h: "60svh" }
+        { kind: "space", h: "60svh", crumbs: [{ n: "04", x: 14, y: 12 }, { n: "06", x: 58, y: 24 }, { n: "01", x: 84, y: 8 }, { n: "03", x: 34, y: 52 }, { n: "08", x: 76, y: 60 }, { n: "05", x: 8, y: 78 }] }
       ]
     },
     {

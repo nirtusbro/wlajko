@@ -676,7 +676,7 @@
       // a big written line, in the face, size and white of the project title,
       // casting as a title
       if (r.kind === "line") return `<div class="pc-on">${bits(r)}<h2 class="pc-title pc-title--lines pc-line">${r.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</h2></div>`;
-      if (r.kind === "space") return `<div class="pc-space" style="height:${r.h}" aria-hidden="true"></div>`;
+      if (r.kind === "space") return `<div class="pc-space pc-on" style="height:${r.h}" aria-hidden="true">${bits(r)}</div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`
         : `<figure class="pc-flow__center" style="--r:${r.center.ratio}"><img src="${r.center.src}" alt="${esc(r.center.alt)}"></figure>`) : ""}${r.items.map((m, i) => {
