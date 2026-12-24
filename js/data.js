@@ -214,7 +214,7 @@ window.SITE = {
           { src: "assets/img/td-card-2.webp", alt: "Your reaction can save a life" },
         ] },
         // three phones
-        { kind: "handsets", notch: false, items: [
+        { kind: "handsets", notch: false, corners: true, items: [
           { src: "assets/img/td-post-1.webp", alt: "Over 27k cases of domestic violence reported each year", fit: "contain", bg: "#1D1D1B" },
           { src: "assets/img/td-post-2.webp", alt: "Over 69% of femicides are committed by intimate partners", fit: "contain", bg: "#D4C8BE", ink: "#1D1D1B" },
           { src: "assets/img/td-post-3.webp", alt: "In nearly 50% of cases, previous violence wasn’t reported", fit: "contain", bg: "#710014" },
