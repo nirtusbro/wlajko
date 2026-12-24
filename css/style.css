@@ -1009,3 +1009,6 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 .pc-on { position: relative; }
 .pc-on--flat { height: 0; }
 .plazma-light .pc-side { position: relative; }
+/* the crumbs in the citylight hole are placed for the desktop layout; the
+   portrait phone layout moves the photo, so there they stay out */
+@media (max-width: 700px) and (orientation: portrait) { .plazma-light .pl-city > [data-crumbs] { display: none; } }
