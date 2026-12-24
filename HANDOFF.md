@@ -48,8 +48,9 @@ Otvoreno: femicide video u traci komentara traje 16 s, a ekran je u kadru oko 11
 Koncept: „the missing piece“. Cela stranica je radna površina na crvenoj podlozi za sečenje (cutting mat). Iz fotografija su isečeni objekti (bilbordi, citylightovi, POS, digitalni formati). Na njihovom mestu je providna silueta kroz koju se vidi podloga. Isečeni deo stoji pored, u istoj perspektivi. Na skrol se delovi razdvajaju i na trenutak spoje sa svojim negativom. Na početnoj strani: fotografija stola sa isečenim keksom. Na ulasku u projekat vidi se cela fotografija, sa keksom na mestu. Bez UI kartica, okvira i gradijenata. Kontaktne senke i ponegde mrvice su dozvoljene.
 
 Urađeno:
-- `assets/img/cp-mat.svg`: jedno polje podloge (125 × 125), rekonstruisano iz poslate slike. Ponavlja se bez šava.
-- `pageBg` projekta ga postavlja na celu stranicu, u fiksnoj veličini od 120 px i poravnato od vrha dokumenta. Zato svaki providni isečak pokazuje istu mrežu.
+- Podloga iz paketa „Plazma-roll-web“: `assets/img/cp-grid-12.svg` (mreža 12 × 12 px, polje 120 px) preko `assets/img/cp-pvc-roll.webp` (rolna 2400 × 10080 sa svetlom i senkama, ponavlja se vertikalno).
+- `pageBg` projekta postavlja kontinuiranu rolnu na celu stranicu (`--start: 0`). Skroluje se sa sadržajem, pa svaki providni isečak pokazuje istu mrežu.
+- Klasa `.plazma-roll` u `css/style.css` je za sekciju koja je zaseban kadar. `--start` bira pojas rolne: 120 (čisto), 1560 (senka zdesna), 3000, 4440 (senka sleva), 5880, 7320 (senka prozora), 8760 px. Važi za kadar visine 1200 px.
 
 Sledeće:
 - originalni SVG podloge, ako postoji, da zameni rekonstrukciju;

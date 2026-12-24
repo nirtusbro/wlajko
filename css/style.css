@@ -950,3 +950,16 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
   .js [data-reveal], .js .acc__table tbody tr { opacity: 1; transform: none; }
   .intro { display: none; }
 }
+
+/* The Crumb of Patience: the red PVC cutting mat (from the art director's
+   kit). A section that stands as a shot of its own takes the middle of one
+   of the roll's seven bands with --start: 120, 1560 (shadow from the right),
+   3000, 4440 (shadow from the left), 5880, 7320 (window shadow) or 8760px,
+   for a shot 1200px tall. The grid is 12 x 12 CSS px at every width */
+.plazma-roll {
+  background-color: #d51a22;
+  background-image: url(../assets/img/cp-grid-12.svg), url(../assets/img/cp-pvc-roll.webp);
+  background-repeat: repeat, repeat-y;
+  background-size: 120px 120px, 100% 10080px;
+  background-position: left top, center calc(0px - var(--start, 0px));
+}
