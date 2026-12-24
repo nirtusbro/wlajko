@@ -659,8 +659,9 @@
       // each with the one title shadow of kv-static.css
       if (r.kind === "kv") return `<section class="pl-still" aria-label="Plazma – Mrvica strpljenja"><div class="kv-art">
         <img class="kv-contour" src="css/plazma/kv/contour.webp" data-cast="none" alt="Kontura Plazma keksa od mrvica">
-        ${[["sve.png", "Sve što ti treba!", 11.363636363636363, 31.166666666666668], ["mrvica.png", "je mrvica strpljenja...", 23.90909090909091, 58.833333333333336], ["uskoro.png", "Vidimo se uskoro!", 81.81818181818181, 46.666666666666664], ["plazma.png", "Plazma", 92.0909090909091, 18.25]]
-          .map(([f, alt, top, w]) => `<img class="kv-print" data-cast="none" src="css/plazma/kv/${f}" alt="${alt}" style="left:50%;top:${top}%;width:${w}%">`).join("")}
+        ${[["sve.png", "Sve što ti treba!", 11.363636363636363, 31.166666666666668], ["mrvica.png", "je mrvica strpljenja...", 23.90909090909091, 58.833333333333336], ["uskoro.png", "Vidimo se uskoro!", 81.81818181818181, 46.666666666666664, 50], ["plazma.png", "Plazma", 92.0909090909091, 18.25, 50]]
+          // up: lifted by a few px, a little under half a cell of the 120 px grid
+          .map(([f, alt, top, w, up]) => `<img class="kv-print" data-cast="none" src="css/plazma/kv/${f}" alt="${alt}" style="left:50%;top:${up ? `calc(${top}% - ${up}px)` : `${top}%`};width:${w}%">`).join("")}
       </div></section>`;
       if (r.kind === "space") return `<div class="pc-space" style="height:${r.h}" aria-hidden="true"></div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
