@@ -1263,9 +1263,8 @@
       // in, so it is always the same part seen, and stop once it has gone
       scr.forEach((sc) => { sc.vids = sc.fr.filter((o) => o.pic && o.pic.pic.tagName === "VIDEO").map((o) => o.pic.pic); });
       // A film is wound back to its start a whole cycle ahead, while its
-      // screen is still out of sight, so that when the screen is pulled in it
-      // only has to start: winding back (a seek and a fresh decode) at that
-      // moment held up the pull itself
+      // screen is still out of sight, so that when it comes to rest it only
+      // has to start
       const ready = (sc) => sc.vids.forEach((v) => { v.pause(); if (v.currentTime) v.currentTime = 0; });
       const start = (sc) => sc.vids.forEach((v) => { const p = v.play(); if (p) p.catch(() => {}); });
       const stop = (sc) => sc.vids.forEach((v) => v.pause());
@@ -1294,11 +1293,16 @@
         });
       };
       wave();
-      start(scr[(cur + 1) % N]); ready(scr[(cur + 2) % N]); ready(scr[cur]);
+      scr[(cur + 1) % N].on = true; start(scr[(cur + 1) % N]); ready(scr[(cur + 2) % N]); ready(scr[cur]);
       const tick = (now) => {
         clock += Math.min(.1, (now - last) / 1000); last = now;
         let t = clock - t0;
-        if (t >= TC) { t0 += TC; t -= TC; cur = (cur + 1) % N; clear(scr[(cur + 2) % N]); wave(); stop(scr[(cur - 1 + N) % N]); start(scr[(cur + 1) % N]); }
+        if (t >= TC) { t0 += TC; t -= TC; cur = (cur + 1) % N; clear(scr[(cur + 2) % N]); wave(); stop(scr[cur]); scr[(cur + 1) % N].on = false; }
+        // a screen's films hold still while it is pulled in, and play once
+        // it has come to rest; the leaving screen's films stop as it goes.
+        // Films decoding while the strip moves held the pull up
+        const inc = scr[(cur + 1) % N];
+        if (!inc.on && t > T * .92) { inc.on = true; start(inc); }
         // the screen next after wound back once the one before it has gone
         else if (t > T + 1 && !scr[(cur + 2) % N].wound) { scr.forEach((x) => { x.wound = false; }); scr[(cur + 2) % N].wound = true; ready(scr[(cur + 2) % N]); }
         for (let r = -1; r <= 2; r++) {

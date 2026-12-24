@@ -533,8 +533,13 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* board: a collage laid out on a drawn grid, the width of the screen */
 /* social posts: four screens pulled in one after another (see social() in main.js) */
 .pc-social { width: calc(var(--vw, 1vw) * 100); margin-left: calc(50% - var(--vw, 1vw) * 50); min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
-.pc-social__stage { position: relative; width: min(100%, calc(90svh * 2072 / 940)); aspect-ratio: 2072 / 940; overflow: hidden; container-type: inline-size;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5.5%, #000 94.5%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5.5%, #000 94.5%, transparent); }
+.pc-social__stage { position: relative; width: min(100%, calc(90svh * 2072 / 940)); aspect-ratio: 2072 / 940; overflow: hidden; container-type: inline-size; }
+/* the frames fade into the black at the two edges: two black veils over
+   them, not a mask, which would have the whole strip drawn again through it
+   on every frame of every film in it */
+.pc-social__stage::before, .pc-social__stage::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5.5%; z-index: 2; pointer-events: none; }
+.pc-social__stage::before { left: 0; background: linear-gradient(90deg, #000, rgba(0, 0, 0, 0)); }
+.pc-social__stage::after { right: 0; background: linear-gradient(270deg, #000, rgba(0, 0, 0, 0)); }
 .pc-social__tiles { position: absolute; inset: 0; }
 .pc-social .sg-tile { position: absolute; left: 0; top: 0; display: block; overflow: visible; will-change: transform; backface-visibility: hidden; }
 .pc-social__over { position: absolute; inset: 0; pointer-events: none; }
