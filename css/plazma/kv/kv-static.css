@@ -1,0 +1,5 @@
+.pl-still{padding-block:clamp(40px,5vw,90px);background:transparent}
+.pl-still .kv-art{position:relative;width:min(100%,108svh,1320px);margin-inline:auto;aspect-ratio:12/11}
+.pl-still .kv-art img{display:block;position:absolute;height:auto;max-width:none;box-shadow:none;pointer-events:none}
+.pl-still .kv-art .kv-contour{top:28.28909%;left:4.98333%;width:90.03333%;filter:none}
+.pl-still .kv-art .kv-print{transform:translate(-50%,-50%);filter:drop-shadow(var(--pl-x,20px) var(--pl-y,35px) var(--pl-soft,9px) rgb(39 0 9 / var(--pl-title-ink,.66)))}

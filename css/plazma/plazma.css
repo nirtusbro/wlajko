@@ -2,10 +2,10 @@
 .plazma-light {
   --pl-x:clamp(10px,1.989vw,38px);
   --pl-y:calc(var(--pl-x) * 1.73205);
-  --pl-soft:clamp(5px,.7545vw,14px);
-  --pl-title-ink:.59;
-  --pl-object-ink:.79;
-  --pl-copy-ink:.50;
+  --pl-soft:clamp(5px,.686vw,14px);
+  --pl-title-ink:.66;
+  --pl-object-ink:.83;
+  --pl-copy-ink:.56;
   --pl-grid:.58;
   position:relative;
   isolation:isolate;
@@ -24,7 +24,7 @@
 }
 /* Automatic defaults for live text and media. */
 .plazma-light :where(p,li,figcaption,blockquote,dt,dd,h4,h5,h6,.pl-label,.pl-about,.pl-awards,[data-cast="copy"]) {
-  text-shadow:var(--pl-x) var(--pl-y) calc(var(--pl-soft) * 2.55) rgb(46 0 6 / var(--pl-copy-ink));
+  text-shadow:var(--pl-x) var(--pl-y) calc(var(--pl-soft) * 2.8) rgb(46 0 6 / var(--pl-copy-ink));
 }
 .plazma-light :where(h1,h2,h3,.pl-title,[data-cast="title"]):where(:not([data-cast="copy"])) {
   text-shadow:none;
@@ -39,9 +39,9 @@
 .plazma-light :where(nav,[data-cast="none"],[data-cast="title"],[data-cast="object"],h1,h2,h3,.pl-title) :where(p,li,figcaption,blockquote,dt,dd,h1,h2,h3,h4,h5,h6,.pl-title,.pl-label,.pl-about,.pl-awards,.pl-biscuits,img,video,[data-cast]) {
   text-shadow:none;filter:none;
 }
-/* Thin running text (About) throws as much shadow as the heavy Accolades
-   lines: denser and a little tighter, same light, same offset. */
+/* Local: thin running text (About) casts as heavily as the heavy Accolades
+   lines. Same light, same offset; its weight follows --pl-copy-ink. */
 .plazma-light :where(.pc-text p) {
-  text-shadow:var(--pl-x) var(--pl-y) calc(var(--pl-soft) * 1.25) rgb(46 0 6 / var(--pl-copy-ink-thin,1)),
-    var(--pl-x) var(--pl-y) calc(var(--pl-soft) * 2.2) rgb(46 0 6 / .45);
+  text-shadow:var(--pl-x) var(--pl-y) calc(var(--pl-soft) * 1.4) rgb(46 0 6 / min(1, calc(var(--pl-copy-ink) * 1.8))),
+    var(--pl-x) var(--pl-y) calc(var(--pl-soft) * 2.8) rgb(46 0 6 / calc(var(--pl-copy-ink) * .8));
 }

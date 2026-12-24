@@ -25,3 +25,14 @@ For a mask or a rotation: the cast goes on a clear, unrotated outer wrapper, and
 - Ten hand-picked crumb layouts are in `css/plazma/crumbs/`: `crumbs-01.png` … `crumbs-10.png` with `crumbs.css`. That CSS is loaded once in `project.html`, after the project styles. Each layout is chosen by hand with `<span aria-hidden="true" data-crumbs="06">`, keeping the leading zero. 01 is the dominant crumb, 02 a diagonal upward, 03 a vertical group, 04 a horizontal trail, 05 a small accent, 06 two bigger crumbs with fragments, 07 a sparse trail down-right, 08 a narrow vertical trail, 09 two separate groups, 10 a thin flake with two tiny crumbs.
 - Crumbs lie on the mat, under everything raised. Put them in a clear, positioned box inside `.plazma-light`, never inside an element that has a filter. The PNGs carry their own short contact shadows towards 5 o'clock: add no shadow, rotation, mirroring, parallax, repetition or random placement. To scale one, change only its `width`.
 - The hero ones are set in `js/data.js` (`heroObject.crumbs`: 01 left, 02 right) and placed by `.pc-crumbs` in `css/style.css`. On a phone only the left one shows. Keep them clear of text and of the screen's edge, so they add no sideways scroll.
+
+## Key visual
+
+- The still KV is in `css/plazma/kv/`: `contour.webp` (the crumb contour of the missing biscuit, one only), the printed lines `sve.png`, `mrvica.png`, `uskoro.png`, `plazma.png`, and `kv-static.css`. That CSS is loaded once in `project.html`, after `crumbs.css`. The markup is the `kv` row in `renderProject` (`js/main.js`), placed by `{ kind: "kv" }` in `js/data.js`.
+- The contour lies on the mat (`data-cast="none"`, no filter): its crumbs carry their own contact edge and shadow. Each printed line has the one title shadow, `--pl-title-ink`. No animation in the KV, and keep its size as `kv-static.css` sets it.
+
+## Shadow strengths
+
+All in `css/plazma/plazma.css`: `--pl-title-ink` .66, `--pl-object-ink` .83, `--pl-copy-ink` .56, `--pl-soft` clamp(5px, .686vw, 14px), copy blur `--pl-soft × 2.8`. `--pl-x` and `--pl-y` stay. The one local rule there (About text as heavy as Accolades) is written on these same variables: change the variables, not the rule. Nav casts nothing.
+
+When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in `project.html` for the CSS, in `crumbs.css` for the crumbs), so browsers load the new one instead of a cached old one.

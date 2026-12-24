@@ -654,8 +654,14 @@
       // crumbs scattered by hand over a stretch of the mat (each a layout
       // from css/plazma/crumbs, at its place in % of the stretch)
       if (r.kind === "crumbs") return `<div class="pc-scatter" style="height:${r.h}" aria-hidden="true">${r.items.map((c) => `<span data-crumbs="${c.n}" style="left:${c.x}%;top:${c.y}%"></span>`).join("")}</div>`;
-      // the key line, in the face and at the size of the project title
-      if (r.kind === "kv") return `<h2 class="pc-title pc-title--lines pc-kv">${r.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</h2>`;
+      // the key visual, still (css/plazma/kv): the crumb contour of the missing
+      // biscuit (it lies on the mat, no cast) and the lines printed over it,
+      // each with the one title shadow of kv-static.css
+      if (r.kind === "kv") return `<section class="pl-still" aria-label="Plazma – Mrvica strpljenja"><div class="kv-art">
+        <img class="kv-contour" src="css/plazma/kv/contour.webp" data-cast="none" alt="Kontura Plazma keksa od mrvica">
+        ${[["sve.png", "Sve što ti treba!", 11.363636363636363, 31.166666666666668], ["mrvica.png", "je mrvica strpljenja...", 23.90909090909091, 58.833333333333336], ["uskoro.png", "Vidimo se uskoro!", 81.81818181818181, 46.666666666666664], ["plazma.png", "Plazma", 92.0909090909091, 18.25]]
+          .map(([f, alt, top, w]) => `<img class="kv-print" data-cast="none" src="css/plazma/kv/${f}" alt="${alt}" style="left:50%;top:${top}%;width:${w}%">`).join("")}
+      </div></section>`;
       if (r.kind === "space") return `<div class="pc-space" style="height:${r.h}" aria-hidden="true"></div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`

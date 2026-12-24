@@ -339,13 +339,14 @@ window.SITE = {
       ],
       contribution: [],
       media: [
-        // crumbs over a screen and a half of mat, placed by hand, then the line
-        { kind: "crumbs", h: "150svh", items: [
+        // crumbs over a screen and a half of mat, placed by hand, then the key
+        // visual, four big cells of the mat (4 x 120 px) higher than the line was
+        { kind: "crumbs", h: "calc(150svh - 480px)", items: [
           { n: "03", x: 9, y: 4 }, { n: "06", x: 71, y: 10 }, { n: "10", x: 40, y: 22 },
           { n: "05", x: 88, y: 37 }, { n: "07", x: 16, y: 45 }, { n: "01", x: 58, y: 55 },
           { n: "08", x: 84, y: 66 }, { n: "04", x: 30, y: 78 }, { n: "09", x: 62, y: 90 },
         ] },
-        { kind: "kv", lines: ["All you need", "is a crumb", "of patience."] },
+        { kind: "kv" },
         // the rest of the roll, for now
         { kind: "space", h: "60svh" }
       ]
