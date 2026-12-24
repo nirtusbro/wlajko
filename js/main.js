@@ -636,6 +636,8 @@
       }
       // two photos on their own, side by side on a black screen
       if (r.kind === "duo") return `<div class="pc-duo">${r.items.map((m) => `<figure style="aspect-ratio:${m.ratio || "4/5"}" data-reveal>${m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}</figure>`).join("")}</div>`;
+      // pictures one under the other, each with rounded corners
+      if (r.kind === "cards") return `<div class="pc-cards">${r.items.map((m) => `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy" data-reveal>`).join("")}</div>`;
       // a press quote, smaller, set just before the closing one
       if (r.kind === "press") return `<figure class="pc-press" data-reveal><img class="pc-press__words" src="${r.src}" alt="${esc(r.alt || "")}" loading="lazy">${r.logo ? `<i></i><img class="pc-press__logo" src="${r.logo}" alt="${esc(r.by || "")}" loading="lazy">` : ""}</figure>`;
       // a closing quote

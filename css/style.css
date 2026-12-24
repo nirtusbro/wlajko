@@ -569,6 +569,9 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 .pc-duo > figure { margin: 0; height: 70svh; display: grid; place-items: center; background: #161616; color: rgba(244, 242, 238, .45); overflow: hidden; }
 .pc-duo > figure > img { width: 100%; height: 100%; object-fit: cover; }
 /* a quote, alone on the screen */
+/* pictures one under the other, rounded, each well within the screen */
+.pc-cards { display: flex; flex-direction: column; align-items: center; gap: 7svh; padding: 12svh 0; }
+.pc-cards > img { display: block; width: min(72vw, 128svh); height: auto; border-radius: clamp(12px, 1.4vw, 22px); }
 /* a press quote ahead of the closing one: smaller, so the closing one keeps the stage */
 .pc-press { margin: 0 auto; min-height: 62svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14svh 0 0; --w: min(38vw, 62svh); }
 .pc-press__words { display: block; width: var(--w); height: auto; }

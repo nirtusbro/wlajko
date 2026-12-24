@@ -191,6 +191,11 @@ window.SITE = {
         // the case video, red corners round it
         { kind: "placeholder", headline: true, src: "assets/img/td-headline-2.webp", alt: "“Have you spotted the mysterious woman in a black wedding dress on the streets of Belgrade?” Nedeljnik" },
         { kind: "frame", corners: true, youtube: "3vQ9FghP8xM", label: "Till Death Do Us Part, case video" },
+        // two cards from the campaign, one under the other
+        { kind: "cards", items: [
+          { src: "assets/img/td-card-1.webp", alt: "More than 120 children have been left without their mother" },
+          { src: "assets/img/td-card-2.webp", alt: "Your reaction can save a life" },
+        ] },
         // a collage, a whole screen
         // the Belgrade Fashion Week collage, on its grid of red brackets;
         // the strips over and under the middle frame may run past their edge
