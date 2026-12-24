@@ -1154,22 +1154,19 @@
         o.likeAt = at + .2;
         return o;
       }) }));
-      // screen width, the beat between the first and last frame of a screen
-      // (by their middles, so a wide frame neither runs ahead nor lags),
-      // the rest once a screen is in, the creep (units a second) and where it
-      // starts, so it runs from a little right of the place to a little left
-      const W = 1840, S = .09, HOLD = 4.6, K = 16, B = 62;
+      // a screen (its frames and one gap; all four are the same width, so
+      // together they make one even strip), the beat between one frame
+      // leaving and the next, the rest once a screen is in, the creep (units
+      // a second) and where it starts, so it runs from a little right of the
+      // place to a little left of it
+      const P = 1844, BEAT = .055, HOLD = 4.4, K = 10, B = 30;
       // the pull, measured off the reference film: a slow gathering, a hard
       // pull through the middle, then a long glide to rest, no recoil
       const T = 3.6, LUT = [0,.0032,.009,.0179,.0306,.0484,.0731,.1069,.1545,.2245,.3249,.4406,.5397,.6166,.6765,.7249,.7644,.7975,.8258,.8502,.8712,.8893,.9051,.9189,.9311,.9417,.9514,.9597,.9668,.9731,.9784,.983,.987,.9902,.9929,.9952,.9971,.9984,.9993,.9998,1];
       const curve = (u) => { const q = Math.min(1, Math.max(0, u / T)) * 40, k = Math.min(39, Math.floor(q)); return LUT[k] + (LUT[k + 1] - LUT[k]) * (q - k); };
+      // frames go column by column, top to bottom in each: one beat apart
+      scr.forEach((sc) => sc.fr.sort((p, q) => p.x - q.x || p.y - q.y));
       const creep = (u) => (u > 0 ? K * (u - (1 - Math.exp(-u / .8)) * .8) : 0);
-      // the next screen waits just past the edge of the page, not of the
-      // picture, so nothing of it shows before the pull
-      const svgEl = el.querySelector("svg");
-      let SLOT = W + 4, M = 0;
-      const fit = () => { const sw = svgEl.clientWidth || 1; M = Math.max(0, el.clientWidth - sw) / 2 * W / sw; SLOT = W + 4 + 2 * M; };
-      fit(); addEventListener("resize", fit);
       const show = (s, on) => { s.g.style.display = on ? "" : "none"; };
       const clear = (s) => s.fr.forEach((o) => {
         o.plan.forEach((p) => { if (p.t) p.t.textContent = p.at < 0 ? p.t.dataset.t : ""; else p.e.classList.toggle("is-on", p.at < 0); });
@@ -1197,40 +1194,37 @@
         step(); setInterval(step, 8000);
         return;
       }
-      let a = -1, b = 0, t0 = 0, clock = 0, last = 0, on = false;
-      const enter = (k, from) => {
-        show(scr[k], true);
-        scr[k].fr.forEach((o) => { o.from = from; o.typeAt = -1; place(o, from); });
-      };
-      enter(0, B + SLOT);
+      // from the moment the page opens: the first screen already in place
+      let a = -1, b = 0, clock = 0, last = performance.now(), lag = 0;
+      let t0 = -(T + scr[0].fr.length * BEAT);
+      show(scr[0], true);
+      scr[0].fr.forEach((o) => { o.typeAt = -1; });
       const tick = (now) => {
-        if (!on) return;
         clock += Math.min(.1, (now - last) / 1000); last = now;
-        const t = clock - t0;
-        if (a >= 0) scr[a].fr.forEach((o) => {
-          place(o, B - creep(clock - o.arr) - SLOT * curve(t - (o.c / W) * S));
-        });
-        scr[b].fr.forEach((o) => {
-          const d = (1 + o.c / W) * S;
-          // the creep takes over from the glide
+        const t = clock - t0, na = a >= 0 ? scr[a].fr.length : 0;
+        // the leaving screen, frame by frame, one beat apart
+        if (a >= 0) scr[a].fr.forEach((o, i) => place(o, B - o.lag - P * curve(t - i * BEAT)));
+        // the coming one right behind it, as one strip, a frame's gap on
+        scr[b].fr.forEach((o, i) => {
+          const d = (na + i) * BEAT;
           o.arr = t0 + d + T * .55;
-          place(o, o.from + (B - o.from) * curve(t - d) - creep(clock - o.arr));
+          const c = curve(t - d);
+          place(o, B + (P - lag) * (1 - c) - creep(clock - o.arr));
           if (o.typeAt < 0 && t - d > T * .6) o.typeAt = clock;
           if (o.typeAt >= 0) type(o, clock - o.typeAt);
         });
-        if (a >= 0 && t > S + T) { show(scr[a], false); clear(scr[a]); a = -1; }
-        if (t > 2 * S + T * .6 + HOLD) {
+        const spread = (na + scr[b].fr.length) * BEAT;
+        if (a >= 0 && t > na * BEAT + T) { show(scr[a], false); clear(scr[a]); a = -1; }
+        if (t > spread + T * .6 + HOLD) {
           a = b; b = (b + 1) % scr.length; t0 = clock;
-          // the next one waits just past the page, as close behind as that allows
-          const tail = scr[a].fr.reduce((m, o) => Math.min(m, B - creep(clock - o.arr)), Infinity);
-          enter(b, Math.max(tail + W + 4, W + M + 4 - scr[b].fr[0].x));
+          scr[a].fr.forEach((o) => { o.lag = creep(clock - o.arr); });
+          lag = scr[a].fr[scr[a].fr.length - 1].lag;
+          show(scr[b], true);
+          scr[b].fr.forEach((o) => { o.typeAt = -1; place(o, B + P - lag); });
         }
         requestAnimationFrame(tick);
       };
-      new IntersectionObserver(([e]) => {
-        if (e.isIntersecting && !on) { on = true; last = performance.now(); requestAnimationFrame(tick); }
-        else if (!e.isIntersecting) on = false;
-      }, { threshold: .25 }).observe(el);
+      requestAnimationFrame(tick);
     });
   }
 
