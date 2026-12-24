@@ -349,6 +349,8 @@ window.SITE = {
           { n: "08", x: 84, y: 66 }, { n: "04", x: 30, y: 78 }, { n: "09", x: 62, y: 90 },
         ] },
         { kind: "kv" },
+        // the citylight cut out of its street
+        { kind: "city" },
         // the rest of the roll, for now
         { kind: "space", h: "60svh" }
       ]

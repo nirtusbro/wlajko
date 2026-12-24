@@ -663,6 +663,14 @@
           // up: lifted by a few px, a little under half a cell of the 120 px grid
           .map(([f, alt, top, w, up]) => `<img class="kv-print" data-cast="none" src="css/plazma/kv/${f}" alt="${alt}" style="left:50%;top:${up ? `calc(${top}% - ${up}px)` : `${top}%`};width:${w}%">`).join("")}
       </div></section>`;
+      // the citylight, still (css/plazma/city): the street photo with the
+      // hole the citylight left (the mat shows through it), the citylight
+      // itself beside it, and crumbs 06 under the photo. Shadows from city.css
+      if (r.kind === "city") return `<section class="pl-city" aria-label="Plazma Citylight">
+        <img class="pl-bits" data-cast="none" src="css/plazma/crumbs/crumbs-06.png?v=2" alt="">
+        <div class="pl-street"><img data-cast="none" src="css/plazma/city/street.webp" alt="Fotografija ulice sa otvorom u obliku citylighta uz stablo."></div>
+        <img class="pl-sign" data-cast="none" src="css/plazma/city/citylight.webp" alt="Plazma — All you need! is a crumb of patience…">
+      </section>`;
       if (r.kind === "space") return `<div class="pc-space" style="height:${r.h}" aria-hidden="true"></div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`

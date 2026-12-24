@@ -1,0 +1,12 @@
+.pl-city{position:relative;isolation:isolate;overflow:clip;width:min(100%,160svh);aspect-ratio:8/5;margin:0 auto;background:transparent;container-type:inline-size}
+.pl-city img,.pl-city .pl-street{display:block;position:absolute;height:auto;max-width:none;margin:0;border-radius:0;box-shadow:none}
+.pl-city .pl-bits{left:42.375%;top:74.4%;width:7.75%;height:8.4%;filter:none}
+.pl-city .pl-street{left:5%;top:6%;width:40.625%;aspect-ratio:1152/1560;overflow:hidden;filter:drop-shadow(1px 1.73px 1.5px rgb(44 0 4 / .4))}
+.pl-city .pl-street img{width:100%;left:0;top:-14.35897436%;filter:none}
+.pl-city img.pl-sign{left:65.3125%;top:25.63541667%;width:calc(40.625% * 510 / 1152);filter:drop-shadow(var(--pl-x,1.988cqw) var(--pl-y,3.444cqw) var(--pl-soft,.688cqw) rgb(39 0 9 / var(--pl-object-ink,.83)))}
+@media(max-width:700px) and (orientation:portrait){
+.pl-city{aspect-ratio:1/2.16}
+.pl-city .pl-street{width:84%;left:6%;top:2%}
+.pl-city .pl-bits{left:83%;width:17%;top:42%;height:auto}
+.pl-city img.pl-sign{width:calc(84% * 510 / 1152);left:31.40625%;top:58%;--pl-x:4cqw;--pl-y:6.93cqw;--pl-soft:1.5cqw}
+}

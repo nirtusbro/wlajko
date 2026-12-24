@@ -36,3 +36,8 @@ For a mask or a rotation: the cast goes on a clear, unrotated outer wrapper, and
 All in `css/plazma/plazma.css`: `--pl-title-ink` .66, `--pl-object-ink` .83, `--pl-copy-ink` .56, `--pl-soft` clamp(5px, .686vw, 14px), copy blur `--pl-soft × 2.8`. `--pl-x` and `--pl-y` stay. The one local rule there (About text as heavy as Accolades) is written on these same variables: change the variables, not the rule. Nav casts nothing.
 
 When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in `project.html` for the CSS, in `crumbs.css` for the crumbs), so browsers load the new one instead of a cached old one.
+
+## Citylight
+
+- `css/plazma/city/`: `street.webp` (the whole street photo with the citylight's hole, alpha kept), `citylight.webp` (the citylight cut out of it) and `city.css`. That CSS is loaded in `project.html` after the KV's. The markup is the `city` row in `renderProject`, right after the KV in `js/data.js`. Its crumbs are `crumbs-06.png` from `css/plazma/crumbs/`.
+- The pictures in `.pl-city` take no automatic cast (`data-cast="none"`). `city.css` gives the photo its contact edge and the citylight its one shadow towards 5 o'clock. Keep the 510 : 1152 width ratio and the vertical place on desktop. No animation. Don't rebuild a frame round the hole.
