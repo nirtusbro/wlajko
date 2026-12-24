@@ -189,7 +189,7 @@ window.SITE = {
           { video: "assets/img/td-phone-2.mp4", poster: "assets/img/td-phone-2.jpg" },
         ] },
         // the case video, red corners round it
-        { kind: "placeholder", headline: true, label: "Novinski naslov" },
+        { kind: "placeholder", headline: true, src: "assets/img/td-headline-2.webp", alt: "“Have you spotted the mysterious woman in a black wedding dress on the streets of Belgrade?” Nedeljnik" },
         { kind: "frame", corners: true, youtube: "3vQ9FghP8xM", label: "Till Death Do Us Part, case video" },
         // a collage, a whole screen
         // the Belgrade Fashion Week collage, on its grid of red brackets;
