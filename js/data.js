@@ -312,6 +312,10 @@ window.SITE = {
     },
     {
       slug: "the-crumb-of-patience", client: "Plazma", title: "The Crumb of Patience", local: "Mrvica strpljenja",
+      // the whole page lies on a red cutting mat: one cell of it, repeated
+      // without a seam, fixed in size and in step down the whole page, so
+      // every cut-out shows the same grid lined up behind it
+      pageBg: "#DF1723 url(assets/img/cp-mat.svg) 0 0 / 120px 120px repeat",
       size: "big", shape: "arch", bg: "#FEC5E8", fg: "#013A17",
       text: [], contribution: [], media: []
     },
