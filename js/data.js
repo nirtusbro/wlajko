@@ -319,7 +319,9 @@ window.SITE = {
       // the mat runs under the hero too, the title in white on it
       heroFg: "#fff", heroDark: true,
       size: "big", shape: "arch", bg: "#FEC5E8", fg: "#013A17",
-      text: [], contribution: [], media: []
+      text: [], contribution: [],
+      // for now the whole roll, top to bottom, to look the mat over
+      media: [{ kind: "space", h: "9000px" }]
     },
     {
       slug: "5ica-postpaid", client: "mts", title: "5ica Postpaid", local: "5ica",
