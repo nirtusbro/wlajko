@@ -1004,3 +1004,4 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 /* rows with crumbs laid round them */
 .pc-on { position: relative; }
 .pc-on--flat { height: 0; }
+.plazma-light .pc-side { position: relative; }

@@ -319,6 +319,8 @@ window.SITE = {
       light: "plazma-light",
       // everything stays where it is: no reveal on scroll anywhere on the page
       still: true,
+      // crumbs on the mat right of About, under Accolades (% of that column)
+      sideCrumbs: [{ n: "07", x: 8, y: 52 }, { n: "03", x: 62, y: 60 }, { n: "10", x: 30, y: 78 }, { n: "05", x: 78, y: 88 }],
       pageBg: "#cb1720",
       // the mat runs under the hero too, the title in white on it
       heroFg: "#fff", heroDark: true,

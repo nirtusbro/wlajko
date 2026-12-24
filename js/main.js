@@ -570,6 +570,7 @@
     const side = `<aside class="pc-side" data-reveal>
       ${list("My contribution", p.contribution.map((c) => `<li>${esc(c)}</li>`))}
       ${list("Accolades", awards.map((a) => `<li><span>${esc(a.show)} ${esc(a.year)}</span> ${esc(a.category)}${a.result ? ` <em>${esc(a.result)}</em>` : ""}</li>`))}
+      ${p.sideCrumbs ? p.sideCrumbs.map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:${c.x}%;top:${c.y}%"></span>`).join("") : ""}
     </aside>`;
     const misc = p.items ? `<div class="pc-misc">${p.items.map((it) => `<div class="pc-misc__item" data-reveal><p class="wk-small">${esc(it.client)}</p><h3>${esc(it.title)}</h3></div>`).join("")}</div>` : "";
 
