@@ -213,8 +213,6 @@ window.SITE = {
           { src: "assets/img/td-card-1.webp", alt: "More than 120 children have been left without their mother" },
           { src: "assets/img/td-card-2.webp", alt: "Your reaction can save a life" },
         ] },
-        // two photos on their own
-        { kind: "duo", items: [{ label: "Fotografija 1" }, { label: "Fotografija 2" }] },
         // three phones
         { kind: "handsets", notch: false, items: [
           { src: "assets/img/td-post-1.webp", alt: "Over 27k cases of domestic violence reported each year", fit: "contain", bg: "#1D1D1B" },
