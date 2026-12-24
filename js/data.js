@@ -233,7 +233,13 @@ window.SITE = {
           { src: "assets/img/td-deck-smrt.webp", alt: "Till death do us part — let’s prevent femicide together" },
         ] },
         // comments of support, four screens pulled in one after another for ever
-        { kind: "social", src: "assets/img/td-social.svg", label: "Comments of support on social media" },
+        { kind: "social", src: "assets/img/td-social.svg", label: "Comments of support on social media",
+          // pictures in the empty frames: screen, frame (in the drawing's order)
+          fill: [
+            { s: 0, f: 0, video: "assets/img/td-social-1.mp4", poster: "assets/img/td-social-1.jpg" },
+            { s: 0, f: 5, src: "assets/img/td-social-2.webp", alt: "A story: 69% of the women were killed by their partners" },
+            { s: 0, f: 6, src: "assets/img/td-social-3.webp", alt: "A story from the show: why the black wedding dress" },
+          ] },
         // a press quote, smaller, leading into the closing one
         { kind: "press", src: "assets/img/td-vogue-quote.webp", alt: "“The black wedding dress is not a provocation, but a call to open our eyes.”", logo: "assets/img/td-vogue-logo.webp", by: "Vogue" },
         // the closing quote alone on the screen, lettered as in the campaign

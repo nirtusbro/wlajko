@@ -628,7 +628,7 @@
       // one piece in the middle of a black screen (a press clipping)
       if (r.kind === "slot") return `<div class="pc-slot" data-reveal><figure style="aspect-ratio:${r.ratio || "4/3"};width:${r.w || "50vw"}">${r.src ? `<img src="${r.src}" alt="${esc(r.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(r.label || "")}</span>`}</figure></div>`;
       // screens of social posts, pulled in one after another (filled in by social())
-      if (r.kind === "social") return `<div class="pc-social" data-src="${r.src}" aria-label="${esc(r.label || "")}"></div>`;
+      if (r.kind === "social") return `<div class="pc-social" data-src="${r.src}" data-fill="${esc(JSON.stringify(r.fill || []))}" aria-label="${esc(r.label || "")}"></div>`;
       // a band of pictures running sideways for ever
       if (r.kind === "strip") {
         const tiles = (r.items || []).map((m) => `<figure style="aspect-ratio:${m.ratio || "4/5"}">${m.src ? `<img src="${m.src}" alt="" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}</figure>`).join("");
@@ -1144,6 +1144,31 @@
   function social(el) {
     fetch(el.dataset.src).then((r) => r.text()).then((svg) => {
       el.innerHTML = svg;
+      // the frames given a picture or a film: it fills the frame under its
+      // red line, rounded as the frame is, and the corner marks that stood
+      // for it go
+      const NS = "http://www.w3.org/2000/svg", scrs = [...el.querySelectorAll(".sg-scr")];
+      JSON.parse(el.dataset.fill || "[]").forEach((m, n) => {
+        const f = scrs[m.s] && scrs[m.s].querySelectorAll(".sg-fr")[m.f];
+        if (!f) return;
+        const r = f.querySelector("rect"), w = +r.getAttribute("width"), h = +r.getAttribute("height"), rx = +r.getAttribute("rx");
+        f.querySelectorAll(":scope > path").forEach((pa) => pa.remove());
+        let pic;
+        if (m.video) {
+          pic = document.createElementNS(NS, "foreignObject");
+          pic.innerHTML = `<video xmlns="http://www.w3.org/1999/xhtml" src="${m.video}"${m.poster ? ` poster="${m.poster}"` : ""} autoplay muted loop playsinline preload="auto" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:${rx - 1}px"></video>`;
+        } else {
+          const id = `sg-pic-${n}`;
+          const cp = document.createElementNS(NS, "clipPath"); cp.id = id;
+          cp.innerHTML = `<rect x="1" y="1" width="${w}" height="${h}" rx="${rx}"/>`;
+          f.prepend(cp);
+          pic = document.createElementNS(NS, "image");
+          pic.setAttribute("href", m.src); pic.setAttribute("preserveAspectRatio", "xMidYMid slice"); pic.setAttribute("clip-path", `url(#${id})`);
+          if (m.alt) pic.setAttribute("aria-label", m.alt);
+        }
+        [["x", 1], ["y", 1], ["width", w], ["height", h]].forEach(([k, v]) => pic.setAttribute(k, v));
+        r.before(pic);
+      });
       // the typing speed (seconds a letter); an emoji takes a little longer
       const R = .024, RE = .05;
       const tx = (g) => +g.getAttribute("transform").match(/translate\(([-\d.]+)/)[1];
