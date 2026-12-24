@@ -571,7 +571,7 @@ body[data-page="project"] { background: var(--ink); color: var(--paper); }
 /* a quote, alone on the screen */
 /* one picture across the page, its edges running off it */
 .pc-wide { width: calc(var(--vw, 1vw) * 100); margin: 0 0 0 calc(50% - var(--vw, 1vw) * 50); min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
-.pc-wide > img { display: block; width: min(100%, calc(96svh * 16 / 9)); height: auto; }
+.pc-wide > img { display: block; width: min(100%, calc(96svh * 16 / 9)); height: auto; transform: rotate(var(--turn, 0deg)) scale(var(--grow, 1)); }
 /* pictures one under the other, rounded, each well within the screen */
 .pc-cards { display: flex; flex-direction: column; align-items: center; gap: 7svh; padding: 12svh 0; }
 .pc-cards > img { display: block; width: min(72vw, 128svh); height: auto; border-radius: clamp(12px, 1.4vw, 22px); }
