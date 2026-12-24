@@ -231,7 +231,6 @@ window.SITE = {
           { src: "assets/img/td-deck-skopje.webp", alt: "The woman in the black wedding dress in front of the arch in Skopje" },
           { src: "assets/img/td-deck-50.webp", alt: "In nearly 50% of cases, previous violence wasn’t reported" },
           { src: "assets/img/td-deck-smrt.webp", alt: "Till death do us part — let’s prevent femicide together" },
-          { src: "assets/img/td-deck-petals.webp", alt: "Rose petals and a red lipstick by the hem of the black dress" },
         ] },
         // comments of support, four screens pulled in one after another for ever
         { kind: "social", src: "assets/img/td-social.svg", label: "Comments of support on social media" },
