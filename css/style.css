@@ -980,3 +980,4 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 
 /* a stretch of mat with crumbs on it, placed by hand */
 .pc-scatter { position: relative; width: 100%; }
+.pc-line { text-align: center; margin: 0; padding: 4svh 0; color: #fff; }

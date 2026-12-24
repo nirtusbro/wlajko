@@ -348,6 +348,8 @@ window.SITE = {
           { n: "05", x: 88, y: 37 }, { n: "07", x: 16, y: 45 }, { n: "01", x: 58, y: 55 },
           { n: "08", x: 84, y: 66 }, { n: "04", x: 30, y: 78 }, { n: "09", x: 62, y: 90 },
         ] },
+        // the key line written out big, over the KV
+        { kind: "line", lines: ["All you need", "is a crumb", "of patience."] },
         { kind: "kv" },
         // the citylight cut out of its street
         { kind: "city" },
