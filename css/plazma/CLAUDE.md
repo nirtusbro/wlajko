@@ -41,3 +41,10 @@ When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in 
 
 - `css/plazma/city/`: `street.webp` (the whole street photo with the citylight's hole, alpha kept), `citylight.webp` (the citylight cut out of it) and `city.css`. That CSS is loaded in `project.html` after the KV's. The markup is the `city` row in `renderProject`, right after the KV in `js/data.js`. Its crumbs are `crumbs-06.png` from `css/plazma/crumbs/`.
 - The pictures in `.pl-city` take no automatic cast (`data-cast="none"`). The street photo floats at foil level (object shadow, set in `css/style.css`, it falls into its hole too); the citylight has its one shadow from `city.css`, towards 5 o'clock. Keep the 510 : 1152 width ratio and the vertical place on desktop. No animation. Don't rebuild a frame round the hole.
+
+## Analog photographs
+
+- Every photograph on the page (and every cutout of one) gets the analog film treatment (Kodak Portra 400 feel), baked into the picture, not done in the browser. Settings: the `--film-*` variables in `css/plazma/analog.css`. Pipeline: `python3 tools/analog/analog.py`, with the photographs listed in `tools/analog/manifest.json`.
+- A photograph is treated once, whole, from its untouched source (kept in a `src/` folder); each piece cut from it then takes the treated pixels under its own alpha, at its place in the source. That keeps a photo and its cutout identical in grade, grain and softness, so put the cutout back and the photo is whole again. Never treat a cutout on its own.
+- A new photograph: put the source (and the alpha of each piece, with its x, y in the source) in `src/`, add it to the manifest, run the script, use the `-analog` files with `class="analog-photo"`. The class adds no filter: the site's shadows stay as the light system makes them.
+- Not treated: the mat and grid, type, nav, crumbs, the product render (hero biscuits), the KV prints, UI, shadows.

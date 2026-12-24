@@ -1,0 +1,16 @@
+/* Analog photographic treatment (Kodak Portra 400 feel) for the Plazma page.
+   These variables are the one place to tune it. The treatment is baked into
+   the pictures by tools/analog/analog.py, which reads the values below; run it
+   again after a change. In the browser, .analog-photo only marks a treated
+   picture: it adds no filter, so the site's shadows stay untouched. */
+:root {
+  --film-grain-opacity: .04;   /* 3-5 %: fine mono grain, more in mids and shadows */
+  --film-warmth: .5;           /* 0-1: warm creamy highlights, cool blue-green shadows */
+  --film-contrast: .95;        /* < 1 compresses the range, soft highlight roll-off */
+  --film-saturation: .93;      /* about 7 % less colour; strong reds are kept */
+  --film-black-lift: .028;     /* lifted blacks, shadow detail kept */
+  --film-softness: .35;        /* 0-1: takes the digital edge off */
+  --film-halation: .5;         /* 0-1: warm glow round the brightest highlights */
+  --film-vignette: .05;        /* lens falloff at the corners of the whole print */
+}
+.analog-photo { filter: none; }

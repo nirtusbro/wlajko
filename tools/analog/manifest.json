@@ -1,0 +1,13 @@
+{
+  "_": "Each photograph is treated once, whole, from its untouched source; every piece cut from it then takes the treated pixels under its own alpha, at its place in the source (x, y). So a photo and its cutout share grading, grain and softness pixel for pixel. Sources stay as they are.",
+  "photos": [
+    {
+      "source": "css/plazma/city/src/full.webp",
+      "seed": 400,
+      "pieces": [
+        { "alpha": "css/plazma/city/src/street.webp", "x": 0, "y": 0, "out": "css/plazma/city/street-analog.webp" },
+        { "alpha": "css/plazma/city/src/citylight.webp", "x": 278, "y": 572, "out": "css/plazma/city/citylight-analog.webp" }
+      ]
+    }
+  ]
+}
