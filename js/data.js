@@ -318,6 +318,8 @@ window.SITE = {
       pageBg: "url(assets/img/cp-grid-12.svg) left top / 120px 120px repeat, url(assets/img/cp-pvc-roll.webp) center top / 100% 10080px repeat-y #d51a22",
       // the mat runs under the hero too, the title in white on it
       heroFg: "#fff", heroDark: true,
+      // the title in the hero, line by line
+      heroLines: ["The Crumb", "of Patience"],
       size: "big", shape: "arch", bg: "#FEC5E8", fg: "#013A17",
       text: [], contribution: [],
       // for now the whole roll, top to bottom, to look the mat over
