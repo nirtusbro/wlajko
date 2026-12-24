@@ -985,11 +985,11 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
    the crumbs under it (z -1), so the title's shadow falls over them */
 .pc-tc { position: relative; width: max-content; max-width: 100%; margin-inline: auto; }
 .pc-tc--line { margin-block: 4svh; }
-/* photographic prints rest on the mat (layer 2): they cast like the crumbs
-   lying beside them, a dark contact edge and a short shadow towards 5 o'clock.
-   Only the cutouts float at foil level with the big shadow */
+/* the photographs (street, billboard) lie on the foil, like their cutouts and
+   the titles: one long object shadow towards 5 o'clock, outside them and into
+   their holes */
 .plazma-light .pl-city .pl-street,
-.plazma-light .pl-bb img.bb-photo { filter: drop-shadow(1px 1.73px 1px rgb(39 0 9 / .6)) drop-shadow(3px 5.2px 5px rgb(39 0 9 / .45)); }
+.plazma-light .pl-bb img.bb-photo { filter: drop-shadow(var(--pl-x) var(--pl-y) var(--pl-soft) rgb(39 0 9 / var(--pl-object-ink))); }
 /* the street photo as a print on photo paper lying on the mat: a soft sheen
    from the 11 o'clock light, fine paper grain and a slightly lit paper edge.
    Masked by the photo itself, so the citylight's hole stays clear */
