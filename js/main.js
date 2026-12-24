@@ -668,11 +668,11 @@
       // the citylight, still (css/plazma/city): the street photo with the
       // hole the citylight left (the mat shows through it), the citylight
       // itself beside it, and crumbs 06 under the photo. Shadows from city.css
-      if (r.kind === "city") return `${r.crumbs ? `<div class="pc-on pc-on--flat">${bits(r)}</div>` : ""}<section class="pl-city" aria-label="Plazma Citylight">
+      if (r.kind === "city") return `<div class="pc-on">${bits(r)}<section class="pl-city" aria-label="Plazma Citylight">
         <img class="pl-bits" data-cast="none" src="css/plazma/crumbs/crumbs-06.png?v=2" alt="">
         <div class="pl-street"><img data-cast="none" src="css/plazma/city/street.webp" alt="Fotografija ulice sa otvorom u obliku citylighta uz stablo."></div>
         <img class="pl-sign" data-cast="none" src="css/plazma/city/citylight.webp" alt="Plazma — All you need! is a crumb of patience…">
-      </section>`;
+      </section></div>`;
       // a big written line, in the face, size and white of the project title,
       // casting as a title
       if (r.kind === "line") return `<div class="pc-on">${bits(r)}<h2 class="pc-title pc-title--lines pc-line">${r.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</h2></div>`;
