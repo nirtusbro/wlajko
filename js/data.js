@@ -219,7 +219,7 @@ window.SITE = {
           { src: "assets/img/td-post-2.webp", alt: "Over 69% of femicides are committed by intimate partners", fit: "contain", bg: "#D4C8BE", ink: "#1D1D1B" },
           { src: "assets/img/td-post-3.webp", alt: "In nearly 50% of cases, previous violence wasn’t reported", fit: "contain", bg: "#710014" },
         ] },
-        { kind: "placeholder", label: "Kolaž" },
+        { kind: "wide", src: "assets/img/td-collage.webp", alt: "The campaign posts laid out in rows: the stats, the calls to act, the black wedding dress" },
         // comments of support, four screens pulled in one after another for ever
         { kind: "social", src: "assets/img/td-social.svg", label: "Comments of support on social media" },
         // a press quote, smaller, leading into the closing one

@@ -636,6 +636,8 @@
       }
       // two photos on their own, side by side on a black screen
       if (r.kind === "duo") return `<div class="pc-duo">${r.items.map((m) => `<figure style="aspect-ratio:${m.ratio || "4/5"}" data-reveal>${m.src ? `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy">` : `<span class="wk-small">${esc(m.label || "")}</span>`}</figure>`).join("")}</div>`;
+      // one picture the full width of the page, as tall as it may be on the screen
+      if (r.kind === "wide") return `<figure class="pc-wide" data-reveal><img src="${r.src}" alt="${esc(r.alt || "")}" loading="lazy"></figure>`;
       // pictures one under the other, each with rounded corners
       if (r.kind === "cards") return `<div class="pc-cards">${r.items.map((m) => `<img src="${m.src}" alt="${esc(m.alt || "")}" loading="lazy" data-reveal>`).join("")}</div>`;
       // a press quote, smaller, set just before the closing one
