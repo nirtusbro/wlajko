@@ -351,6 +351,8 @@ window.SITE = {
         // "KV" written big, over the KV
         { kind: "line", lines: ["KV"] },
         { kind: "kv" },
+        // "OOH" written big between the KV and the mockup
+        { kind: "line", lines: ["OOH"] },
         // the citylight cut out of its street
         { kind: "city" },
         // the rest of the roll, for now
