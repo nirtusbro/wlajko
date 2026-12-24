@@ -312,18 +312,18 @@ window.SITE = {
     },
     {
       slug: "the-crumb-of-patience", client: "Plazma", title: "The Crumb of Patience", local: "Mrvica strpljenja",
-      // the whole page lies on one continuous roll of red PVC cutting mat:
-      // the 12 px grid over the roll's light and shadow, both scrolling with
-      // the page from its top, so every cut-out shows the same grid in step
-      pageBg: "url(assets/img/cp-grid-12.svg) left top / 120px 120px repeat, url(assets/img/cp-pvc-roll.webp) center top / 100% 10080px repeat-y #d51a22",
+      // the whole project (hero to the end of its sections) lies on the red
+      // PVC cutting mat under one light: the wrapper class from
+      // css/plazma/plazma.css (see css/plazma/CLAUDE.md); the page round it
+      // in the mat's own red
+      light: "plazma-light",
+      pageBg: "#cb1720",
       // the mat runs under the hero too, the title in white on it
       heroFg: "#fff", heroDark: true,
       // the title in the hero, line by line
       heroLines: ["The Crumb", "of Patience"],
       // the two biscuits hover over the mat, low in the hero, reaching into the About block
       heroObject: { src: "assets/img/cp-hero-plazma.webp", alt: "Two Plazma biscuits, one across the other" },
-      // the About text as if on a clear foil over the mat
-      foil: true,
       size: "big", shape: "arch", bg: "#FEC5E8", fg: "#013A17",
       text: [
         "When a fire at the Bambi factory brought production to a halt, our task was to find the best possible way to break the news to an entire country. Serbia was about to face something it had never quite imagined. <strong>Life without Plazma.</strong>",

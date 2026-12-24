@@ -691,20 +691,22 @@
 
     $("#app").innerHTML = `
       ${nav(heroDark ? "light" : "")}
-      <header class="pc-hero${onImage ? " pc-hero--image" : ""}${p.heroObject ? " pc-hero--object" : ""}" style="background:${p.pageBg ? "transparent" : p.bg};color:${onImage || p.heroFg ? (p.heroFg || "var(--paper)") : p.fg}">
+      ${p.light ? `<div class="${p.light}">` : ""}
+      <header class="pc-hero${onImage ? " pc-hero--image" : ""}${p.heroObject ? " pc-hero--object" : ""}" style="background:${p.pageBg || p.light ? "transparent" : p.bg};color:${onImage || p.heroFg ? (p.heroFg || "var(--paper)") : p.fg}">
         ${p.heroVideo ? `<video src="${p.heroVideo}" poster="${p.hero}" autoplay muted loop playsinline aria-label="${esc(p.client)} — ${esc(p.title)}"></video>` : onImage ? `<img src="${p.hero}" alt="${esc(p.client)} — ${esc(p.title)}">` : ""}
-        ${p.heroObject ? `<div class="pc-hover" aria-hidden="false"><img class="pc-hover__shadow" src="${p.heroObject.src}" alt="" aria-hidden="true"><img class="pc-hover__obj" src="${p.heroObject.src}" alt="${esc(p.heroObject.alt || "")}"></div>` : ""}
+        ${p.heroObject ? `<div class="pc-hover" data-cast="object"><img class="pc-hover__obj" src="${p.heroObject.src}" alt="${esc(p.heroObject.alt || "")}"></div>` : ""}
         <div class="pc-hero__text">
           <h1 class="pc-title${p.heroLines ? " pc-title--lines" : ""}">${p.heroLines ? p.heroLines.map((l) => `<span>${esc(l)}</span>`).join("") : esc(p.title)}</h1>
           <p class="wk-small pc-hero__sub">${p.localAbove ? `${esc(p.local)}<br>${esc(p.partner || p.client)}` : `${esc(p.partner || p.client)}${p.local && p.local !== p.title && p.slug !== "misc" ? ` <i>•</i> ${esc(p.local)}` : ""}`}</p>
         </div>
       </header>
-      <main class="pc${p.foil ? " pc--foil" : ""}">
+      <main class="pc">
         <section class="pc-body">${story}${side}</section>
         ${misc}
         ${media ? `<div class="wk-grid pc-grid">${media}</div>` : ""}
         ${punchUsed ? "" : punch}
       </main>
+      ${p.light ? "</div>" : ""}
       <a class="pc-next" href="${projectUrl(next.slug)}">
         <span class="wk-small">Next project <i>•</i> ${esc(next.client)}</span>
         <span class="pc-next__title">${esc(next.title)} <b aria-hidden="true">→</b></span>
@@ -1352,19 +1354,16 @@
     setInterval(() => { cur = (cur + 1) % N; set(false); }, BEAT);
   }
 
-  // An object held over the mat, some 30 cm up: its shadow lies on the mat
-  // and goes with the page, the object itself rides a little slower than
-  // the page as it scrolls, as something nearer the eye would; the gap
-  // between the two opens as it goes up, so it reads as lifted off the mat
+  // An object held over the page's ground: its shadow comes from the light
+  // of the page (one drop-shadow on the group); on scroll the whole group
+  // rides a little slower than the page, as something nearer the eye would
   function hover(el) {
-    const obj = el.querySelector(".pc-hover__obj"), sh = el.querySelector(".pc-hover__shadow");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let q = 0;
     const set = () => {
       q = 0;
       const y = Math.min(scrollY, innerHeight * 1.5);
-      obj.style.transform = `translate3d(0, ${(y * .1).toFixed(1)}px, 0)`;
-      sh.style.transform = `translate3d(${(y * .02).toFixed(1)}px, ${(y * .05).toFixed(1)}px, 0)`;
+      el.style.transform = `translate3d(0, ${(y * .1).toFixed(1)}px, 0)`;
     };
     addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(set); }, { passive: true });
     set();

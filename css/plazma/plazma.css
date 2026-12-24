@@ -1,0 +1,41 @@
+/* One project root. Load instead of the previous mat and light rules. */
+.plazma-light {
+  --pl-x:clamp(10px,1.989vw,38px);
+  --pl-y:calc(var(--pl-x) * 1.73205);
+  --pl-soft:clamp(5px,.7545vw,14px);
+  --pl-title-ink:.59;
+  --pl-object-ink:.79;
+  --pl-copy-ink:.50;
+  --pl-grid:.58;
+  position:relative;
+  isolation:isolate;
+  background:#cb1720 url(pvc-clean.webp) center top / max(100%,1350px) 10080px repeat-y;
+}
+.plazma-light::before,.plazma-light::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+}
+.plazma-light::before {
+  background:url(grid-12.svg) left top /120px 120px repeat;
+  opacity:var(--pl-grid);filter:blur(.55px);
+}
+.plazma-light::after {
+  background:linear-gradient(150deg,rgba(255,174,88,.21),rgba(255,152,72,.04) 29%,rgba(255,152,72,0) 45%) center top/100% 2900px no-repeat,
+  linear-gradient(90deg,transparent 40%,rgba(68,0,15,.10)),rgba(80,0,10,.065);
+}
+/* Automatic defaults for live text and media. */
+.plazma-light :where(p,li,figcaption,blockquote,dt,dd,h4,h5,h6,.pl-label,.pl-about,.pl-awards,[data-cast="copy"]) {
+  text-shadow:var(--pl-x) var(--pl-y) calc(var(--pl-soft) * 2.55) rgb(46 0 6 / var(--pl-copy-ink));
+}
+.plazma-light :where(h1,h2,h3,.pl-title,[data-cast="title"]):where(:not([data-cast="copy"])) {
+  text-shadow:none;
+  filter:drop-shadow(var(--pl-x) var(--pl-y) var(--pl-soft) rgb(39 0 9 / var(--pl-title-ink)));
+}
+.plazma-light :where(img,video,.pl-biscuits,[data-cast="object"]) {
+  text-shadow:none;
+  filter:drop-shadow(var(--pl-x) var(--pl-y) var(--pl-soft) rgb(39 0 9 / var(--pl-object-ink)));
+}
+/* One projection per group. Prefer these hooks over global reset rules. */
+.plazma-light :where(nav,[data-cast="none"]) ,
+.plazma-light :where(nav,[data-cast="none"],[data-cast="title"],[data-cast="object"],h1,h2,h3,.pl-title) :where(p,li,figcaption,blockquote,dt,dd,h1,h2,h3,h4,h5,h6,.pl-title,.pl-label,.pl-about,.pl-awards,.pl-biscuits,img,video,[data-cast]) {
+  text-shadow:none;filter:none;
+}

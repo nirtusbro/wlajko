@@ -951,33 +951,15 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
   .intro { display: none; }
 }
 
-/* The Crumb of Patience: the red PVC cutting mat (from the art director's
-   kit). A section that stands as a shot of its own takes the middle of one
-   of the roll's seven bands with --start: 120, 1560 (shadow from the right),
-   3000, 4440 (shadow from the left), 5880, 7320 (window shadow) or 8760px,
-   for a shot 1200px tall. The grid is 12 x 12 CSS px at every width */
-.plazma-roll {
-  background-color: #d51a22;
-  background-image: url(../assets/img/cp-grid-12.svg), url(../assets/img/cp-pvc-roll.webp);
-  background-repeat: repeat, repeat-y;
-  background-size: 120px 120px, 100% 10080px;
-  background-position: left top, center calc(0px - var(--start, 0px));
-}
-
-/* A hero with an object hovering over the page's ground (heroObject): the
+/* A hero with an object held over the page's ground (heroObject): the
    object sits low in the hero and reaches past its foot a little into the
-   About block; its shadow falls on the mat below and to the right of it, soft,
-   as from 30 cm up. The source line moves up over the title, clear of it */
+   About block. Its shadow is the page light's (data-cast="object" on the
+   group, from css/plazma/plazma.css), not drawn here. The source line moves
+   up over the title, clear of it */
 .pc-hero--object { overflow: visible; }
-.pc-hero--object .pc-hero__sub { bottom: auto; top: clamp(96px, 15svh, 150px); }
-/* no stacking context of its own (no z-index, no transform), so the
-   shadow can go under everything on the page and the object over it all */
-.pc-hover { --w: min(46vw, 76svh); position: absolute; left: calc(50% - var(--w) / 2); bottom: -9svh; width: var(--w); aspect-ratio: 1723 / 855; pointer-events: none; }
-.pc-hover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: none; }
-.pc-hover__shadow { left: 5.5vw !important; top: 13svh !important; filter: brightness(0) blur(clamp(16px, 1.8vw, 32px)); opacity: .45; z-index: -1; }
-.pc-hover__obj { z-index: 5; filter: drop-shadow(0 2px 3px rgba(60, 0, 0, .25)); animation: pcHoverIn 1.6s var(--ease) both !important; }
-.pc-hover__obj, .pc-hover__shadow { will-change: transform; }
+/* the source line in the flow, right over the title, so the two never meet */
+.pc-hero--object .pc-hero__text { display: flex; flex-direction: column; align-items: center; }
+.pc-hero--object .pc-hero__sub { position: static; order: -1; margin-bottom: clamp(14px, 3svh, 36px); }
+.pc-hover { --w: clamp(min(280px, 80vw), 46vw, 76svh); position: absolute; left: calc(50% - var(--w) / 2); bottom: -9svh; width: var(--w); aspect-ratio: 1723 / 855; z-index: 3; pointer-events: none; will-change: transform; }
+.pc-hover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: pcHoverIn 1.6s var(--ease) both; }
 @keyframes pcHoverIn { from { opacity: 0; scale: 1.08; translate: 0 -4svh; } to { opacity: 1; scale: 1; translate: 0 0; } }
-/* the About text is printed on a clear foil held over the mat: each line
-   throws its shadow on the mat, soft and well off it */
-.pc--foil .pc-body { text-shadow: 1vw 1.8svh 7px rgba(70, 0, 0, .24); }
