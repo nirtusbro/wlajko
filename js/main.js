@@ -653,7 +653,7 @@
       if (r.kind === "quote") return `<blockquote class="pc-quote" data-reveal><p>${esc(r.text)}</p>${r.by ? `<footer class="wk-small">${esc(r.by)}</footer>` : ""}</blockquote>`;
       // empty room on the page's own ground, as tall as it says
       // crumbs laid on the mat round a row, each at its place in % of the row
-      const bits = (r) => (r.crumbs || []).map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:${c.x}%;top:${c.y}%"></span>`).join("");
+      const bits = (r) => (r.crumbs || []).map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:${c.x}%;top:${c.top || c.y + "%"}"></span>`).join("");
       // crumbs scattered by hand over a stretch of the mat (each a layout
       // from css/plazma/crumbs, at its place in % of the stretch)
       if (r.kind === "crumbs") return `<div class="pc-scatter" style="height:${r.h}" aria-hidden="true">${r.items.map((c) => `<span data-crumbs="${c.n}" style="left:${c.x}%;top:${c.y}%"></span>`).join("")}</div>`;

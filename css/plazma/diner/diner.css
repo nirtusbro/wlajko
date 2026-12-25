@@ -59,3 +59,8 @@
 .pl-diner-scenes .pl-diner-slice, .pl-diner-scenes .pl-diner-shakes { width: min(80%, 122svh); }
 /* the birthday scene two grid cells further down */
 .pl-diner-scenes .pl-diner-birthday { margin-top: 240px; }
+/* the birthday paper a whole screen tall (never shorter than the picture),
+   the cheesecake cutout in its middle; the top photo stays as it is */
+.pl-diner-scenes .pl-diner-birthday { container-type: inline-size; }
+.pl-diner-scenes .pl-diner-birthday::before { inset: calc(100cqw * 941 / 1672) 0 0; }
+.pl-diner-scenes .pl-diner-birthday .pl-diner-film img:last-child { height: max(100svh, calc(100cqw * 941 / 1672)); object-fit: contain; }
