@@ -73,3 +73,7 @@ When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in 
 ## Crumbs filling the page
 
 - `fillCrumbs` on the project (`js/data.js`): crumbs set in the page's bare places, keyed `hero` (the first screen), `side` (the About block, in % of the side column) and `mN` (the Nth row of `media`, in % of that row). `renderProject` appends them to their host after the page is built. They were placed by a script that keeps them off pictures and type and apart from other crumbs at 1280, 1458 and 1920 wide; move a row's list with that row if the row changes.
+
+## Citylight red
+
+- The citylight's poster red was pinker than the other mockups' (median 213,60,63 against the billboard's 203,32,31). `city/citylight-tone.webp` is `citylight-analog.webp` with only its red pulled to the billboard's; the page uses it. After a rerun of `tools/analog`, redo that step.
