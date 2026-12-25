@@ -1046,3 +1046,5 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 /* the hero biscuits a little smaller and whole on the first screen, resting on
    its bottom edge instead of dipping below it */
 .pc-hero--object .pc-crumbs, .pc-hero--object .pc-hover { --w: clamp(min(260px, 80vw), 38vw, 62svh); bottom: 1svh; }
+/* fine ground Plazma spilled over the screen's glass, on top of it (and of the film) */
+.plazma-light .pcase img.pc-dust { left: 3%; top: 3.1%; width: 94%; height: auto; z-index: 2; pointer-events: none; }
