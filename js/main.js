@@ -720,6 +720,13 @@
           </div>
         </figure>
       </div>`; }
+      // the mural (css/plazma/mural): the street photo with the building's
+      // hole, and under it the building cut out, at the hole's place and size;
+      // both on the foil, with the long shadow; crumbs on the mat in the hole
+      if (r.kind === "mural") return `<section class="pl-mural pc-on" data-cast="none">${bits(r)}
+        <div class="pl-mural__photo">${bits({ crumbs: r.inCrumbs })}<img src="css/plazma/mural/street.webp" width="2000" height="1125" alt="A street in Belgrade, a whole building cut out of it"></div>
+        <img class="pl-mural__cut" src="css/plazma/mural/mural.webp" width="1212" height="1576" alt="The building cut out of the street: a Plazma mural, Dodir ljubavi, a girl resting her head on a boy's shoulder">
+      </section>`;
       if (r.kind === "space") return `<div class="pc-space pc-on" style="height:${r.h}" aria-hidden="true">${bits(r)}</div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`
