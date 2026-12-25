@@ -1,9 +1,20 @@
-/* Brankova, as in its own composition (2740 x 1300 units): the street photo
-   (1536 x 1024) and the cut-out building (772 x 959), places swapped: the
-   building on the left, the photo on the right (the citylight above has
-   them the other way round).
-   Both on the foil, with the long object shadow; crumbs on the mat. */
-.plazma-light .pl-brankova { position: relative; width: min(100%, 100svh * 2740 / 1300); margin: 60px auto 0; aspect-ratio: 2740 / 1300; }
-.plazma-light .pl-brankova img { position: absolute; display: block; height: auto; filter: drop-shadow(var(--pl-x) var(--pl-y) var(--pl-soft) rgb(39 0 9 / var(--pl-object-ink))); }
-.plazma-light .pl-brankova__photo { left: 39.343%; top: 10%; width: 56.058%; }
-.plazma-light .pl-brankova__cut { left: 5.767%; top: 10.615%; width: 28.175%; }
+/* Brankova, the citylight mirrored. The photo in the citylight's format
+   (1152 : 1560): street.webp is 1056 x 1430, the original 1536 x 1024 cut
+   to x 480-1536 with 406 px of sky added on top (src/street.webp is the
+   original). The photo is on the right, its hole's middle on the middle of
+   the right half of the screen (70vw); the building cut out on the left,
+   on the same place in the left half (30vw), at the hole's height.
+   In the section (width W, centred) a point at X vw sits at 50% - 50vw + X vw.
+   Hole: x 138-910 of the photo (middle at 49.62 %, 73.11 % wide), from
+   y 414 (28.95 %). Section 8 : 5 like the citylight's; the photo 40.625 %
+   wide, 6 % from the top, 88.02 % of the section's height. */
+.plazma-light .pl-brankova { position: relative; width: min(100%, 160svh); aspect-ratio: 8 / 5; margin: 60px auto 0; }
+.plazma-light .pl-brankova img { position: absolute; display: block; height: auto; max-width: none; filter: drop-shadow(var(--pl-x) var(--pl-y) var(--pl-soft) rgb(39 0 9 / var(--pl-object-ink))); }
+.plazma-light .pl-brankova__photo { top: 6%; width: 40.625%; left: calc(50% + 20vw - 40.625% * .4962); }
+.plazma-light .pl-brankova__cut { top: calc(6% + 88.02% * .2895); width: calc(40.625% * .7311); left: calc(50% - 20vw - 40.625% * .7311 / 2); }
+@media (max-width: 700px) and (orientation: portrait) {
+  .plazma-light .pl-brankova { aspect-ratio: 1 / 2.16; }
+  .plazma-light .pl-brankova__photo { width: 84%; left: 10%; top: 2%; }
+  .plazma-light .pl-brankova__cut { width: calc(84% * .7311); left: 6%; top: 58%; }
+  .plazma-light .pl-brankova > [data-crumbs] { display: none; }
+}

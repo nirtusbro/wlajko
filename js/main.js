@@ -653,7 +653,7 @@
       if (r.kind === "quote") return `<blockquote class="pc-quote" data-reveal><p>${esc(r.text)}</p>${r.by ? `<footer class="wk-small">${esc(r.by)}</footer>` : ""}</blockquote>`;
       // empty room on the page's own ground, as tall as it says
       // crumbs laid on the mat round a row, each at its place in % of the row
-      const bits = (r) => (r.crumbs || []).map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:${c.x}%;top:${c.top || c.y + "%"}"></span>`).join("");
+      const bits = (r) => (r.crumbs || []).map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:${c.left || c.x + "%"};top:${c.top || c.y + "%"}"></span>`).join("");
       // crumbs scattered by hand over a stretch of the mat (each a layout
       // from css/plazma/crumbs, at its place in % of the stretch)
       if (r.kind === "crumbs") return `<div class="pc-scatter" style="height:${r.h}" aria-hidden="true">${r.items.map((c) => `<span data-crumbs="${c.n}" style="left:${c.x}%;top:${c.y}%"></span>`).join("")}</div>`;
@@ -720,11 +720,11 @@
           </div>
         </figure>
       </div>`; }
-      // Brankova (css/plazma/brankova): the street photo with the building's
-      // hole on the left, the building with the poster cut out on the right,
-      // as in its own composition (2740 x 1300); both on the foil
+      // Brankova (css/plazma/brankova): the citylight mirrored, the building
+      // with the poster cut out on the left, the street photo with its hole
+      // on the right, in the citylight photo's format; both on the foil
       if (r.kind === "brankova") return `<section class="pl-brankova pc-on" data-cast="none">${bits(r)}
-        <img class="pl-brankova__photo" src="css/plazma/brankova/street.webp" width="1536" height="1024" alt="Brankova street in Belgrade, a whole building cut out of it">
+        <img class="pl-brankova__photo" src="css/plazma/brankova/street-cl.webp" width="1056" height="1430" alt="Brankova street in Belgrade, a whole building cut out of it">
         <img class="pl-brankova__cut" src="css/plazma/brankova/cut.webp" width="1544" height="1918" alt="The building cut out of the street, with the Plazma poster: Sve što ti treba je mrvica strpljenja. Vidimo se uskoro!">
       </section>`;
       if (r.kind === "space") return `<div class="pc-space pc-on" style="height:${r.h}" aria-hidden="true">${bits(r)}</div>`;
