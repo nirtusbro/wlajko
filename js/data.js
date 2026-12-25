@@ -582,10 +582,13 @@ window.SITE = {
      project: slug of the related project (links the row and shows the
      award on that project's page)                                     */
   accolades: [
+    { year: "2026", show: "Effie Europe", category: "Crisis Response / Critical Pivot", result: "Bronze", project: "the-crumb-of-patience", credit: "Plazma / Mrvica strpljenja" },
+    { year: "2026", show: "Effie", category: "Non-Profit", result: "Bronze", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
+    { year: "2026", show: "Golden Drum", category: "Creative Effectiveness: Non-Profit", result: "Bronze", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
+    { year: "2026", show: "UEPS", category: "Dragan Sakan", result: "New Idea", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "Kampanje sa svrhom", category: "Best of festival", result: "Golden Grand Prix", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "Kampanje sa svrhom", category: "Gender", result: "Grand Prix", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "Balcannes", category: "Miscellaneous", result: "Gold", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
-    { year: "2026", show: "UEPS", category: "New Idea", result: "Dragan Sakan", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "UEPS", category: "Creative Efficiency", result: "Gold", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "UEPS", category: "Best Strategic Use of Media Mix", result: "Gold", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "UEPS", category: "Brand PR", result: "Gold", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
@@ -593,9 +596,6 @@ window.SITE = {
     { year: "2026", show: "UEPS", category: "BTL: Activities in Non-Standard Locations", result: "Gold", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "UEPS", category: "CSR: Non-Profit Sector", result: "Gold", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "UEPS", category: "E-commerce", result: "Gold", project: "", credit: "Shoppster / Tražiš. Nađeš" },
-    { year: "2026", show: "Effie Europe", category: "Crisis Response / Critical Pivot", result: "Bronze", project: "the-crumb-of-patience", credit: "Plazma / Mrvica strpljenja" },
-    { year: "2026", show: "Effie", category: "Non-Profit", result: "Bronze", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
-    { year: "2026", show: "Golden Drum", category: "Creative Effectiveness: Non-Profit", result: "Bronze", project: "till-death-do-us-part", credit: "AŽC / Dok nas smrt ne rastavi" },
     { year: "2026", show: "UEPS", category: "Integrated Campaign: Retail, Trade & Services", result: "Bronze", project: "", credit: "Shoppster / Tražiš. Nađeš" },
     { year: "2026", show: "UEPS", category: "Creative Efficiency", result: "Bronze", project: "", credit: "Shoppster / Tražiš. Nađeš" },
     // TODO: the year (from a "this year's" post)
