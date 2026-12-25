@@ -694,7 +694,7 @@
           <button class="pc-play" hidden aria-label="Play case film"><span></span></button>
           <i></i>
         </div></div>
-        <img class="pc-dust" alt="" src="css/plazma/tv/dust.webp"><img class="pc-two" alt="" src="css/plazma/crumbs/crumbs-02.png?v=2">
+        <img class="pc-dust" alt="" src="css/plazma/tv/dust.webp?v=2"><img class="pc-two" alt="" src="css/plazma/crumbs/crumbs-02.png?v=2">
         <output aria-live="polite"></output>
       </section></div>`;
       if (r.kind === "space") return `<div class="pc-space pc-on" style="height:${r.h}" aria-hidden="true">${bits(r)}</div>`;
