@@ -53,3 +53,8 @@ When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in 
 
 - `css/plazma/billboard/`: `photo.webp` (the golden-hour photo with the billboard's hole; the kit originals are also kept in `src/`), `billboard.webp` (the billboard cut out of it, from the rectangle 382,224,816,800 of the photo) and `billboard.css`, loaded after `city.css`. The markup is the `billboard` row in `renderProject`, after the citylight in `js/data.js`.
 - Photo on top, cutout under it, at every width; all coordinates scale together. Both pictures come with the analog treatment already in them: don't run them through `tools/analog` again. Shadows from `billboard.css`; no automatic cast, no animation.
+
+## Case video
+
+- After the billboard: the `line` "Case video", then the `tv` row (`renderProject`): a screen set into the mat, from `css/plazma/tv/` (`screen.css`, loaded in `project.html`; `screen.js`, loaded by `main.js` once the section is on the page; `glass.webp`, the switched-off glass behind the film). Crumbs 02 and 06 from `css/plazma/crumbs/`.
+- The film stays on its external host (the MP4 URL in `js/data.js`); no autoplay, no filters on the video. `.pcase` has `data-cast="none"`: no global shadows inside; only the play button casts, on the foil, towards 5 o'clock.

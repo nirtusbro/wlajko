@@ -686,6 +686,17 @@
         <img data-cast="none" class="bb-photo analog-photo" src="css/plazma/billboard/photo.webp?v=4" alt="Fotografija u zlatni sat sa otvorom u obliku bilborda.">
         <img data-cast="none" class="bb-sign analog-photo" src="css/plazma/billboard/billboard.webp?v=4" alt="Plazma — All you need! is a crumb of patience…">
       </section>`;
+      // the case film on a screen set into the mat (css/plazma/tv): the play
+      // button on the foil, the film in the opening; no global shadows in it
+      if (r.kind === "tv") return `<section class="pcase" data-cast="none" aria-label="A Crumb of Patience — case film">
+        <div class="pc-shell"><div class="pc-glass">
+          <video playsinline controls preload="none" aria-label="Plazma case film" src="${r.src}"></video>
+          <button class="pc-play" hidden aria-label="Play case film"><span></span></button>
+          <i></i>
+        </div></div>
+        <img class="pc-one" alt="" src="css/plazma/crumbs/crumbs-06.png?v=2"><img class="pc-two" alt="" src="css/plazma/crumbs/crumbs-02.png?v=2">
+        <output aria-live="polite"></output>
+      </section>`;
       if (r.kind === "space") return `<div class="pc-space pc-on" style="height:${r.h}" aria-hidden="true">${bits(r)}</div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`
@@ -764,6 +775,8 @@
     document.querySelectorAll(".pc-sets--sync").forEach(syncSets);
     document.querySelectorAll(".pc-social").forEach(social);
     document.querySelectorAll(".pc-deck").forEach(deck);
+    // the case film's screen: its own script, once the section is on the page
+    if (document.querySelector(".pcase")) { const sc = document.createElement("script"); sc.src = "css/plazma/tv/screen.js"; document.body.appendChild(sc); }
     // a clip that plays once: when most of it is on screen, from the start,
     // and it stays on its last frame (reduced motion: straight to the end)
     document.querySelectorAll("video[data-once]").forEach((v) => {

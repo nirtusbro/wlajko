@@ -379,6 +379,9 @@ window.SITE = {
           { n: "10", x: 2, y: 62, dy: 120 }, { n: "01", x: 13, y: 72, dy: 120 }, { n: "08", x: 22, y: 79, dy: 120 }, { n: "03", x: 6, y: 88, dy: 120 },
           { n: "06", x: 86, y: 59, dy: 120 }, { n: "05", x: 76, y: 68, dy: 120 }, { n: "02", x: 85, y: 77, dy: 120 }, { n: "07", x: 84, y: 92, dy: 120 }
         ] },
+        // the case film: its title, then the screen
+        { kind: "line", lines: ["Case video"] },
+        { kind: "tv", src: "https://bunny.potres.si/12101/8/entry/14540/14540_2___mccann-belgrade-plazma-crumb-of-patiencevideo-case-jDh1JrcF.mp4" },
         { kind: "space", h: "60svh", crumbs: [{ n: "04", x: 14, y: 12 }, { n: "06", x: 58, y: 24 }, { n: "01", x: 84, y: 8 }, { n: "03", x: 34, y: 52 }, { n: "08", x: 76, y: 60 }, { n: "05", x: 8, y: 78 }] }
       ]
     },
