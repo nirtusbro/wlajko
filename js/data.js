@@ -466,8 +466,7 @@ window.SITE = {
     {
       slug: "delulu", client: "Guarana", title: "Delulu", local: "Delulu",
       cover: "assets/img/dl-cover.jpg", coverVideo: "assets/img/dl-cover.mp4",
-      // once Delulu has been opened in this session, the owl on its tile is awake
-      coverSeen: { src: "assets/img/dl-hero.mp4", poster: "assets/img/dl-hero.jpg" },
+      // the owl on its tile always sleeps (she is awake only on the project page)
       // the page as black as the owl
       pageBg: "#000",
       size: "mid", shape: "rect", bg: "#D20001", fg: "#F4F2EE",
