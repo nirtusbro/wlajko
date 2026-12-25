@@ -8,7 +8,7 @@
    Hole: x 138-910 of the photo (middle at 49.62 %, 73.11 % wide), from
    y 414 (28.95 %). Section 8 : 5 like the citylight's; the photo 40.625 %
    wide, 6 % from the top, 88.02 % of the section's height. */
-.plazma-light .pl-brankova { position: relative; width: min(100%, 160svh); aspect-ratio: 8 / 5; margin: 300px auto 0; }
+.plazma-light .pl-brankova { position: relative; width: min(100%, 160svh); aspect-ratio: 8 / 5; margin: 60px auto 0; }
 .plazma-light .pl-brankova img { position: absolute; display: block; height: auto; max-width: none; filter: drop-shadow(var(--pl-x) var(--pl-y) var(--pl-soft) rgb(39 0 9 / var(--pl-object-ink))); }
 .plazma-light .pl-brankova__photo { top: 6%; width: 40.625%; left: calc(50% + 20vw - 40.625% * .4962); }
 .plazma-light .pl-brankova__cut { top: calc(6% + 88.02% * .2895); width: calc(40.625% * .7311); left: calc(50% - 20vw - 40.625% * .7311 / 2); }
