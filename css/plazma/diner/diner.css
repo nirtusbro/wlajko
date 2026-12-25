@@ -57,3 +57,5 @@
 }
 /* on the site: the side-by-side scenes never taller than the screen */
 .pl-diner-scenes .pl-diner-slice, .pl-diner-scenes .pl-diner-shakes { width: min(80%, 122svh); }
+/* the birthday scene two grid cells further down */
+.pl-diner-scenes .pl-diner-birthday { margin-top: 240px; }
