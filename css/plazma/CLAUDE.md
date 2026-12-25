@@ -76,4 +76,4 @@ When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in 
 
 ## Citylight red
 
-- The citylight's poster red was pinker than the other mockups' (median 213,60,63 against the billboard's 203,32,31). `city/citylight-tone.webp` is `citylight-analog.webp` with only its red pulled to the billboard's; the page uses it. After a rerun of `tools/analog`, redo that step.
+- The citylight's poster red was pinker than the other mockups' (median 213,60,63 against the billboard's 203,32,31). `city/citylight-tone.webp` is `citylight-analog.webp` with the screen's red laid flat at the billboard's (203,32,31), the dark gradient at its top taken out, the grain, type and crumbs kept; the page uses it. After a rerun of `tools/analog`, redo that step.

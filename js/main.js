@@ -672,7 +672,7 @@
       if (r.kind === "city") return `<div class="pc-on">${bits(r)}<section class="pl-city" aria-label="Plazma Citylight">${(r.inCrumbs || []).map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:calc(${c.x}% + var(--cl-dx, 0%));top:${c.y}%"></span>`).join("")}
         <img class="pl-bits" data-cast="none" src="css/plazma/crumbs/crumbs-06.png?v=2" alt="">
         <div class="pl-street"><img class="analog-photo" data-cast="none" src="css/plazma/city/street-analog.webp" alt="Fotografija ulice sa otvorom u obliku citylighta uz stablo."></div>
-        <img class="pl-sign analog-photo" data-cast="none" src="css/plazma/city/citylight-tone.webp" alt="Plazma — All you need! is a crumb of patience…">
+        <img class="pl-sign analog-photo" data-cast="none" src="css/plazma/city/citylight-tone.webp?v=2" alt="Plazma — All you need! is a crumb of patience…">
       </section></div>`;
       // a big written line, in the face, size and white of the project title,
       // casting as a title
