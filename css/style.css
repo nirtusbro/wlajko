@@ -1041,3 +1041,5 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 .plazma-light .pl-bb { margin-bottom: 120px; }
 /* About and Accolades (already level with each other) half a grid cell lower */
 .plazma-light .pc-body { margin-top: 60px; }
+/* "Case video" half a grid cell further from the billboard above it */
+.plazma-light .pl-bb + .pc-on { margin-top: 60px; }
