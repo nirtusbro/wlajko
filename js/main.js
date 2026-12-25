@@ -688,7 +688,7 @@
       </section>`;
       // the case film on a screen set into the mat (css/plazma/tv): the play
       // button on the foil, the film in the opening; no global shadows in it
-      if (r.kind === "tv") return `<section class="pcase" data-cast="none" aria-label="A Crumb of Patience — case film">
+      if (r.kind === "tv") return `<div class="pc-on">${bits(r)}<section class="pcase" data-cast="none" aria-label="A Crumb of Patience — case film">
         <div class="pc-shell"><div class="pc-glass">
           <video playsinline controls preload="none" aria-label="Plazma case film" src="${r.src}"></video>
           <button class="pc-play" hidden aria-label="Play case film"><span></span></button>
@@ -696,7 +696,7 @@
         </div></div>
         <img class="pc-one" alt="" src="css/plazma/crumbs/crumbs-06.png?v=2"><img class="pc-two" alt="" src="css/plazma/crumbs/crumbs-02.png?v=2">
         <output aria-live="polite"></output>
-      </section>`;
+      </section></div>`;
       if (r.kind === "space") return `<div class="pc-space pc-on" style="height:${r.h}" aria-hidden="true">${bits(r)}</div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`
