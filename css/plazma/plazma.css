@@ -39,9 +39,9 @@
 .plazma-light :where(nav,[data-cast="none"],[data-cast="title"],[data-cast="object"],h1,h2,h3,.pl-title) :where(p,li,figcaption,blockquote,dt,dd,h1,h2,h3,h4,h5,h6,.pl-title,.pl-label,.pl-about,.pl-awards,.pl-biscuits,img,video,[data-cast]) {
   text-shadow:none;filter:none;
 }
-/* Local: thin running text (About) casts as heavily as the heavy Accolades
+/* Local: thin running text (About, and the side column: My contribution, Accolades) casts as heavily as the heavy Accolades
    lines. Same light, same offset; its weight follows --pl-copy-ink. */
-.plazma-light :where(.pc-text p) {
+.plazma-light :where(.pc-text p, .pc-label, .pc-side li) {
   text-shadow:var(--pl-x) var(--pl-y) calc(var(--pl-soft) * 1.4) rgb(46 0 6 / min(1, calc(var(--pl-copy-ink) * 1.8))),
     var(--pl-x) var(--pl-y) calc(var(--pl-soft) * 2.8) rgb(46 0 6 / calc(var(--pl-copy-ink) * .8));
 }
