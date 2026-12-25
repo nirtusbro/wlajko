@@ -20,20 +20,68 @@
       ]
     },
     {
-      "source": "css/plazma/shake/src/full.webp",
-      "seed": 401,
+      "source": "css/plazma/diner/src/slice-full.webp",
+      "seed": 402,
       "pieces": [
         {
-          "alpha": "css/plazma/shake/src/window.webp",
+          "alpha": "css/plazma/diner/src/slice-window.webp",
           "x": 0,
           "y": 0,
-          "out": "css/plazma/shake/window-analog.webp"
+          "out": "css/plazma/diner/slice-window-analog.webp"
+        }
+      ]
+    },
+    {
+      "source": "css/plazma/diner/src/slice-cut.webp",
+      "seed": 403,
+      "pieces": [
+        {
+          "alpha": "css/plazma/diner/src/slice-cut.webp",
+          "x": 0,
+          "y": 0,
+          "out": "css/plazma/diner/slice-cut-analog.webp"
+        }
+      ]
+    },
+    {
+      "source": "css/plazma/diner/src/birthday-source.png",
+      "seed": 404,
+      "pieces": [
+        {
+          "alpha": "css/plazma/diner/src/birthday-window.webp",
+          "x": 0,
+          "y": 0,
+          "out": "css/plazma/diner/birthday-window-analog.webp"
         },
         {
-          "alpha": "css/plazma/shake/src/shake.webp",
-          "x": 320,
-          "y": 88,
-          "out": "css/plazma/shake/shake-analog.webp"
+          "alpha": "css/plazma/diner/src/birthday-cut.webp",
+          "x": 0,
+          "y": 0,
+          "out": "css/plazma/diner/birthday-cut-analog.webp"
+        }
+      ]
+    },
+    {
+      "source": "css/plazma/diner/src/shakes-window.webp",
+      "seed": 405,
+      "pieces": [
+        {
+          "alpha": "css/plazma/diner/src/shakes-window.webp",
+          "x": 0,
+          "y": 0,
+          "out": "css/plazma/diner/shakes-window-analog.webp"
+        }
+      ]
+    },
+    {
+      "source": "css/plazma/diner/src/shakes-cut.webp",
+      "seed": 406,
+      "pieces": [
+        {
+          "alpha": "css/plazma/diner/src/shakes-cut.webp",
+          "x": 0,
+          "y": 0,
+          "out": "css/plazma/diner/shakes-cut-analog.webp"
         }
       ]
     }

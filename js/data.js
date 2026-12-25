@@ -383,8 +383,8 @@ window.SITE = {
         { kind: "line", lines: ["Case video"], tcrumbs: [{ n: "05", x: 6, y: 88 }, { n: "10", x: 19, y: 80 }, { n: "01", x: 33, y: 92 }, { n: "06", x: 46, y: 84 }, { n: "03", x: 57, y: 74 }, { n: "08", x: 68, y: 70 }, { n: "02", x: 77, y: 90 }, { n: "04", x: 88, y: 96 }, { n: "05", x: 99, y: 62 }] },
         { kind: "tv", crumbs: [{ n: "05", x: 2, y: 10 }, { n: "10", x: 4, y: 40 }, { n: "01", x: 1, y: 70 }, { n: "08", x: 5, y: 92 }, { n: "03", x: 84, y: 6 }, { n: "07", x: 83, y: 34 }, { n: "09", x: 80, y: 62 }, { n: "04", x: 82, y: 86 }, { n: "06", x: 30, y: 99 }, { n: "02", x: 66, y: 100 }], src: "https://bunny.potres.si/12101/8/entry/14540/14540_2___mccann-belgrade-plazma-crumb-of-patiencevideo-case-jDh1JrcF.mp4" },
         { kind: "line", lines: ["Gallery"] },
-        // the gallery's first section: the shake (css/plazma/shake)
-        { kind: "shakes" },
+        // the gallery: the diner scenes, slice, birthday, shakes (css/plazma/diner)
+        { kind: "diner" },
         { kind: "space", h: "60svh", crumbs: [{ n: "10", x: 46, y: 4 }, { n: "02", x: 24, y: 30 }, { n: "09", x: 80, y: 34 }, { n: "05", x: 62, y: 80 }, { n: "07", x: 40, y: 90 }, { n: "01", x: 88, y: 92 }, { n: "04", x: 14, y: 12 }, { n: "06", x: 58, y: 24 }, { n: "01", x: 84, y: 8 }, { n: "03", x: 34, y: 52 }, { n: "08", x: 76, y: 60 }, { n: "05", x: 8, y: 78 }] }
       ]
     },

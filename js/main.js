@@ -697,12 +697,29 @@
         <img class="pc-dust" alt="" src="css/plazma/tv/dust.webp?v=3"><img class="pc-two" alt="" src="css/plazma/crumbs/crumbs-02.png?v=2">
         <output aria-live="polite"></output>
       </section></div>`;
-      // the shake, the citylight way: the photo with the shake's hole and the
-      // shake cut out of it, both on the foil (css/plazma/shake)
-      if (r.kind === "shakes") return `<section class="pl-shakes" data-cast="none">
-        <img class="pl-shakes__photo analog-photo" src="css/plazma/shake/window-analog.webp" alt="Na stolu je ostala senka šejka">
-        <img class="pl-shakes__cut analog-photo" src="css/plazma/shake/shake-analog.webp" alt="Izdvojeni Plazma šejk">
-      </section>`;
+      // the diner scenes (css/plazma/diner): in each, the photo with its hole
+      // and the cutout on one foil, the paper with the slogan only under the
+      // cutout, on the mat; the mat shows through every hole
+      if (r.kind === "diner") { const D = "css/plazma/diner/"; return `<div class="pl-diner-scenes" data-cast="none">
+        <figure class="pl-diner-scene pl-diner-slice" aria-label="A slice of cheesecake">
+          <div class="pl-diner-film">
+            <img class="analog-photo" width="1024" height="1536" src="${D}slice-window-analog.webp" alt="The shadow of a plate left on a sunlit table, the red mat showing through the hole">
+            <img class="analog-photo" width="1024" height="1536" src="${D}slice-cut-analog.webp" alt="A slice of cherry cheesecake on its plate, enlarged">
+          </div>
+        </figure>
+        <figure class="pl-diner-scene pl-diner-birthday" aria-label="A birthday cheesecake">
+          <div class="pl-diner-film">
+            <img class="analog-photo" width="1672" height="941" src="${D}birthday-window-analog.webp" alt="Three flames above the empty place of a birthday cake">
+            <img class="analog-photo" width="1672" height="941" src="${D}birthday-cut-analog.webp" alt="The plate, the cheesecake and three candles without their flames">
+          </div>
+        </figure>
+        <figure class="pl-diner-scene pl-diner-shakes" aria-label="Two Plazma shakes">
+          <div class="pl-diner-film">
+            <img class="analog-photo" width="1536" height="2304" src="${D}shakes-cut-analog.webp" alt="Two Plazma shakes on paper printed with the slogan">
+            <img class="analog-photo" width="1536" height="2304" src="${D}shakes-window-analog.webp" alt="Shadows and glass-shaped holes left on the bonnet of a car">
+          </div>
+        </figure>
+      </div>`; }
       if (r.kind === "space") return `<div class="pc-space pc-on" style="height:${r.h}" aria-hidden="true">${bits(r)}</div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`

@@ -1,0 +1,59 @@
+.pl-diner-scenes {
+  --diner-dx: 1.12vw;
+  --diner-dy: calc(var(--diner-dx) * 1.73205);
+  --diner-blur: .83vw;
+  --diner-shadow: rgb(39 0 9 / .56);
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 8vw;
+  width: 100%;
+  padding-block: 5vw;
+  isolation: isolate;
+  overflow: clip;
+}
+.pl-diner-scenes .pl-diner-scene {
+  isolation: isolate;
+  position: relative;
+  width: 80%;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.pl-diner-scenes .pl-diner-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 50%;
+  z-index: -1;
+  background: #f8e7d1 url("paper.webp") center / cover no-repeat;
+  box-shadow: 1px 1.73px 2px #41070a75;
+}
+.pl-diner-scenes .pl-diner-shakes::before { inset: 0 50% 0 0; }
+.pl-diner-scenes .pl-diner-birthday { width: 100%; }
+.pl-diner-scenes .pl-diner-birthday::before { inset: 50% 0 0; }
+.pl-diner-scenes .pl-diner-film {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0;
+  filter: drop-shadow(var(--diner-dx) var(--diner-dy) var(--diner-blur) var(--diner-shadow));
+}
+.pl-diner-scenes .pl-diner-birthday .pl-diner-film { grid-template-columns: minmax(0,1fr); }
+.pl-diner-scenes .pl-diner-film img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+}
+.pl-diner-scenes .pl-diner-slice img:last-child { transform: translateX(-2.05%); }
+@media (max-width: 700px) {
+  .pl-diner-scenes .pl-diner-scene:not(.pl-diner-birthday) { width: 92%; }
+}
+/* on the site: the side-by-side scenes never taller than the screen */
+.pl-diner-scenes .pl-diner-slice, .pl-diner-scenes .pl-diner-shakes { width: min(80%, 122svh); }

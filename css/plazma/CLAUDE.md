@@ -59,6 +59,8 @@ When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in 
 - After the billboard: the `line` "Case video", then the `tv` row (`renderProject`): a screen set into the mat, from `css/plazma/tv/` (`screen.css`, loaded in `project.html`; `screen.js`, loaded by `main.js` once the section is on the page; `glass.webp`, the switched-off glass behind the film). Crumbs 02 and 06 from `css/plazma/crumbs/`.
 - The film stays on its external host (the MP4 URL in `js/data.js`); no autoplay, no filters on the video. `.pcase` has `data-cast="none"`: no global shadows inside; only the play button casts, on the foil, towards 5 o'clock.
 
-## Gallery: the shake
+## Gallery: the diner
 
-- After "Gallery": the `shakes` row (`renderProject`), from `css/plazma/shake/` (`shake.css`, loaded in `project.html` after the case video's). The citylight's principle: the photo with the shake's hole on the left (hole's middle at 30vw), the shake cut out of it on the right (70vw), at its own height in the photo. Both on the foil, with the long object shadow. Sources in `src/`; the `-analog` files come from `tools/analog` (one treatment, the pieces cut from it). No animation.
+- After "Gallery": the `diner` row (`renderProject`), from `css/plazma/diner/` (`diner.css`, loaded in `project.html` after the case video's). Three scenes in this order: the slice (photo left, the enlarged plate right), the birthday cheesecake (two full-width frames: photo with the flames above, the plate, cake and candles below; the two layers are 1672 × 941 and line up to the pixel), the shakes (cutout left, the car bonnet right).
+- In each scene the photo and the cutout lie on one foil: one drop-shadow on `.pl-diner-film`, nothing on the pictures. The slogan paper (`paper.webp`) is drawn by `::before` on the mat, under the cutout only. The mat and its grid show through every hole.
+- Sources in `src/`; the `-analog` files come from `tools/analog`. The birthday pair is cut from one treated source (`birthday-source.png`: the full photo with the cutout laid over it), so the pair still lines up. The side-by-side scenes are kept within the screen's height.
