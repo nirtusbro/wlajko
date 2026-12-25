@@ -1050,3 +1050,5 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 .plazma-light .pcase img.pc-dust { left: 3%; top: 3.1%; width: 94%; height: auto; z-index: 2; pointer-events: none; }
 /* the case film's screen half a grid cell lower */
 .plazma-light .pcase { margin-top: calc(clamp(40px, 5vw, 100px) + 60px); }
+/* "Gallery" a grid cell and a quarter lower */
+.plazma-light .pc-on:has(> .pcase) + .pc-on { margin-top: 150px; }
