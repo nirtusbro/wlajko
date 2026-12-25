@@ -69,3 +69,7 @@ When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in 
 
 - Between the citylight and the billboard: the `brankova` row (`renderProject`), from `css/plazma/brankova/` (`brankova.css`, loaded in `project.html` after the billboard's). The citylight mirrored: the building with the Plazma poster cut out (`cut.webp`) on the left, its hole's place at 30vw; the street photo (`street-cl.webp`) on the right, its hole's middle at 70vw, the same size as the citylight's photo.
 - `street-cl.webp` is in the citylight photo's format (1152 : 1560): the original (`src/street.webp`, rendered from the composition sent, `Brankova-SR.html`) cut to x 480-1536, with 406 px of sky added on top, carried on from the photo's own top rows. Both pictures on the foil with the long object shadow; crumbs on the mat in the hole. Not run through `tools/analog`.
+
+## Crumbs filling the page
+
+- `fillCrumbs` on the project (`js/data.js`): crumbs set in the page's bare places, keyed `hero` (the first screen), `side` (the About block, in % of the side column) and `mN` (the Nth row of `media`, in % of that row). `renderProject` appends them to their host after the page is built. They were placed by a script that keeps them off pictures and type and apart from other crumbs at 1280, 1458 and 1920 wide; move a row's list with that row if the row changes.

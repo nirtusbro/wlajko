@@ -791,6 +791,15 @@
         <span class="pc-next__title">${esc(next.title)} <b aria-hidden="true">→</b></span>
       </a>`;
     document.querySelectorAll(".pc-heroes").forEach(heroSlider);
+    // crumbs filling the bare places: appended to their row (or the side
+    // column), placed in % of it like the rest
+    if (p.fillCrumbs) {
+      const rowsEl = [...(document.querySelector(".pc-grid")?.children || [])];
+      Object.entries(p.fillCrumbs).forEach(([k, list]) => {
+        const host = k === "side" ? document.querySelector(".pc-side") : k === "hero" ? document.querySelector(".pc-hero") : rowsEl[+k.slice(1)];
+        if (host) host.insertAdjacentHTML("beforeend", list.map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:${c.x}%;top:${c.y}%"></span>`).join(""));
+      });
+    }
     markSeen(p.slug);
     // the page colour on the root, the body clear, so the smoke layer
     // (behind everything) shows through it
