@@ -138,7 +138,7 @@ window.SITE = {
         "Online, the black wedding dress became an educational tool, helping people recognise the early signs of abuse, understand how to intervene, support women at risk and find professional and legal assistance.",
         "Through fashion, we brought femicide into the public eye, reframed marriage as a moment for prevention and turned a wedding dress into a wake-up call."
       ],
-      contribution: [],
+      contribution: ["Creative Idea & Key Message"],
       // placeholder = a whole screen waiting for its material (src = a
       // still on it, video = the clip once it is here, bg = its colour;
       // h = a lower block, focus = the part of the clip kept in it;
@@ -322,7 +322,7 @@ window.SITE = {
       // crumbs lying in the big title's shadow (% of the lettering)
       titleCrumbs: [{ n: "01", x: 22, y: 41 }, { n: "06", x: 62, y: 40 }, { n: "05", x: 3, y: 96 }, { n: "10", x: 90, y: 97 }, { n: "02", x: 4, y: 42 }, { n: "05", x: 95, y: 36 }, { n: "01", x: 46, y: 99 }],
       // crumbs on the mat right of About, under Accolades (% of that column)
-      sideCrumbs: [{ n: "07", x: 8, y: 52 }, { n: "03", x: 62, y: 60 }, { n: "10", x: 30, y: 78 }, { n: "05", x: 78, y: 88 }],
+      sideCrumbs: [{ n: "07", x: 8, y: 64 }, { n: "03", x: 62, y: 70 }, { n: "10", x: 30, y: 84 }, { n: "05", x: 78, y: 91 }],
       pageBg: "#cb1720",
       // the mat runs under the hero too, the title in white on it
       heroFg: "#fff", heroDark: true,
@@ -343,7 +343,7 @@ window.SITE = {
         "At a time when the wrong words could easily have sparked panic, we stayed true to the warmth and optimism that had made Plazma a household favourite for generations. We wanted to inspire empathy and solidarity, reminding people just how much we all had in common with a biscuit we were suddenly missing.",
         "When production finally resumed, the very first batches were donated to kindergartens across Serbia. After all, we knew exactly who had the least patience to wait."
       ],
-      contribution: [],
+      contribution: ["Creative Idea & Key Message"],
       media: [
         // crumbs over a screen and a half of mat, placed by hand, then the key
         // visual, four big cells of the mat (4 x 120 px) higher than the line was
@@ -393,7 +393,7 @@ window.SITE = {
     {
       slug: "swear-on-the-law", client: "AŽC", title: "Swear on the Law", local: "Zakuni se u zakon",
       size: "mid", shape: "circle", bg: "#D20001", fg: "#2DFFFE",
-      text: [], contribution: [], media: []
+      text: [], contribution: ["Creative Idea & Key Message", "Statements Craft"], media: []
     },
     {
       slug: "so-good-so-maxi", client: "MAXI", title: "SO GOOD. SO MAXI.", local: "Tako dobro. Tako MAXI.",

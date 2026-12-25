@@ -1043,3 +1043,6 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 .plazma-light .pc-body { margin-top: 60px; }
 /* "Case video" half a grid cell further from the billboard above it */
 .plazma-light .pl-bb + .pc-on { margin-top: 60px; }
+/* the hero biscuits a little smaller and whole on the first screen, resting on
+   its bottom edge instead of dipping below it */
+.pc-hero--object .pc-crumbs, .pc-hero--object .pc-hover { --w: clamp(min(260px, 80vw), 38vw, 62svh); bottom: 1svh; }
