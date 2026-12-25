@@ -697,12 +697,11 @@
         <img class="pc-dust" alt="" src="css/plazma/tv/dust.webp?v=3"><img class="pc-two" alt="" src="css/plazma/crumbs/crumbs-02.png?v=2">
         <output aria-live="polite"></output>
       </section></div>`;
-      // the shake, three times: the photo, the photo with its hole (the
-      // shadow left on the table belongs to the photo), the cutout on the foil
+      // the shake, the citylight way: the photo with the shake's hole and the
+      // shake cut out of it, both on the foil (css/plazma/shake)
       if (r.kind === "shakes") return `<section class="pl-shakes" data-cast="none">
-        <img class="analog-photo" src="css/plazma/shake/full-analog.webp" alt="Plazma šejk na stolu">
-        <img class="analog-photo" src="css/plazma/shake/window-analog.webp" alt="Na stolu je ostala senka šejka">
-        <img class="analog-photo" src="css/plazma/shake/shake-analog.webp" alt="Izdvojeni Plazma šejk">
+        <img class="pl-shakes__photo analog-photo" src="css/plazma/shake/window-analog.webp" alt="Na stolu je ostala senka šejka">
+        <img class="pl-shakes__cut analog-photo" src="css/plazma/shake/shake-analog.webp" alt="Izdvojeni Plazma šejk">
       </section>`;
       if (r.kind === "space") return `<div class="pc-space pc-on" style="height:${r.h}" aria-hidden="true">${bits(r)}</div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark

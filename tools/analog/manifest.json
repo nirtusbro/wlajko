@@ -24,12 +24,6 @@
       "seed": 401,
       "pieces": [
         {
-          "alpha": "css/plazma/shake/src/full.webp",
-          "x": 0,
-          "y": 0,
-          "out": "css/plazma/shake/full-analog.webp"
-        },
-        {
           "alpha": "css/plazma/shake/src/window.webp",
           "x": 0,
           "y": 0,

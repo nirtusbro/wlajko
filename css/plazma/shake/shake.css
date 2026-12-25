@@ -1,4 +1,12 @@
-.pl-shakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5461%;padding:3.19%;box-sizing:border-box;align-items:start}
-.pl-shakes img{display:block;width:100%;height:auto;filter:drop-shadow(1px 1.73px 1.5px #30000390)}
-.pl-shakes img:last-child{width:42.1875%;margin:8.59375% 0 0 31.25%;filter:drop-shadow(var(--pl-x,2vw) var(--pl-y,3.464vw) var(--pl-soft,.7vw) #270009cd)}
-@media(max-width:720px){.pl-shakes{grid-template-columns:100%;gap:8vw;padding:7vw 10vw 26vw}}
+/* The shake, the citylight way: the photo with the shake's hole on the left,
+   the shake cut out of it on the right. The hole's middle sits on the middle
+   of the left half of the screen (30vw, as the citylight's), the shake on
+   the same place in the right half (70vw), at its own height in the photo.
+   In the section (width W, centred) a point at X vw sits at 50% - 50vw + X vw.
+   The photo is 1024 x 1536; the shake is 432 x 1072 from 320,88, so its
+   middle is at 536/1024 = 52.344% of the photo's width. */
+.pl-shakes { --wp: min(38vw, 82svh * 2 / 3); position: relative; height: calc(var(--wp) * 1.5); margin-top: 60px; }
+.pl-shakes img { position: absolute; height: auto; display: block;
+  filter: drop-shadow(var(--pl-x) var(--pl-y) var(--pl-soft) rgb(39 0 9 / var(--pl-object-ink))); }
+.pl-shakes .pl-shakes__photo { top: 0; width: var(--wp); left: calc(50% - 20vw - var(--wp) * .52344); }
+.pl-shakes .pl-shakes__cut { top: calc(var(--wp) * 88 / 1024); width: calc(var(--wp) * 432 / 1024); left: calc(50% + 20vw - var(--wp) * 216 / 1024); }
