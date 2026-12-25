@@ -366,7 +366,7 @@ window.SITE = {
         // inCrumbs (% of the billboard section): in the photo's red hole, some
         // in the shadow along its top and left edges, and a few round the photo
         // Brankova, between the citylight and the billboard
-        { kind: "brankova", crumbs: [{ n: "05", x: 32, y: 30 }, { n: "10", x: 44, y: 22 }, { n: "01", x: 38, y: 52 }, { n: "08", x: 50, y: 40 }, { n: "03", x: 30, y: 70 }, { n: "06", x: 46, y: 66 }, { n: "09", x: 62, y: 88 }, { n: "05", x: 97, y: 40 }] },
+        { kind: "brankova", crumbs: [{ n: "05", x: 66.7, y: 30 }, { n: "10", x: 78.7, y: 22 }, { n: "01", x: 72.7, y: 52 }, { n: "08", x: 84.7, y: 40 }, { n: "03", x: 64.7, y: 70 }, { n: "06", x: 80.7, y: 66 }, { n: "09", x: 30, y: 88 }, { n: "05", x: 1.5, y: 40 }] },
         { kind: "billboard", inCrumbs: [
           { n: "05", x: 33, y: 20.2 }, { n: "01", x: 50, y: 18.3 }, { n: "10", x: 62, y: 16.9 }, { n: "03", x: 29.4, y: 24 },
           { n: "06", x: 29.8, y: 31 }, { n: "07", x: 39, y: 25.5 }, { n: "04", x: 53, y: 23.5 }, { n: "09", x: 45, y: 31.5 },

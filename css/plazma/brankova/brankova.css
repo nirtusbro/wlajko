@@ -1,7 +1,9 @@
 /* Brankova, as in its own composition (2740 x 1300 units): the street photo
-   (1536 x 1024) at 126,130, the cut-out building (772 x 959) at 1810,138.
+   (1536 x 1024) and the cut-out building (772 x 959), places swapped: the
+   building on the left, the photo on the right (the citylight above has
+   them the other way round).
    Both on the foil, with the long object shadow; crumbs on the mat. */
 .plazma-light .pl-brankova { position: relative; width: min(100%, 100svh * 2740 / 1300); margin: 60px auto 0; aspect-ratio: 2740 / 1300; }
 .plazma-light .pl-brankova img { position: absolute; display: block; height: auto; filter: drop-shadow(var(--pl-x) var(--pl-y) var(--pl-soft) rgb(39 0 9 / var(--pl-object-ink))); }
-.plazma-light .pl-brankova__photo { left: 4.599%; top: 10%; width: 56.058%; }
-.plazma-light .pl-brankova__cut { left: 66.058%; top: 10.615%; width: 28.175%; }
+.plazma-light .pl-brankova__photo { left: 39.343%; top: 10%; width: 56.058%; }
+.plazma-light .pl-brankova__cut { left: 5.767%; top: 10.615%; width: 28.175%; }

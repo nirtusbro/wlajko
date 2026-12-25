@@ -67,4 +67,4 @@ When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in 
 
 ## Brankova
 
-- Between the citylight and the billboard: the `brankova` row (`renderProject`), from `css/plazma/brankova/` (`brankova.css`, loaded in `project.html` after the billboard's). Laid out as its own composition (2740 × 1300): the street photo with the building's hole on the left, the building with the Plazma poster cut out on the right. `street.webp` and `cut.webp` were rendered from the composition sent (`Brankova-SR.html`). Both on the foil with the long object shadow; crumbs on the mat. Not run through `tools/analog`.
+- Between the citylight and the billboard: the `brankova` row (`renderProject`), from `css/plazma/brankova/` (`brankova.css`, loaded in `project.html` after the billboard's). Laid out as its own composition (2740 × 1300): the building with the Plazma poster cut out on the left, the street photo with its hole on the right (places swapped against the composition sent). `street.webp` and `cut.webp` were rendered from the composition sent (`Brankova-SR.html`). Both on the foil with the long object shadow; crumbs on the mat. Not run through `tools/analog`.
