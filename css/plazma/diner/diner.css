@@ -64,3 +64,5 @@
 .pl-diner-scenes .pl-diner-birthday { container-type: inline-size; }
 .pl-diner-scenes .pl-diner-birthday::before { inset: calc(100cqw * 941 / 1672) 0 0; }
 .pl-diner-scenes .pl-diner-birthday .pl-diner-film img:last-child { height: max(100svh, calc(100cqw * 941 / 1672)); object-fit: contain; }
+/* the shakes scene: two columns of 50 %, touching, on a phone too */
+.pl-diner-scenes .pl-diner-shakes .pl-diner-film { grid-template-columns: 50% 50%; }

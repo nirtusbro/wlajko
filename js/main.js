@@ -715,8 +715,8 @@
         </figure>
         <figure class="pl-diner-scene pl-diner-shakes" aria-label="Two Plazma shakes">${bits({ crumbs: r.shakes })}
           <div class="pl-diner-film">
-            <img class="analog-photo" width="1536" height="2304" src="${D}shakes-cut-analog.webp" alt="Two Plazma shakes on paper printed with the slogan">
-            <img class="analog-photo" width="1536" height="2304" src="${D}shakes-window-analog.webp" alt="Shadows and glass-shaped holes left on the bonnet of a car">
+            <img class="analog-photo" width="1024" height="1536" src="${D}shakes-cut-analog.webp?v=2" alt="Two Plazma shakes on paper printed with the slogan">
+            <img class="analog-photo" width="1024" height="1536" src="${D}shakes-window-analog.webp?v=2" alt="A girl laughing by a diner window; crumbs and the ring of a glass left on the table, the red mat showing through the glass-shaped holes">
           </div>
         </figure>
       </div>`; }

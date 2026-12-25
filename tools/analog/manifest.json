@@ -62,7 +62,7 @@
       ]
     },
     {
-      "source": "css/plazma/diner/src/shakes-window.webp",
+      "source": "css/plazma/diner/src/shakes-source.png",
       "seed": 405,
       "pieces": [
         {
@@ -70,13 +70,7 @@
           "x": 0,
           "y": 0,
           "out": "css/plazma/diner/shakes-window-analog.webp"
-        }
-      ]
-    },
-    {
-      "source": "css/plazma/diner/src/shakes-cut.webp",
-      "seed": 406,
-      "pieces": [
+        },
         {
           "alpha": "css/plazma/diner/src/shakes-cut.webp",
           "x": 0,
