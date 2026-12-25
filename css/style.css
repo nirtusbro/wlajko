@@ -1021,3 +1021,7 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 @media not ((max-width: 700px) and (orientation: portrait)) {
   .plazma-light .pl-bb { --bbw: calc(min(100%, 160svh) * 1.05469); width: var(--bbw); max-width: none; margin-inline: calc((100% - var(--bbw)) / 2); }
 }
+/* the citylight section: nothing clipped (the photo's long shadow ran into the
+   box's bottom edge and was cut hard there), and photo and cutout half a grid
+   cell (60 px) lower */
+.plazma-light .pl-city { overflow: visible; margin-top: 60px; }
