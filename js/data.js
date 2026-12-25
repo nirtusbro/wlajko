@@ -365,6 +365,8 @@ window.SITE = {
         // the billboard cut out of its golden-hour photo
         // inCrumbs (% of the billboard section): in the photo's red hole, some
         // in the shadow along its top and left edges, and a few round the photo
+        // Brankova, after the citylight
+        { kind: "brankova", crumbs: [{ n: "05", x: 32, y: 30 }, { n: "10", x: 44, y: 22 }, { n: "01", x: 38, y: 52 }, { n: "08", x: 50, y: 40 }, { n: "03", x: 30, y: 70 }, { n: "06", x: 46, y: 66 }, { n: "09", x: 62, y: 88 }, { n: "05", x: 97, y: 40 }] },
         // the mural, between the citylight and the billboard
         { kind: "mural",
           inCrumbs: [{ n: "05", x: 62, y: 20 }, { n: "10", x: 74, y: 36 }, { n: "01", x: 66, y: 52 }, { n: "03", x: 82, y: 18 }, { n: "08", x: 86, y: 48 }, { n: "06", x: 70, y: 64 }, { n: "09", x: 78, y: 70 }],

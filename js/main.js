@@ -727,6 +727,13 @@
         <div class="pl-mural__photo">${bits({ crumbs: r.inCrumbs })}<img src="css/plazma/mural/street.webp" width="2000" height="1125" alt="A street in Belgrade, a whole building cut out of it"></div>
         <img class="pl-mural__cut" src="css/plazma/mural/mural.webp" width="1212" height="1576" alt="The building cut out of the street: a Plazma mural, Dodir ljubavi, a girl resting her head on a boy's shoulder">
       </section>`;
+      // Brankova (css/plazma/brankova): the street photo with the building's
+      // hole on the left, the building with the poster cut out on the right,
+      // as in its own composition (2740 x 1300); both on the foil
+      if (r.kind === "brankova") return `<section class="pl-brankova pc-on" data-cast="none">${bits(r)}
+        <img class="pl-brankova__photo" src="css/plazma/brankova/street.webp" width="1536" height="1024" alt="Brankova street in Belgrade, a whole building cut out of it">
+        <img class="pl-brankova__cut" src="css/plazma/brankova/cut.webp" width="1544" height="1918" alt="The building cut out of the street, with the Plazma poster: Sve što ti treba je mrvica strpljenja. Vidimo se uskoro!">
+      </section>`;
       if (r.kind === "space") return `<div class="pc-space pc-on" style="height:${r.h}" aria-hidden="true">${bits(r)}</div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`

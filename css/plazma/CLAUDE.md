@@ -68,3 +68,7 @@ When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in 
 ## Mural
 
 - Between the citylight and the billboard: the `mural` row (`renderProject`), from `css/plazma/mural/` (`mural.css`, loaded in `project.html` before the billboard's). The street photo (`street.webp`, 2000 × 1125) with the building's hole, and right under it the building cut out (`mural.webp`), at the hole's place and size (57.05 % from the left, 35.8 % wide). Both on the foil with the long object shadow; crumbs on the mat in the hole and round the cutout. The pictures came graded: they are not run through `tools/analog`.
+
+## Brankova
+
+- After the citylight: the `brankova` row (`renderProject`), from `css/plazma/brankova/` (`brankova.css`, loaded in `project.html` after the mural's). Laid out as its own composition (2740 × 1300): the street photo with the building's hole on the left, the building with the Plazma poster cut out on the right. `street.webp` and `cut.webp` were rendered from the composition sent (`Brankova-SR.html`). Both on the foil with the long object shadow; crumbs on the mat. Not run through `tools/analog`.
