@@ -58,3 +58,8 @@ When a picture or CSS file under `css/plazma/` is replaced, raise its `?v=` (in 
 
 - After the billboard: the `line` "Case video", then the `tv` row (`renderProject`): a screen set into the mat, from `css/plazma/tv/` (`screen.css`, loaded in `project.html`; `screen.js`, loaded by `main.js` once the section is on the page; `glass.webp`, the switched-off glass behind the film). Crumbs 02 and 06 from `css/plazma/crumbs/`.
 - The film stays on its external host (the MP4 URL in `js/data.js`); no autoplay, no filters on the video. `.pcase` has `data-cast="none"`: no global shadows inside; only the play button casts, on the foil, towards 5 o'clock.
+
+## Gallery: the shake
+
+- After "Gallery": the `shakes` row (`renderProject`), from `css/plazma/shake/` (`shake.css`, loaded in `project.html` after the case video's). Three pictures in a row: the photo, the photo with the shake's hole, the shake cut out (from 320,88 of the 1024 × 1536 photo). Sources in `src/`; the `-analog` files come from `tools/analog` (one treatment, three pieces).
+- As the kit sets it: the two photos with a short contact shadow (the shadow on the table belongs to the photo), the cutout with the long foil shadow. No other filters, no animation.

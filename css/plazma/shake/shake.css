@@ -1,0 +1,4 @@
+.pl-shakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5461%;padding:3.19%;box-sizing:border-box;align-items:start}
+.pl-shakes img{display:block;width:100%;height:auto;filter:drop-shadow(1px 1.73px 1.5px #30000390)}
+.pl-shakes img:last-child{width:42.1875%;margin:8.59375% 0 0 31.25%;filter:drop-shadow(var(--pl-x,2vw) var(--pl-y,3.464vw) var(--pl-soft,.7vw) #270009cd)}
+@media(max-width:720px){.pl-shakes{grid-template-columns:100%;gap:8vw;padding:7vw 10vw 26vw}}

@@ -697,6 +697,13 @@
         <img class="pc-dust" alt="" src="css/plazma/tv/dust.webp?v=3"><img class="pc-two" alt="" src="css/plazma/crumbs/crumbs-02.png?v=2">
         <output aria-live="polite"></output>
       </section></div>`;
+      // the shake, three times: the photo, the photo with its hole (the
+      // shadow left on the table belongs to the photo), the cutout on the foil
+      if (r.kind === "shakes") return `<section class="pl-shakes" data-cast="none">
+        <img class="analog-photo" src="css/plazma/shake/full-analog.webp" alt="Plazma šejk na stolu">
+        <img class="analog-photo" src="css/plazma/shake/window-analog.webp" alt="Na stolu je ostala senka šejka">
+        <img class="analog-photo" src="css/plazma/shake/shake-analog.webp" alt="Izdvojeni Plazma šejk">
+      </section>`;
       if (r.kind === "space") return `<div class="pc-space pc-on" style="height:${r.h}" aria-hidden="true">${bits(r)}</div>`;
       if (r.kind === "flow") return `<div class="pc-flow${r.through ? " pc-flow--through" : ""}" style="--n:${r.items.length}"><div class="pc-flow__stage">${r.center ? (r.center.mark
         ? `<figure class="pc-mark"><i></i><i></i><i></i><i></i><img src="${r.center.src}" alt="${esc(r.center.alt)}" style="aspect-ratio:${r.center.ratio}"></figure>`

@@ -1052,3 +1052,5 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 .plazma-light .pcase { margin-top: calc(clamp(40px, 5vw, 100px) + 60px); }
 /* "Gallery" a grid cell and a quarter lower */
 .plazma-light .pc-on:has(> .pcase) + .pc-on { margin-top: 150px; }
+/* the shakes: never taller than the screen */
+.plazma-light .pl-shakes { max-width: 196svh; margin-inline: auto; }
