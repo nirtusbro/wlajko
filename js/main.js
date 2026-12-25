@@ -700,20 +700,20 @@
       // the diner scenes (css/plazma/diner): in each, the photo with its hole
       // and the cutout on one foil, the paper with the slogan only under the
       // cutout, on the mat; the mat shows through every hole
-      if (r.kind === "diner") { const D = "css/plazma/diner/"; return `<div class="pl-diner-scenes" data-cast="none">
-        <figure class="pl-diner-scene pl-diner-slice" aria-label="A slice of cheesecake">
+      if (r.kind === "diner") { const D = "css/plazma/diner/"; return `<div class="pl-diner-scenes" data-cast="none">${bits(r)}
+        <figure class="pl-diner-scene pl-diner-slice" aria-label="A slice of cheesecake">${bits({ crumbs: r.slice })}
           <div class="pl-diner-film">
             <img class="analog-photo" width="1024" height="1536" src="${D}slice-window-analog.webp" alt="The shadow of a plate left on a sunlit table, the red mat showing through the hole">
             <img class="analog-photo" width="1024" height="1536" src="${D}slice-cut-analog.webp" alt="A slice of cherry cheesecake on its plate, enlarged">
           </div>
         </figure>
-        <figure class="pl-diner-scene pl-diner-birthday" aria-label="A birthday cheesecake">
+        <figure class="pl-diner-scene pl-diner-birthday" aria-label="A birthday cheesecake">${bits({ crumbs: r.birthday })}
           <div class="pl-diner-film">
             <img class="analog-photo" width="1672" height="941" src="${D}birthday-window-analog.webp" alt="Three flames above the empty place of a birthday cake">
             <img class="analog-photo" width="1672" height="941" src="${D}birthday-cut-analog.webp" alt="The plate, the cheesecake and three candles without their flames">
           </div>
         </figure>
-        <figure class="pl-diner-scene pl-diner-shakes" aria-label="Two Plazma shakes">
+        <figure class="pl-diner-scene pl-diner-shakes" aria-label="Two Plazma shakes">${bits({ crumbs: r.shakes })}
           <div class="pl-diner-film">
             <img class="analog-photo" width="1536" height="2304" src="${D}shakes-cut-analog.webp" alt="Two Plazma shakes on paper printed with the slogan">
             <img class="analog-photo" width="1536" height="2304" src="${D}shakes-window-analog.webp" alt="Shadows and glass-shaped holes left on the bonnet of a car">

@@ -384,7 +384,13 @@ window.SITE = {
         { kind: "tv", crumbs: [{ n: "05", x: 2, y: 10 }, { n: "10", x: 4, y: 40 }, { n: "01", x: 1, y: 70 }, { n: "08", x: 5, y: 92 }, { n: "03", x: 84, y: 6 }, { n: "07", x: 83, y: 34 }, { n: "09", x: 80, y: 62 }, { n: "04", x: 82, y: 86 }, { n: "06", x: 30, y: 99 }, { n: "02", x: 66, y: 100 }], src: "https://bunny.potres.si/12101/8/entry/14540/14540_2___mccann-belgrade-plazma-crumb-of-patiencevideo-case-jDh1JrcF.mp4" },
         { kind: "line", lines: ["Gallery"] },
         // the gallery: the diner scenes, slice, birthday, shakes (css/plazma/diner)
-        { kind: "diner" },
+        { kind: "diner",
+          // crumbs: on the mat round the scenes (% of the whole block), and in each
+          // scene in its holes and on its paper (% of that scene)
+          crumbs: [{ n: "03", x: 3, y: 3 }, { n: "07", x: 80, y: 6 }, { n: "10", x: 6, y: 22 }, { n: "05", x: 92, y: 25 }, { n: "08", x: 40, y: 26.5 }, { n: "01", x: 70, y: 27 }, { n: "06", x: 4, y: 76 }, { n: "09", x: 80, y: 78 }, { n: "02", x: 30, y: 74.5 }, { n: "04", x: 62, y: 75 }, { n: "05", x: 8, y: 97 }, { n: "10", x: 86, y: 97 }],
+          slice: [{ n: "05", x: 17.5, y: 40 }, { n: "10", x: 21, y: 44 }, { n: "06", x: 58, y: 10 }, { n: "07", x: 86, y: 28 }, { n: "03", x: 88, y: 66 }, { n: "01", x: 56, y: 76 }, { n: "09", x: 74, y: 90 }],
+          birthday: [{ n: "05", x: 27, y: 21 }, { n: "10", x: 55, y: 29 }, { n: "08", x: 66, y: 17 }, { n: "03", x: 39, y: 30 }, { n: "02", x: 6, y: 60 }, { n: "06", x: 82, y: 56 }, { n: "09", x: 12, y: 88 }, { n: "07", x: 74, y: 91 }, { n: "04", x: 44, y: 95 }, { n: "05", x: 92, y: 76 }],
+          shakes: [{ n: "10", x: 6, y: 8 }, { n: "05", x: 38, y: 12 }, { n: "01", x: 4, y: 66 }, { n: "03", x: 42, y: 50 }, { n: "06", x: 26, y: 90 }, { n: "05", x: 69, y: 30 }, { n: "10", x: 79, y: 40 }] },
         { kind: "space", h: "60svh", crumbs: [{ n: "10", x: 46, y: 4 }, { n: "02", x: 24, y: 30 }, { n: "09", x: 80, y: 34 }, { n: "05", x: 62, y: 80 }, { n: "07", x: 40, y: 90 }, { n: "01", x: 88, y: 92 }, { n: "04", x: 14, y: 12 }, { n: "06", x: 58, y: 24 }, { n: "01", x: 84, y: 8 }, { n: "03", x: 34, y: 52 }, { n: "08", x: 76, y: 60 }, { n: "05", x: 8, y: 78 }] }
       ]
     },
