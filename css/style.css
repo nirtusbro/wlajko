@@ -1039,3 +1039,5 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 /* the billboard cutout a grid cell (120 px) lower, its section longer by as much */
 .plazma-light .pl-bb img.bb-sign { translate: 0 120px; }
 .plazma-light .pl-bb { margin-bottom: 120px; }
+/* About and Accolades (already level with each other) half a grid cell lower */
+.plazma-light .pc-body { margin-top: 60px; }
