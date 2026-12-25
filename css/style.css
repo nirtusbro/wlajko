@@ -1025,3 +1025,14 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
    box's bottom edge and was cut hard there), and photo and cutout half a grid
    cell (60 px) lower */
 .plazma-light .pl-city { overflow: visible; margin-top: 60px; }
+/* citylight centred on the screen's halves: the hole in the street photo on
+   the middle of the left half (25vw), the cutout on the middle of the right
+   half (75vw). In the section (width W, centred), a point at 25vw sits at
+   W/2 - 25vw; the hole's centre is 533/1152 of the photo's width (40.625 % W)
+   in from its left, the cutout is 17.985 % W wide. The crumbs in the hole
+   move with the photo (--cl-dx). */
+@media not ((max-width: 700px) and (orientation: portrait)) {
+  .plazma-light .pl-city { --cl-dx: calc(26.204% - 25vw); }
+  .plazma-light .pl-city .pl-street { left: calc(31.204% - 25vw); }
+  .plazma-light .pl-city img.pl-sign { left: calc(41.007% + 25vw); }
+}

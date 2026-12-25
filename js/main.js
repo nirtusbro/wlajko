@@ -669,7 +669,7 @@
       // the citylight, still (css/plazma/city): the street photo with the
       // hole the citylight left (the mat shows through it), the citylight
       // itself beside it, and crumbs 06 under the photo. Shadows from city.css
-      if (r.kind === "city") return `<div class="pc-on">${bits(r)}<section class="pl-city" aria-label="Plazma Citylight">${(r.inCrumbs || []).map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:${c.x}%;top:${c.y}%"></span>`).join("")}
+      if (r.kind === "city") return `<div class="pc-on">${bits(r)}<section class="pl-city" aria-label="Plazma Citylight">${(r.inCrumbs || []).map((c) => `<span data-crumbs="${c.n}" aria-hidden="true" style="left:calc(${c.x}% + var(--cl-dx, 0%));top:${c.y}%"></span>`).join("")}
         <img class="pl-bits" data-cast="none" src="css/plazma/crumbs/crumbs-06.png?v=2" alt="">
         <div class="pl-street"><img class="analog-photo" data-cast="none" src="css/plazma/city/street-analog.webp" alt="Fotografija ulice sa otvorom u obliku citylighta uz stablo."></div>
         <img class="pl-sign analog-photo" data-cast="none" src="css/plazma/city/citylight-analog.webp" alt="Plazma — All you need! is a crumb of patience…">
