@@ -1048,3 +1048,5 @@ body[data-page="phone"] { overflow: hidden; height: 100svh; }
 .pc-hero--object .pc-crumbs, .pc-hero--object .pc-hover { --w: clamp(min(260px, 80vw), 38vw, 62svh); bottom: 1svh; }
 /* fine ground Plazma spilled over the screen's glass, on top of it (and of the film) */
 .plazma-light .pcase img.pc-dust { left: 3%; top: 3.1%; width: 94%; height: auto; z-index: 2; pointer-events: none; }
+/* the case film's screen half a grid cell lower */
+.plazma-light .pcase { margin-top: calc(clamp(40px, 5vw, 100px) + 60px); }
